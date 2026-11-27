@@ -1,0 +1,3 @@
+#!/bin/zsh
+
+curl https://raw.githubusercontent.com/cmusphinx/cmudict/refs/heads/master/cmudict.dict > data/cmudict.dict
