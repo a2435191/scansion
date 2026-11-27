@@ -1,0 +1,11 @@
+{
+    "editor.formatOnSave": true,
+    "[ocaml]": {
+        "editor.defaultFormatter": "ocamllabs.ocaml-platform"
+    },
+    "ocaml.sandbox": {
+        "kind": "dune",
+        "path": "/Users/willbradley/.opam/5.5.2/bin/dune",
+        "opam_switch": "5.5.2"
+    }
+}
