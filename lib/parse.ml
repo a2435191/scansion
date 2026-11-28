@@ -244,7 +244,6 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
 (** match ` # comment` *)
 let parse_comment : string Parser.t =
  fun str start ->
-  let len = String.length str in
   match expect_space str start with
   | None -> None
   | Some _ -> (
@@ -255,7 +254,9 @@ let parse_comment : string Parser.t =
           | None -> None
           | Some _ -> (
               match parse_word (fun _ -> true) str (start + 3) with
-              | None -> if len = start + 3 then Some (3, "") else assert false
+              | None ->
+                  if String.length str = start + 3 then Some (3, "")
+                  else assert false
               | Some (delta, word) -> Some (3 + delta, word))))
 
 let parse_line : word_info Parser.t =
