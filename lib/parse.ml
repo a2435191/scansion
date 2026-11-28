@@ -13,10 +13,7 @@ let string_of_stress : stress -> string = function
   | One -> "1"
   | Two -> "2"
 
-type index = int
-type 't parser = string -> index -> (int * 't) option
-
-let parse_stress : stress parser =
+let parse_stress : stress Parser.t =
  fun str start ->
   if start + 1 > String.length str then None
   else
@@ -43,7 +40,7 @@ let string_of_vowel : vowel -> string = function
   | UH -> "UH"
   | UW -> "UW"
 
-let parse_vowel : vowel parser =
+let parse_vowel : vowel Parser.t =
  fun str start ->
   if start + 2 > String.length str then None
   else
@@ -97,7 +94,9 @@ let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
-let parse_nonvowel : nonvowel parser =
+open Parser
+
+let parse_nonvowel : nonvowel Parser.t =
  fun str start ->
   let len = String.length str in
   if start + 1 > len then None
@@ -135,14 +134,7 @@ let parse_nonvowel : nonvowel parser =
       | _ -> None)
     |> Option.map (Pair.make 2)
 
-let expect_char c : unit parser =
- fun str start ->
-  let len = String.length str in
-  if start + 1 > len || str.[start] != c then None else Some (1, ())
-
-let expect_space = expect_char ' '
-
-let parse_phone_info : phone_info parser =
+let parse_phone_info : phone_info Parser.t =
  fun str start ->
   match parse_nonvowel str start with
   | Some (len, nv) -> Some (len, Nonvowel nv)
@@ -154,7 +146,7 @@ let parse_phone_info : phone_info parser =
           | None -> None
           | Some (len2, stress) -> Some (len1 + len2, Vowel (v, stress))))
 
-let parse_rev_phone_infos : phone_info list parser =
+let parse_rev_phone_infos : phone_info list Parser.t =
  fun str start ->
   let len = String.length str in
   let rec go consumed_so_far acc =
@@ -180,7 +172,7 @@ let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
   | _ -> false
 
-let parse_word is_allowed : string parser =
+let parse_word is_allowed : string Parser.t =
  fun str start ->
   let len = String.length str in
   if start + 1 > len then None
@@ -198,7 +190,7 @@ let parse_word is_allowed : string parser =
 
 let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
 
-let parse_num : int parser =
+let parse_num : int Parser.t =
  fun str start ->
   let len = String.length str in
   if start > len then None
@@ -219,7 +211,7 @@ let parse_num : int parser =
     Some (go 0 0)
 
 (** Returns 1 if fails to parse *)
-let parse_opt_paren_num : int parser =
+let parse_opt_paren_num : int Parser.t =
  fun str start ->
   let len = String.length str in
   if start > len then None
@@ -254,7 +246,7 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
     @ comment_string)
 
 (** match ` # comment` *)
-let parse_comment : string parser =
+let parse_comment : string Parser.t =
  fun str start ->
   let len = String.length str in
   match expect_space str start with
@@ -270,7 +262,7 @@ let parse_comment : string parser =
               | None -> if len = start + 3 then Some (3, "") else assert false
               | Some (delta, word) -> Some (3 + delta, word))))
 
-let parse_line : word_info parser =
+let parse_line : word_info Parser.t =
  fun str start ->
   match parse_word is_word_char str start with
   | None -> None
