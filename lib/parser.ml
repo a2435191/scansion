@@ -46,3 +46,9 @@ let expect c : unit t =
   if start + 1 > len || str.[start] != c then None else Some (1, ())
 
 let space = expect ' '
+
+let end_ : unit t =
+ fun str start ->
+  let len = String.length str in
+  assert (start <= len);
+  if start = len then Some (0, ()) else None
