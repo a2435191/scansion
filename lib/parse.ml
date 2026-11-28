@@ -135,16 +135,10 @@ let parse_nonvowel : nonvowel Parser.t =
     |> Option.map (Pair.make 2)
 
 let parse_phone_info : phone_info Parser.t =
- fun str start ->
-  match parse_nonvowel str start with
-  | Some (len, nv) -> Some (len, Nonvowel nv)
-  | None -> (
-      match parse_vowel str start with
-      | None -> None
-      | Some (len1, v) -> (
-          match parse_stress str (start + len1) with
-          | None -> None
-          | Some (len2, stress) -> Some (len1 + len2, Vowel (v, stress))))
+  either
+    (map (fun nv -> Nonvowel nv) parse_nonvowel)
+    (bind parse_vowel (fun v ->
+         map (fun stress -> Vowel (v, stress)) parse_stress))
 
 let parse_rev_phone_infos : phone_info list Parser.t =
  fun str start ->
