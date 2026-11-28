@@ -36,8 +36,6 @@ type nonvowel =
   | M
   | N
   | NG
-  | OW
-  | OY
   | P
   | R
   | S
