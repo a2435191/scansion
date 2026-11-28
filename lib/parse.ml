@@ -95,6 +95,10 @@ let string_of_nonvowel : nonvowel -> string = function
   | Z -> "Z"
   | ZH -> "ZH"
 
+let string_of_phone_info : phone_info -> string = function
+  | Nonvowel nv -> string_of_nonvowel nv
+  | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
+
 let parse_nonvowel : nonvowel parser =
  fun str start ->
   let len = String.length str in
