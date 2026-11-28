@@ -209,10 +209,8 @@ let parse_num : int Parser.t =
 let parse_opt_paren_num : int Parser.t =
   (expect '(' >>= fun () ->
    parse_num  >>= fun n ->
-   expect ')' <&> fun () -> n)
-  ||| 
-  pure 1
-  [@@ocamlformat "disable"]
+   expect ')' <&> fun () -> n) [@ocamlformat "disable"]
+  ||| pure 1
 
 type word_info = {
   word : string;
