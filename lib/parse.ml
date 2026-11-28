@@ -136,10 +136,11 @@ let parse_nonvowel : nonvowel Parser.t =
     |> Option.map (Pair.make 2)
 
 let parse_phone_info : phone_info Parser.t =
-  parse_nonvowel
-  <&> (fun nv -> Nonvowel nv)
-  ||| ( parse_vowel >>= fun v ->
-        parse_stress <&> fun stress -> Vowel (v, stress) )
+  parse_nonvowel <&> (fun nv -> Nonvowel nv)
+  ||| 
+  ( parse_vowel >>= fun v ->
+    parse_stress <&> fun stress -> Vowel (v, stress) )
+  [@@ocamlformat "disable"]
 
 let parse_rev_phone_infos : phone_info list Parser.t =
  fun str start ->
