@@ -241,6 +241,14 @@ type word_info = {
   rev_phones : phone_info list;
 }
 
+let string_of_word_info { word; which_variant; rev_phones } =
+  let num_string =
+    if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
+  in
+
+  String.concat " "
+    ((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
+
 let parse_line : word_info parser =
  fun str start ->
   match parse_word str start with
