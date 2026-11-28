@@ -177,7 +177,7 @@ let parse_rev_phone_infos : phone_info list parser =
 (* NOTE: [phones] is in reverse order of appearance *)
 
 let is_word_char : char -> bool = function
-  | 'a' .. 'z' | '\'' -> true
+  | 'a' .. 'z' | '\'' | '-' | '.' -> true
   | _ -> false
 
 let parse_word : string parser =
