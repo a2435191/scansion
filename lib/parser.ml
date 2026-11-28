@@ -45,4 +45,4 @@ let expect_char c : unit t =
   let len = String.length str in
   if start + 1 > len || str.[start] != c then None else Some (1, ())
 
-let expect_space = expect_char ' '
+let space = expect_char ' '

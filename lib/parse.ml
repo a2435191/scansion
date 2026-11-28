@@ -150,7 +150,7 @@ let parse_rev_phone_infos : phone_info list Parser.t =
     if i > len then None
     else if i = len then Some (consumed_so_far, acc)
     else
-      match expect_space str i with
+      match space str i with
       | None -> None
       | Some _ -> (
           match parse_phone_info str (i + 1) with
@@ -244,13 +244,13 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
 (** match ` # comment` *)
 let parse_comment : string Parser.t =
  fun str start ->
-  match expect_space str start with
+  match space str start with
   | None -> None
   | Some _ -> (
       match expect_char '#' str (start + 1) with
       | None -> None
       | Some _ -> (
-          match expect_space str (start + 2) with
+          match space str (start + 2) with
           | None -> None
           | Some _ -> (
               match parse_word (fun _ -> true) str (start + 3) with
