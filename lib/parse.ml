@@ -81,8 +81,6 @@ let string_of_nonvowel : nonvowel -> string = function
   | M -> "M"
   | N -> "N"
   | NG -> "NG"
-  | OW -> "OW"
-  | OY -> "OY"
   | P -> "P"
   | R -> "R"
   | S -> "S"
@@ -131,8 +129,6 @@ let parse_nonvowel : nonvowel parser =
       | 'H', 'H' -> Some HH
       | 'J', 'H' -> Some JH
       | 'N', 'G' -> Some NG
-      | 'O', 'W' -> Some OW
-      | 'O', 'Y' -> Some OY
       | 'S', 'H' -> Some SH
       | 'T', 'H' -> Some TH
       | 'Z', 'H' -> Some ZH
