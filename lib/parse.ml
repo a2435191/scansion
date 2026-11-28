@@ -168,7 +168,7 @@ let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
   | _ -> false
 
-let parse_word is_allowed : string Parser.t =
+let parse_nonempty_word is_allowed : string Parser.t =
  fun str start ->
   let len = String.length str in
   if start + 1 > len then None
@@ -243,25 +243,13 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
 
 (** match ` # comment` *)
 let parse_comment : string Parser.t =
- fun str start ->
-  match space str start with
-  | None -> None
-  | Some _ -> (
-      match expect_char '#' str (start + 1) with
-      | None -> None
-      | Some _ -> (
-          match space str (start + 2) with
-          | None -> None
-          | Some _ -> (
-              match parse_word (fun _ -> true) str (start + 3) with
-              | None ->
-                  if String.length str = start + 3 then Some (3, "")
-                  else assert false
-              | Some (delta, word) -> Some (3 + delta, word))))
+  space >>= fun () ->
+  expect_char '#' >>= fun () ->
+  space >>= fun () -> parse_nonempty_word (fun _ -> true) ||| pure ""
 
 let parse_line : word_info Parser.t =
  fun str start ->
-  match parse_word is_word_char str start with
+  match parse_nonempty_word is_word_char str start with
   | None -> None
   | Some (delta, word) -> (
       match parse_opt_paren_num str (start + delta) with
