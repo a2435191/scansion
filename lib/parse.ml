@@ -260,5 +260,8 @@ let parse_line : word_info parser =
           match parse_rev_phone_infos str (start + delta + delta2) with
           | None -> None
           | Some (delta3, rev_phones) ->
-              let info = { word; which_variant; rev_phones } in
-              Some (delta + delta2 + delta3, info)))
+              let total_delta = delta + delta2 + delta3 in
+              if start + total_delta = String.length str then
+                let info = { word; which_variant; rev_phones } in
+                Some (delta + delta2 + delta3, info)
+              else None))
