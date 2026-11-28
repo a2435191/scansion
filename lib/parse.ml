@@ -212,13 +212,13 @@ let parse_opt_paren_num : int Parser.t =
   let len = String.length str in
   if start > len then None
   else
-    match expect_char '(' str start with
+    match expect '(' str start with
     | None -> Some (0, 1)
     | Some _ -> (
         match parse_num str (start + 1) with
         | None -> Some (0, 1)
         | Some (delta, n) -> (
-            match expect_char ')' str (start + 1 + delta) with
+            match expect ')' str (start + 1 + delta) with
             | None -> Some (0, 1)
             | Some _ -> Some (delta + 2, n)))
 
@@ -244,7 +244,7 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
 (** match ` # comment` *)
 let parse_comment : string Parser.t =
   space >>= fun () ->
-  expect_char '#' >>= fun () ->
+  expect '#' >>= fun () ->
   space >>= fun () -> parse_nonempty_word (fun _ -> true) ||| pure ""
 
 let parse_line : word_info Parser.t =
