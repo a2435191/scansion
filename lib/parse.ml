@@ -233,29 +233,16 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
     @ comment_string)
 
 (** match ` # comment` *)
-let parse_comment : string Parser.t =
-  space >>= fun () ->
+let parse_comment : string option Parser.t =
+  (space >>= fun () ->
   expect '#' >>= fun () ->
-  space >>= fun () -> parse_nonempty_word (fun _ -> true) ||| pure ""
+  space >>= fun () ->
+  (parse_nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
+  ||| pure None
 
 let parse_line : word_info Parser.t =
- fun str start ->
-  match parse_nonempty_word is_word_char str start with
-  | None -> None
-  | Some (delta, word) -> (
-      match parse_opt_paren_num str (start + delta) with
-      | None -> None
-      | Some (delta2, which_variant) -> (
-          match parse_rev_phone_infos str (start + delta + delta2) with
-          | None -> None
-          | Some (delta3, rev_phones) ->
-              let delta4, comment =
-                match parse_comment str (start + delta + delta2 + delta3) with
-                | None -> (0, None)
-                | Some (d, c) -> (d, Some c)
-              in
-              let delta_total = delta + delta2 + delta3 + delta4 in
-              if start + delta_total = String.length str then
-                let info = { word; which_variant; rev_phones; comment } in
-                Some (delta_total, info)
-              else None))
+  parse_nonempty_word is_word_char >>= fun word ->
+  parse_opt_paren_num >>= fun which_variant ->
+  parse_rev_phone_infos >>= fun rev_phones ->
+  parse_comment >>= fun comment ->
+  end_ <&> fun () -> { word; which_variant; rev_phones; comment }
