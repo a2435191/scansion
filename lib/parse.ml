@@ -196,11 +196,14 @@ let parse_word is_allowed : string parser =
     let len = List.length chars in
     Some (len, String.of_seq List.(to_seq (rev chars)))
 
+let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
+
 let parse_num : int parser =
  fun str start ->
   let len = String.length str in
   if start > len then None
   else if start = len then None
+  else if not (is_num_char str.[start]) then None
   else
     let rec go n_consumed acc =
       let i = start + n_consumed in
@@ -208,7 +211,7 @@ let parse_num : int parser =
       if i = len then (n_consumed, acc)
       else
         let c = str.[i] in
-        if '0' <= c && c <= '9' then
+        if is_num_char c then
           let digit = Char.(code c - code '0') in
           go (n_consumed + 1) ((10 * acc) + digit)
         else (n_consumed, acc)
@@ -229,7 +232,7 @@ let parse_opt_paren_num : int parser =
         | Some (delta, n) -> (
             match expect_char ')' str (start + 1 + delta) with
             | None -> Some (0, 1)
-            | Some _ -> Some (delta + 1, n)))
+            | Some _ -> Some (delta + 2, n)))
 
 type word_info = {
   word : string;
