@@ -138,8 +138,7 @@ let parse_nonvowel : nonvowel Parser.t =
 let parse_phone_info : phone_info Parser.t =
   parse_nonvowel <&> (fun nv -> Nonvowel nv)
   ||| 
-  ( parse_vowel >>= fun v ->
-    parse_stress <&> fun stress -> Vowel (v, stress) )
+  ((fun stress vowel -> Vowel (vowel, stress)) <$> parse_stress <*> parse_vowel)
   [@@ocamlformat "disable"]
 
 let parse_rev_phone_infos : phone_info list Parser.t =
