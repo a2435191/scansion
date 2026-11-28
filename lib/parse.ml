@@ -208,19 +208,12 @@ let parse_num : int Parser.t =
 
 (** Returns 1 if fails to parse *)
 let parse_opt_paren_num : int Parser.t =
- fun str start ->
-  let len = String.length str in
-  if start > len then None
-  else
-    match expect '(' str start with
-    | None -> Some (0, 1)
-    | Some _ -> (
-        match parse_num str (start + 1) with
-        | None -> Some (0, 1)
-        | Some (delta, n) -> (
-            match expect ')' str (start + 1 + delta) with
-            | None -> Some (0, 1)
-            | Some _ -> Some (delta + 2, n)))
+  (expect '(' >>= fun () ->
+   parse_num  >>= fun n ->
+   expect ')' <&> fun () -> n)
+  ||| 
+  pure 1
+  [@@ocamlformat "disable"]
 
 type word_info = {
   word : string;
