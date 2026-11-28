@@ -170,7 +170,7 @@ let is_word_char : char -> bool = function
 let parse_nonempty_word is_allowed : string Parser.t =
  fun str start ->
   let len = String.length str in
-  if start + 1 > len then None
+  if start >= len || not (is_allowed str.[start]) then None
   else
     let rec go i chars =
       assert (i <= len);
@@ -180,6 +180,7 @@ let parse_nonempty_word is_allowed : string Parser.t =
         if is_allowed c then go (i + 1) (c :: chars) else chars
     in
     let chars = go start [] in
+    assert (not List.(is_empty chars));
     let len = List.length chars in
     Some (len, String.of_seq List.(to_seq (rev chars)))
 
