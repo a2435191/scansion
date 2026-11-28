@@ -180,7 +180,7 @@ let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
   | _ -> false
 
-let parse_word : string parser =
+let parse_word is_allowed : string parser =
  fun str start ->
   let len = String.length str in
   if start + 1 > len then None
@@ -190,7 +190,7 @@ let parse_word : string parser =
       if i = len then chars
       else
         let c = str.[i] in
-        if is_word_char c then go (i + 1) (c :: chars) else chars
+        if is_allowed c then go (i + 1) (c :: chars) else chars
     in
     let chars = go 0 [] in
     let len = List.length chars in
@@ -235,6 +235,7 @@ type word_info = {
   word : string;
   which_variant : int;
   rev_phones : phone_info list;
+  comment : string option;
 }
 
 let string_of_word_info { word; which_variant; rev_phones } =
@@ -245,9 +246,26 @@ let string_of_word_info { word; which_variant; rev_phones } =
   String.concat " "
     ((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
 
+(** match ` # comment` *)
+let parse_comment : string parser =
+ fun str start ->
+  let len = String.length str in
+  match expect_space str start with
+  | None -> None
+  | Some _ -> (
+      match expect_char '#' str (start + 1) with
+      | None -> None
+      | Some _ -> (
+          match expect_space str (start + 2) with
+          | None -> None
+          | Some _ -> (
+              match parse_word (fun _ -> true) str (start + 3) with
+              | None -> if len = start + 3 then Some (3, "") else assert false
+              | Some (delta, word) -> Some (3 + delta, word))))
+
 let parse_line : word_info parser =
  fun str start ->
-  match parse_word str start with
+  match parse_word is_word_char str start with
   | None -> None
   | Some (delta, word) -> (
       match parse_opt_paren_num str (start + delta) with
@@ -256,8 +274,13 @@ let parse_line : word_info parser =
           match parse_rev_phone_infos str (start + delta + delta2) with
           | None -> None
           | Some (delta3, rev_phones) ->
-              let total_delta = delta + delta2 + delta3 in
-              if start + total_delta = String.length str then
-                let info = { word; which_variant; rev_phones } in
-                Some (delta + delta2 + delta3, info)
+              let delta4, comment =
+                match parse_comment str (start + delta + delta2 + delta3) with
+                | None -> (0, None)
+                | Some (d, c) -> (d, Some c)
+              in
+              let delta_total = delta + delta2 + delta3 + delta4 in
+              if start + delta_total = String.length str then
+                let info = { word; which_variant; rev_phones; comment } in
+                Some (delta_total, info)
               else None))
