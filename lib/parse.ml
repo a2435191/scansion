@@ -238,13 +238,17 @@ type word_info = {
   comment : string option;
 }
 
-let string_of_word_info { word; which_variant; rev_phones } =
+let string_of_word_info { word; which_variant; rev_phones; comment } =
   let num_string =
     if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
   in
+  let comment_string =
+    match comment with None -> [] | Some c -> [ "# " ^ c ]
+  in
 
   String.concat " "
-    ((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
+    (((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
+    @ comment_string)
 
 (** match ` # comment` *)
 let parse_comment : string parser =
