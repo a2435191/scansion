@@ -192,7 +192,7 @@ let parse_word is_allowed : string parser =
         let c = str.[i] in
         if is_allowed c then go (i + 1) (c :: chars) else chars
     in
-    let chars = go 0 [] in
+    let chars = go start [] in
     let len = List.length chars in
     Some (len, String.of_seq List.(to_seq (rev chars)))
 
