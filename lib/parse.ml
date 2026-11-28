@@ -95,6 +95,7 @@ let string_of_phone_info : phone_info -> string = function
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
 open Parser
+open Parser.Notation
 
 let parse_nonvowel : nonvowel Parser.t =
  fun str start ->
@@ -135,10 +136,10 @@ let parse_nonvowel : nonvowel Parser.t =
     |> Option.map (Pair.make 2)
 
 let parse_phone_info : phone_info Parser.t =
-  either
-    (map (fun nv -> Nonvowel nv) parse_nonvowel)
-    (bind parse_vowel (fun v ->
-         map (fun stress -> Vowel (v, stress)) parse_stress))
+  parse_nonvowel
+  <&> (fun nv -> Nonvowel nv)
+  ||| ( parse_vowel >>= fun v ->
+        parse_stress <&> fun stress -> Vowel (v, stress) )
 
 let parse_rev_phone_infos : phone_info list Parser.t =
  fun str start ->
