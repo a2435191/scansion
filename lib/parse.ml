@@ -239,18 +239,14 @@ type word_info = {
 
 let parse_line : word_info parser =
  fun str start ->
-  let len = String.length str in
   match parse_word str start with
   | None -> None
   | Some (delta, word) -> (
-      if delta = 0 || start + delta >= len || str.[start + delta] != ' ' then
-        None
-      else
-        match parse_opt_paren_num str (start + delta + 1) with
-        | None -> None
-        | Some (delta2, which_variant) -> (
-            match parse_rev_phone_infos str (start + delta + 1 + delta2) with
-            | None -> None
-            | Some (delta3, rev_phones) ->
-                let info = { word; which_variant; rev_phones } in
-                Some (delta + 1 + delta2 + delta3, info)))
+      match parse_opt_paren_num str (start + delta) with
+      | None -> None
+      | Some (delta2, which_variant) -> (
+          match parse_rev_phone_infos str (start + delta + delta2) with
+          | None -> None
+          | Some (delta3, rev_phones) ->
+              let info = { word; which_variant; rev_phones } in
+              Some (delta + delta2 + delta3, info)))
