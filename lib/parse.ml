@@ -123,6 +123,18 @@ type word_info = {
   comment : string option;
 }
 
+let string_of_word_info { word; which_variant; phones; comment } =
+  let num_string =
+    if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
+  in
+  let comment_string =
+    match comment with None -> [] | Some c -> [ "# " ^ c ]
+  in
+
+  String.concat " "
+    (((word ^ num_string) :: List.map string_of_phone_info phones)
+    @ comment_string)
+
 let re_line = Str.regexp {|([a-z']+)(?:\((\d+)\))?((?: [A-Z0-9]+)+)(?: # (.*))|}
 
 let matched_group_opt n s =
