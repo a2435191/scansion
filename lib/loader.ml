@@ -20,3 +20,8 @@ let load ch =
       (0, M.empty) ch
   in
   store
+
+let n_words (store : 'v t) = M.cardinal store
+
+let n_definitions (store : 'v t) =
+  M.fold (fun _ v acc -> acc + List.length v) store 0
