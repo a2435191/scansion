@@ -12,5 +12,4 @@ let () =
             let to_string = Parse.string_of_word_info word_info in
             let roundtrips = Parse.parse to_string = parsed in
             assert roundtrips)
-    (* print_endline line) *)
   done
