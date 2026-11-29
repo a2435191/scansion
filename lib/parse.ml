@@ -99,9 +99,54 @@ let nonvowel_of_string : string -> nonvowel option = function
   | "ZH" -> Some ZH
   | _ -> None
 
+let phone_info_of_string s =
+  match nonvowel_of_string s with
+  | Some nv -> Some (Nonvowel nv)
+  | None ->
+      let open String in
+      if length s = 3 then
+        let vowel_str, stress_str = String.cut_first 2 s in
+        Option.(
+          product (vowel_of_string vowel_str) (stress_of_string stress_str)
+          |> map (fun pair -> Vowel pair))
+      else None
+(* Option.product (vowel_of_string (sub s 0 2)) (int_of_string_opt (sub )) *)
+
 type word_info = {
   word : string;
   which_variant : int;
   phones : phone_info list;
   comment : string option;
 }
+
+let re_line = Str.regexp {|([a-z']+)(?:\((\d+)\))?((?: [A-Z0-9]+)+)(?: # (.*))|}
+
+let matched_group_opt n s =
+  try Some (Str.matched_group n s) with Not_found -> None
+
+let parse line =
+  let ( >>= ) = Option.bind in
+  if Str.string_match re_line line 0 then (
+    matched_group_opt 1 line >>= fun word ->
+    matched_group_opt 2 line >>= int_of_string_opt >>= fun which_variant ->
+    matched_group_opt 3 line >>= fun all_phones_str ->
+    assert (String.starts_with ~prefix:" " all_phones_str);
+    let phone_strs = String.(split_on_char ' ' (drop_first 1 all_phones_str)) in
+    let exception Phone_parse_err in
+    let phones_opt =
+      try
+        Some
+          (List.map
+             (fun s ->
+               match phone_info_of_string s with
+               | Some p -> p
+               | None -> raise_notrace Phone_parse_err)
+             phone_strs)
+      with Phone_parse_err -> None
+    in
+    Option.map
+      (fun phones ->
+        let comment = matched_group_opt 4 line in
+        { word; which_variant; phones; comment })
+      phones_opt)
+  else None
