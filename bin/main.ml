@@ -19,13 +19,14 @@ let check_line line =
   done *)
 
 let () =
+  let open Loader in
   let filename = "data/cmudict.dict" in
   let ic = open_in filename in
   let store =
-    try Loader.load ic
+    try load ic
     with e ->
       close_in_noerr ic;
       raise e
   in
-  Printf.printf "%d words, %d definitions\n%!" (Loader.n_words store)
-    (Loader.n_definitions store)
+  Printf.printf "%d words, %d definitions\n%!" (n_words store)
+    (n_definitions store)
