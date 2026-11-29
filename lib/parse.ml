@@ -102,6 +102,6 @@ let nonvowel_of_string : string -> nonvowel option = function
 type word_info = {
   word : string;
   which_variant : int;
-  rev_phones : phone_info list;
+  phones : phone_info list;
   comment : string option;
 }
