@@ -16,6 +16,5 @@ let load ch =
     (fun store line ->
       match Parse.parse line with
       | None -> raise (Parse_failure line)
-      | Some { word; which_variant; phones; comment } ->
-          add word (which_variant, phones, comment) store)
+      | Some word_info -> add word_info.word word_info store)
     [] ch
