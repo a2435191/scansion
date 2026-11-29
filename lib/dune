@@ -1,2 +1,3 @@
 (library
- (name scansion))
+ (name scansion)
+ (libraries str))
