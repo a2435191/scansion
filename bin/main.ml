@@ -5,8 +5,11 @@ let check_line line =
   | None -> Printf.eprintf "Failed to parse input `%s`\n%!" line
   | Some word_info ->
       let to_string = Parse.string_of_word_info word_info in
-      let roundtrips = to_string = line in
-      assert roundtrips
+      if to_string = line then print_endline line
+      else
+        Printf.eprintf
+          "`%s` -> parsed -> to string is not itself; got `%s` instead\n%!" line
+          to_string
 
 let () =
   while true do
