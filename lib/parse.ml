@@ -98,3 +98,10 @@ let nonvowel_of_string : string -> nonvowel option = function
   | "Z" -> Some Z
   | "ZH" -> Some ZH
   | _ -> None
+
+type word_info = {
+  word : string;
+  which_variant : int;
+  rev_phones : phone_info list;
+  comment : string option;
+}
