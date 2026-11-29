@@ -27,4 +27,5 @@ let () =
       close_in_noerr ic;
       raise e
   in
-  Printf.printf "%d\n%!" (Loader.n_words store)
+  Printf.printf "%d words, %d definitions\n%!" (Loader.n_words store)
+    (Loader.n_definitions store)
