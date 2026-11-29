@@ -112,6 +112,10 @@ let phone_info_of_string s =
       else None
 (* Option.product (vowel_of_string (sub s 0 2)) (int_of_string_opt (sub )) *)
 
+let string_of_phone_info : phone_info -> string = function
+  | Nonvowel nv -> string_of_nonvowel nv
+  | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
+
 type word_info = {
   word : string;
   which_variant : int;
