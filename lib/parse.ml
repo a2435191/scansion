@@ -135,7 +135,7 @@ let string_of_word_info { word; which_variant; phones; comment } =
     (((word ^ num_string) :: List.map string_of_phone_info phones)
     @ comment_string)
 
-let re_line = Str.regexp {|([a-z']+)(?:\((\d+)\))?((?: [A-Z0-9]+)+)(?: # (.*))|}
+let re_line = Str.regexp {|\([a-z']+\)\(([0-9]+)\)?\( [A-Z0-9]+\)+\( # (.*)\)?|}
 
 let matched_group_opt n s =
   try Some (Str.matched_group n s) with Not_found -> None
@@ -162,4 +162,6 @@ let parse line =
         let comment = matched_group_opt 4 line in
         { word; which_variant; phones; comment })
       (map_opt phone_info_of_string phone_strs))
-  else None
+  else (
+    print_endline "did not match";
+    None)
