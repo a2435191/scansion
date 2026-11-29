@@ -27,4 +27,4 @@ let () =
       close_in_noerr ic;
       raise e
   in
-  Printf.printf "%d\n%!" (List.length store)
+  Printf.printf "%d\n%!" (Loader.n_words store)
