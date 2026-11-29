@@ -1,12 +1,11 @@
 open Scansion
 
 let check_line line =
-  let parsed = Parse.parse line in
-  match parsed with
-  | None -> Printf.printf "Failed to parse input `%s`\n%!" line
+  match Parse.parse line with
+  | None -> Printf.eprintf "Failed to parse input `%s`\n%!" line
   | Some word_info ->
       let to_string = Parse.string_of_word_info word_info in
-      let roundtrips = Parse.parse to_string = parsed in
+      let roundtrips = to_string = line in
       assert roundtrips
 
 let () =
