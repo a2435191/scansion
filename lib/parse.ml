@@ -115,13 +115,6 @@ let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
-type word_info = {
-  word : string;
-  which_variant : int;
-  phones : phone_info list;
-  comment : string option;
-}
-
 let string_of_word_info { word; which_variant; phones; comment } =
   let num_string =
     if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"

@@ -49,3 +49,10 @@ type nonvowel =
   | ZH
 
 type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
+
+type word_info = {
+  word : string;
+  which_variant : int;
+  phones : phone_info list;
+  comment : string option;
+}
