@@ -110,18 +110,10 @@ let phone_info_of_string s =
           product (vowel_of_string vowel_str) (stress_of_string stress_str)
           |> map (fun pair -> Vowel pair))
       else None
-(* Option.product (vowel_of_string (sub s 0 2)) (int_of_string_opt (sub )) *)
 
 let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
-
-type word_info = {
-  word : string;
-  which_variant : int;
-  phones : phone_info list;
-  comment : string option;
-}
 
 let string_of_word_info { word; which_variant; phones; comment } =
   let num_string =
