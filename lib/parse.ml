@@ -153,7 +153,13 @@ let parse line =
   let ( >>= ) = Option.bind in
   if Str.string_match re_line line 0 then (
     matched_group_opt 1 line >>= fun word ->
-    matched_group_opt 2 line >>= int_of_string_opt >>= fun which_variant ->
+    matched_group_opt 2 line >>= fun num_with_parens ->
+    let len = String.length num_with_parens in
+    assert (len >= 3);
+    assert (num_with_parens.[0] = '(');
+    assert (num_with_parens.[len - 1] = ')');
+    let num_str = String.sub num_with_parens 1 (len - 2) in
+    int_of_string_opt num_str >>= fun which_variant ->
     matched_group_opt 3 line >>= fun all_phones_str ->
     assert (String.starts_with ~prefix:" " all_phones_str);
     let phone_strs = String.(split_on_char ' ' (drop_first 1 all_phones_str)) in
