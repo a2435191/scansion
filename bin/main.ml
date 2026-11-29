@@ -11,9 +11,20 @@ let check_line line =
           "`%s` -> parsed -> to string is not itself; got `%s` instead\n%!" line
           to_string
 
-let () =
+(* let () =
   while true do
     match In_channel.input_line stdin with
     | None -> exit 0
     | Some line -> check_line line
-  done
+  done *)
+
+let () =
+  let filename = "data/cmudict.dict" in
+  let ic = open_in filename in
+  let store =
+    try Loader.load ic
+    with e ->
+      close_in_noerr ic;
+      raise e
+  in
+  Printf.printf "%d\n%!" (List.length store)
