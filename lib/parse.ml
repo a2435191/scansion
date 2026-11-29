@@ -124,6 +124,15 @@ let re_line = Str.regexp {|([a-z']+)(?:\((\d+)\))?((?: [A-Z0-9]+)+)(?: # (.*))|}
 let matched_group_opt n s =
   try Some (Str.matched_group n s) with Not_found -> None
 
+let map_opt f l =
+  let exception E in
+  try
+    Some
+      (List.map
+         (fun e -> match f e with Some y -> y | None -> raise_notrace E)
+         l)
+  with E -> None
+
 let parse line =
   let ( >>= ) = Option.bind in
   if Str.string_match re_line line 0 then (
@@ -132,21 +141,9 @@ let parse line =
     matched_group_opt 3 line >>= fun all_phones_str ->
     assert (String.starts_with ~prefix:" " all_phones_str);
     let phone_strs = String.(split_on_char ' ' (drop_first 1 all_phones_str)) in
-    let exception Phone_parse_err in
-    let phones_opt =
-      try
-        Some
-          (List.map
-             (fun s ->
-               match phone_info_of_string s with
-               | Some p -> p
-               | None -> raise_notrace Phone_parse_err)
-             phone_strs)
-      with Phone_parse_err -> None
-    in
     Option.map
       (fun phones ->
         let comment = matched_group_opt 4 line in
         { word; which_variant; phones; comment })
-      phones_opt)
+      (map_opt phone_info_of_string phone_strs))
   else None
