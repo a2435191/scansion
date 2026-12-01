@@ -48,6 +48,27 @@ type nonvowel =
   | Z
   | ZH
 
+(** The sonorants are the nasals, liquids, and semivowels.
+
+    See
+    - https://en.wikipedia.org/wiki/Sonorant,
+    - https://github.com/cmusphinx/cmudict/blob/master/cmudict.phones,
+    - http://web.archive.org/web/20250914143610/https://www.phon.ucl.ac.uk/home/sampa/english.htm
+*)
+let sonorant : nonvowel -> bool = function
+  (* nasals *)
+  | M (* as in _mock_ *)
+  | N (* _knock_ *)
+  | NG (* _thing_ *)
+  (* liquids *)
+  | R (* _wrong_ *)
+  | L (* _long_ *)
+  (* semivowels *)
+  | W (* _wasp_ *)
+  | Y (* _yacht_ *) ->
+      true
+  | _ -> false
+
 type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
 
 type word_info = {
