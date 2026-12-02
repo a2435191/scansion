@@ -26,6 +26,9 @@ module Notation : sig
 
   val ( ||| ) : 'a t -> 'a t -> 'a t
   (** [either] *)
+
+  val ( let* ) : 'a t -> ('a -> 'b t) -> 'b t
+  (** [bind] *)
 end
 
 val expect : char -> unit t

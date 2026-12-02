@@ -63,6 +63,7 @@ module Notation = struct
   let ( <&> ) ma f = map f ma
   let ( <*> ) = seq
   let ( >>= ) = bind
+  let ( let* ) = bind
   let ( ||| ) = either
 end
 
