@@ -1,13 +1,10 @@
 type index = int
 type err = { str : string; loc : index; reason : string option }
-
-let raw_err ?reason str loc = { str; loc; reason }
-
 type 'a t = string -> index -> (int * 'a, err) result
 type 'a parser = 'a t
 
 let pure (a : 'a) : 'a t = fun _ _ -> Ok (0, a)
-let err ~reason : 'a t = fun str loc -> Error (raw_err ~reason str loc)
+let err ~reason : 'a t = fun str loc -> Error { reason = Some reason; str; loc }
 
 (* let err e = _ *)
 let eval p ?(start = 0) str = Result.map snd (p str start)
