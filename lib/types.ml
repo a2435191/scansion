@@ -50,6 +50,9 @@ type nonvowel =
 
 type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
 
+let mk_vowel v s = Vowel (v, s)
+let mk_nonvowel nv = Nonvowel nv
+
 type word_info = {
   word : string;
   which_variant : int;
