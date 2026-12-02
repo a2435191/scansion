@@ -89,8 +89,9 @@ let parse_comment : string option Parser.t =
   ||| pure None
 
 let parse_line : word_info Parser.t =
-  nonempty_word is_word_char >>= fun word ->
-  (parse_paren_num ||| pure 1) [@ocamlformat "disable"] >>= fun which_variant ->
-  parse_phone_infos >>= fun phones ->
-  parse_comment >>= fun comment ->
-  end_ <&> fun () -> { word; which_variant; phones; comment }
+  let* word = nonempty_word is_word_char in
+  let* which_variant = parse_paren_num ||| pure 1 in
+  let* phones = parse_phone_infos in
+  let* comment = parse_comment in
+  let* () = end_ in
+  pure { word; which_variant; phones; comment }
