@@ -7,8 +7,11 @@ let () =
     | Some line -> (
         let parsed = Parser.eval Parse.parse_line line in
         match parsed with
-        | None -> Printf.printf "Failed to parse input `%s`\n%!" line
-        | Some word_info ->
+        | Error e ->
+            Printf.printf "Parse error in line `%s`, index %d:\n%s\n%!" e.str
+              e.loc
+              (Option.value e.reason ~default:"<no message provided>")
+        | Ok word_info ->
             let to_string = Print.string_of_word_info word_info in
             let roundtrips = Parser.eval Parse.parse_line to_string = parsed in
             assert roundtrips)

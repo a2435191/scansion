@@ -1,10 +1,11 @@
 type index = int
+type err = { str : string; loc : index; reason : string option }
 type 'a t
 type 'a parser = 'a t
 
 val pure : 'a -> 'a t
 val map : ('a -> 'b) -> 'a t -> 'b t
-val eval : 'a t -> ?start:index -> string -> 'a option
+val eval : 'a t -> ?start:index -> string -> ('a, err) result
 val seq : ('a -> 'b) t -> 'a t -> 'b t
 val bind : 'a t -> ('a -> 'b t) -> 'b t
 val bind_with_fn : 'a t -> ('a -> 'b option) -> 'b t
