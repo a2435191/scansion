@@ -63,7 +63,7 @@ let parse_nonvowel : nonvowel Parser.t =
   next 2 >>= of_two ||| (next 1 >>= of_one)
 
 let parse_phone_info : phone_info Parser.t =
-  parse_nonvowel <&> mk_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
+  mk_nonvowel <$> parse_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
 
 (** Errors on an empty list *)
 let parse_rev_phone_infos : phone_info list Parser.t =
