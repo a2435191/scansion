@@ -1,43 +1,48 @@
 type index = int
-type 'a t = string -> index -> (int * 'a) option
+type err = { str : string; loc : index; reason : string option }
+
+let raw_err ?(reason = None) str loc = { str; loc; reason }
+
+type 'a t = string -> index -> (int * 'a, err) result
 type 'a parser = 'a t
 
-let pure (a : 'a) : 'a t = fun _ _ -> Some (0, a)
-let err : 'a t = fun _ _ -> None
-let eval p ?(start = 0) str = Option.map snd (p str start)
+let pure (a : 'a) : 'a t = fun _ _ -> Ok (0, a)
+let err e = _
+let eval p ?(start = 0) str = Result.map snd (p str start)
 
 let map (f : 'a -> 'b) (ma : 'a t) : 'b t =
  fun str start ->
-  match ma str start with None -> None | Some (i, a) -> Some (i, f a)
+  match ma str start with Error e -> Error e | Ok (i, a) -> Ok (i, f a)
 
 let seq (mf : ('a -> 'b) t) (ma : 'a t) : 'b t =
  fun str start ->
   match mf str start with
-  | None -> None
-  | Some (delta1, f) -> (
+  | Error e -> Error e
+  | Ok (delta1, f) -> (
       match ma str (start + delta1) with
-      | None -> None
-      | Some (delta2, a) -> Some (delta1 + delta2, f a))
+      | Error e -> Error e
+      | Ok (delta2, a) -> Ok (delta1 + delta2, f a))
 
 let bind (ma : 'a t) (f : 'a -> 'b t) : 'b t =
  fun str start ->
   match ma str start with
-  | None -> None
-  | Some (delta1, a) -> (
+  | Error e -> Error e
+  | Ok (delta1, a) -> (
       match f a str (start + delta1) with
-      | None -> None
-      | Some (delta2, b) -> Some (delta1 + delta2, b))
+      | Error e -> Error e
+      | Ok (delta2, b) -> Ok (delta1 + delta2, b))
 
 let bind_with_fn (p : 'a t) (f : 'a -> 'b option) : 'b t =
  fun str start ->
   match p str start with
-  | None -> None
-  | Some (delta, a) -> Option.map (fun b -> (delta, b)) (f a)
+  | Error e -> Error e
+  | Ok (delta, a) ->
+      Result.map (fun b -> (delta, b)) (Option.to_result ~none:_ (f a))
 
 let either (p : 'a t) (q : 'a t) : 'a t =
  fun str start ->
   let p_result = p str start in
-  if Option.is_some p_result then p_result else q str start
+  if Result.is_ok p_result then p_result else q str start
 
 module Notation = struct
   let ( <$> ) = map
@@ -52,7 +57,7 @@ open Notation
 let expect c : unit t =
  fun str start ->
   let len = String.length str in
-  if start + 1 > len || str.[start] != c then None else Some (1, ())
+  if start + 1 > len || str.[start] != c then Error _ else Ok (1, ())
 
 let space = expect ' '
 
@@ -60,13 +65,13 @@ let end_ : unit t =
  fun str start ->
   let len = String.length str in
   assert (start <= len);
-  if start = len then Some (0, ()) else None
+  if start = len then Ok (0, ()) else Error _
 
 let next n : string t =
   if n < 0 then invalid_arg "next n"
   else fun str start ->
-    if n + start > String.length str then None
-    else Some (n, String.sub str start n)
+    if n + start > String.length str then Error _
+    else Ok (n, String.sub str start n)
 
 (** Parse as many repeated [p] as possible. Returns in reversed order. Can
     return an empty list *)
@@ -74,18 +79,18 @@ let many_rev (p : 'a t) : 'a list t =
  fun str start ->
   let rec go consumed_so_far acc =
     match p str (start + consumed_so_far) with
-    | None -> (consumed_so_far, acc)
-    | Some (delta, result) -> go (consumed_so_far + delta) (result :: acc)
+    | Error _ -> (consumed_so_far, acc)
+    | Ok (delta, result) -> go (consumed_so_far + delta) (result :: acc)
   in
-  Some (go 0 [])
+  Ok (go 0 [])
 
 let many p = List.rev <$> many_rev p
-let many1 p = many p >>= fun l -> if List.is_empty l then err else pure l
+let many1 p = many p >>= fun l -> if List.is_empty l then _ else pure l
 
 let nonempty_word is_allowed : string t =
  fun str start ->
   let len = String.length str in
-  if start >= len || not (is_allowed str.[start]) then None
+  if start >= len || not (is_allowed str.[start]) then Error _
   else
     let rec go i chars =
       assert (i <= len);
@@ -97,7 +102,7 @@ let nonempty_word is_allowed : string t =
     let chars = go start [] in
     assert (not List.(is_empty chars));
     let len = List.length chars in
-    Some (len, String.of_seq List.(to_seq (rev chars)))
+    Ok (len, String.of_seq List.(to_seq (rev chars)))
 
 let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
 let num : int t = bind_with_fn (nonempty_word is_num_char) int_of_string_opt
