@@ -2,14 +2,6 @@ open Types
 open Parser
 open Parser.Notation
 
-let int_of_stress : stress -> int = function Zero -> 0 | One -> 1 | Two -> 2
-
-let stress_of_int : int -> stress option = function
-  | 0 -> Some Zero
-  | 1 -> Some One
-  | 2 -> Some Two
-  | _ -> None
-
 let parse_stress : stress Parser.t =
   next 1 >>= function
   | "0" -> pure Zero
