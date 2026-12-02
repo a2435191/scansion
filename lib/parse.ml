@@ -10,34 +10,12 @@ let stress_of_int : int -> stress option = function
   | 2 -> Some Two
   | _ -> None
 
-let string_of_stress : stress -> string = function
-  | Zero -> "0"
-  | One -> "1"
-  | Two -> "2"
-
 let parse_stress : stress Parser.t =
   next 1 >>= function
   | "0" -> pure Zero
   | "1" -> pure One
   | "2" -> pure Two
   | _ -> err
-
-let string_of_vowel : vowel -> string = function
-  | AA -> "AA"
-  | AE -> "AE"
-  | AH -> "AH"
-  | AO -> "AO"
-  | AW -> "AW"
-  | AY -> "AY"
-  | EH -> "EH"
-  | ER -> "ER"
-  | EY -> "EY"
-  | IH -> "IH"
-  | IY -> "IY"
-  | OW -> "OW"
-  | OY -> "OY"
-  | UH -> "UH"
-  | UW -> "UW"
 
 let parse_vowel : vowel Parser.t =
   next 2 >>= function
@@ -57,32 +35,6 @@ let parse_vowel : vowel Parser.t =
   | "UH" -> pure UH
   | "UW" -> pure UW
   | _ -> err
-
-let string_of_nonvowel : nonvowel -> string = function
-  | B -> "B"
-  | CH -> "CH"
-  | D -> "D"
-  | DH -> "DH"
-  | F -> "F"
-  | G -> "G"
-  | HH -> "HH"
-  | JH -> "JH"
-  | K -> "K"
-  | L -> "L"
-  | M -> "M"
-  | N -> "N"
-  | NG -> "NG"
-  | P -> "P"
-  | R -> "R"
-  | S -> "S"
-  | SH -> "SH"
-  | T -> "T"
-  | TH -> "TH"
-  | V -> "V"
-  | W -> "W"
-  | Y -> "Y"
-  | Z -> "Z"
-  | ZH -> "ZH"
 
 let parse_nonvowel : nonvowel Parser.t =
   let of_one = function
@@ -117,10 +69,6 @@ let parse_nonvowel : nonvowel Parser.t =
   in
   (* look at 2-ahead FIRST otherwise e.g. TH will parse as T and then fail later *)
   next 2 >>= of_two ||| (next 1 >>= of_one)
-
-let string_of_phone_info : phone_info -> string = function
-  | Nonvowel nv -> string_of_nonvowel nv
-  | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
 let parse_phone_info : phone_info Parser.t =
   (parse_nonvowel <&> (fun nv -> Nonvowel nv))
@@ -199,18 +147,6 @@ let parse_opt_paren_num : int Parser.t =
    parse_num  >>= fun n ->
    expect ')' <&> fun () -> n) [@ocamlformat "disable"]
   ||| pure 1
-
-let string_of_word_info { word; which_variant; rev_phones; comment } =
-  let num_string =
-    if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
-  in
-  let comment_string =
-    match comment with None -> [] | Some c -> [ "# " ^ c ]
-  in
-
-  String.concat " "
-    (((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
-    @ comment_string)
 
 (** match ` # comment` *)
 let parse_comment : string option Parser.t =

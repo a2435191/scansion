@@ -9,7 +9,7 @@ let () =
         match parsed with
         | None -> Printf.printf "Failed to parse input `%s`\n%!" line
         | Some (_, word_info) ->
-            let to_string = Parse.string_of_word_info word_info in
+            let to_string = Print.string_of_word_info word_info in
             let roundtrips = Parse.parse_line to_string 0 = parsed in
             assert roundtrips)
     (* print_endline line) *)
