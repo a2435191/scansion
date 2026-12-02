@@ -26,6 +26,12 @@ let bind (ma : 'a t) (f : 'a -> 'b t) : 'b t =
       | None -> None
       | Some (delta2, b) -> Some (delta1 + delta2, b))
 
+let bind_with_fn (p : 'a t) (f : 'a -> 'b option) : 'b t =
+ fun str start ->
+  match p str start with
+  | None -> None
+  | Some (delta, a) -> Option.map (fun b -> (delta, b)) (f a)
+
 let either (p : 'a t) (q : 'a t) : 'a t =
  fun str start ->
   let p_result = p str start in
@@ -91,23 +97,4 @@ let nonempty_word is_allowed : string t =
     Some (len, String.of_seq List.(to_seq (rev chars)))
 
 let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
-
-let num : int t =
- fun str start ->
-  let len = String.length str in
-  if start > len then None
-  else if start = len then None
-  else if not (is_num_char str.[start]) then None
-  else
-    let rec go n_consumed acc =
-      let i = start + n_consumed in
-      assert (i <= len);
-      if i = len then (n_consumed, acc)
-      else
-        let c = str.[i] in
-        if is_num_char c then
-          let digit = Char.(code c - code '0') in
-          go (n_consumed + 1) ((10 * acc) + digit)
-        else (n_consumed, acc)
-    in
-    Some (go 0 0)
+let num : int t = bind_with_fn (nonempty_word is_num_char) int_of_string_opt
