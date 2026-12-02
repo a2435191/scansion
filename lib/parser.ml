@@ -2,6 +2,7 @@ type index = int
 type 'a t = string -> index -> (int * 'a) option
 
 let pure (a : 'a) : 'a t = fun _ _ -> Some (0, a)
+let err : 'a t = fun _ _ -> None
 
 let map (f : 'a -> 'b) (ma : 'a t) : 'b t =
  fun str start ->
@@ -52,3 +53,9 @@ let end_ : unit t =
   let len = String.length str in
   assert (start <= len);
   if start = len then Some (0, ()) else None
+
+let next n : string t =
+  if n < 0 then invalid_arg "get n"
+  else fun str start ->
+    if n + start > String.length str then None
+    else Some (n, String.sub str start n)
