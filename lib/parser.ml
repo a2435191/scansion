@@ -55,7 +55,7 @@ let end_ : unit t =
   if start = len then Some (0, ()) else None
 
 let next n : string t =
-  if n < 0 then invalid_arg "get n"
+  if n < 0 then invalid_arg "next n"
   else fun str start ->
     if n + start > String.length str then None
     else Some (n, String.sub str start n)
