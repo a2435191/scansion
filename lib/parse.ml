@@ -200,13 +200,6 @@ let parse_opt_paren_num : int Parser.t =
    expect ')' <&> fun () -> n) [@ocamlformat "disable"]
   ||| pure 1
 
-type word_info = {
-  word : string;
-  which_variant : int;
-  rev_phones : phone_info list;
-  comment : string option;
-}
-
 let string_of_word_info { word; which_variant; rev_phones; comment } =
   let num_string =
     if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
