@@ -69,7 +69,7 @@ end
 
 open Notation
 
-let expect c : unit t =
+let expect_char c : unit t =
  fun str start ->
   let len = String.length str in
   if start + 1 > len then
@@ -78,7 +78,7 @@ let expect c : unit t =
     (err "Expected `%c`, but got `%c` instead" c str.[start]) str (start + 1)
   else Ok (1, ())
 
-let space = expect ' '
+let space = expect_char ' '
 
 let end_ : unit t =
  fun str start ->

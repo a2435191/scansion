@@ -76,14 +76,14 @@ let is_word_char : char -> bool = function
   | _ -> false
 
 let parse_paren_num : int Parser.t =
-  expect '(' >>= fun () ->
+  expect_char '(' >>= fun () ->
   num >>= fun n ->
-  expect ')' <&> fun () -> n
+  expect_char ')' <&> fun () -> n
 
 (** match ` # comment` *)
 let parse_comment : string option Parser.t =
   (space >>= fun () ->
-  expect '#' >>= fun () ->
+  expect_char '#' >>= fun () ->
   space >>= fun () ->
   (nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
   ||| pure None

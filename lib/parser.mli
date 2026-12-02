@@ -31,7 +31,7 @@ module Notation : sig
   (** [bind] *)
 end
 
-val expect : char -> unit t
+val expect_char : char -> unit t
 val space : unit t
 val end_ : unit t
 val next : index -> string t
