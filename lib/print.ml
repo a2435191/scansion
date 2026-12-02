@@ -52,7 +52,7 @@ let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
-let string_of_word_info { word; which_variant; rev_phones; comment } =
+let string_of_word_info { word; which_variant; phones; comment } =
   let num_string =
     if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
   in
@@ -61,5 +61,5 @@ let string_of_word_info { word; which_variant; rev_phones; comment } =
   in
 
   String.concat " "
-    (((word ^ num_string) :: List.rev_map string_of_phone_info rev_phones)
+    (((word ^ num_string) :: List.map string_of_phone_info phones)
     @ comment_string)

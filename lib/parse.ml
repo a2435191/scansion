@@ -66,11 +66,9 @@ let parse_phone_info : phone_info Parser.t =
   mk_nonvowel <$> parse_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
 
 (** Errors on an empty list *)
-let parse_rev_phone_infos : phone_info list Parser.t =
-  many_rev (space >>= fun () -> parse_phone_info) >>= fun l ->
+let parse_phone_infos : phone_info list Parser.t =
+  many (space >>= fun () -> parse_phone_info) >>= fun l ->
   if List.is_empty l then err else pure l
-
-(* NOTE: [phones] is in reverse order of appearance *)
 
 let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
@@ -92,6 +90,6 @@ let parse_comment : string option Parser.t =
 let parse_line : word_info Parser.t =
   nonempty_word is_word_char >>= fun word ->
   (parse_paren_num ||| pure 1) [@ocamlformat "disable"] >>= fun which_variant ->
-  parse_rev_phone_infos >>= fun rev_phones ->
+  parse_phone_infos >>= fun phones ->
   parse_comment >>= fun comment ->
-  end_ <&> fun () -> { word; which_variant; rev_phones; comment }
+  end_ <&> fun () -> { word; which_variant; phones; comment }
