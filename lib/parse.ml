@@ -111,28 +111,6 @@ let parse_nonempty_word is_allowed : string Parser.t =
     let len = List.length chars in
     Some (len, String.of_seq List.(to_seq (rev chars)))
 
-let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
-
-let parse_num : int Parser.t =
- fun str start ->
-  let len = String.length str in
-  if start > len then None
-  else if start = len then None
-  else if not (is_num_char str.[start]) then None
-  else
-    let rec go n_consumed acc =
-      let i = start + n_consumed in
-      assert (i <= len);
-      if i = len then (n_consumed, acc)
-      else
-        let c = str.[i] in
-        if is_num_char c then
-          let digit = Char.(code c - code '0') in
-          go (n_consumed + 1) ((10 * acc) + digit)
-        else (n_consumed, acc)
-    in
-    Some (go 0 0)
-
 (** Returns 1 if fails to parse *)
 let parse_opt_paren_num : int Parser.t =
   (expect '(' >>= fun () ->
