@@ -4,6 +4,7 @@ type 'a parser = 'a t
 
 val pure : 'a -> 'a t
 val map : ('a -> 'b) -> 'a t -> 'b t
+val eval : 'a t -> ?start:index -> string -> 'a option
 val seq : ('a -> 'b) t -> 'a t -> 'b t
 val bind : 'a t -> ('a -> 'b t) -> 'b t
 val bind_with_fn : 'a t -> ('a -> 'b option) -> 'b t

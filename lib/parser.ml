@@ -3,6 +3,7 @@ type 'a t = string -> index -> (int * 'a) option
 
 let pure (a : 'a) : 'a t = fun _ _ -> Some (0, a)
 let err : 'a t = fun _ _ -> None
+let eval p ?(start = 0) str = Option.map snd (p str start)
 
 let map (f : 'a -> 'b) (ma : 'a t) : 'b t =
  fun str start ->
