@@ -1,13 +1,15 @@
 type index = int
 type err = { str : string; loc : index; reason : string option }
 
-let raw_err ?(reason = None) str loc = { str; loc; reason }
+let raw_err ?reason str loc = { str; loc; reason }
 
 type 'a t = string -> index -> (int * 'a, err) result
 type 'a parser = 'a t
 
 let pure (a : 'a) : 'a t = fun _ _ -> Ok (0, a)
-let err e = _
+let err ~reason : 'a t = fun str loc -> Error (raw_err ~reason str loc)
+
+(* let err e = _ *)
 let eval p ?(start = 0) str = Result.map snd (p str start)
 
 let map (f : 'a -> 'b) (ma : 'a t) : 'b t =
@@ -36,8 +38,10 @@ let bind_with_fn (p : 'a t) (f : 'a -> 'b option) : 'b t =
  fun str start ->
   match p str start with
   | Error e -> Error e
-  | Ok (delta, a) ->
-      Result.map (fun b -> (delta, b)) (Option.to_result ~none:_ (f a))
+  | Ok (delta, a) -> (
+      match f a with
+      | Some b -> Ok (delta, b)
+      | None -> err ~reason:"bind_with_fn threw" str (start + delta))
 
 let either (p : 'a t) (q : 'a t) : 'a t =
  fun str start ->
@@ -57,7 +61,13 @@ open Notation
 let expect c : unit t =
  fun str start ->
   let len = String.length str in
-  if start + 1 > len || str.[start] != c then Error _ else Ok (1, ())
+  if start + 1 > len then
+    let reason = "Expected `%c`, but at end of string" in
+    err ~reason str (start + 1)
+  else if str.[start] != c then
+    let reason = "Expected `%c`, but got `%c` instead" in
+    err ~reason str (start + 1)
+  else Ok (1, ())
 
 let space = expect ' '
 
@@ -65,12 +75,14 @@ let end_ : unit t =
  fun str start ->
   let len = String.length str in
   assert (start <= len);
-  if start = len then Ok (0, ()) else Error _
+  if start = len then Ok (0, ())
+  else err ~reason:"Expected no more chars" str start
 
 let next n : string t =
   if n < 0 then invalid_arg "next n"
   else fun str start ->
-    if n + start > String.length str then Error _
+    if n + start > String.length str then
+      err ~reason:"Tried to read %d chars but too few remaining" str start
     else Ok (n, String.sub str start n)
 
 (** Parse as many repeated [p] as possible. Returns in reversed order. Can
@@ -85,12 +97,16 @@ let many_rev (p : 'a t) : 'a list t =
   Ok (go 0 [])
 
 let many p = List.rev <$> many_rev p
-let many1 p = many p >>= fun l -> if List.is_empty l then _ else pure l
+
+let many1 p =
+  many p >>= fun l ->
+  if List.is_empty l then err ~reason:"many1: empty list" else pure l
 
 let nonempty_word is_allowed : string t =
  fun str start ->
   let len = String.length str in
-  if start >= len || not (is_allowed str.[start]) then Error _
+  if start >= len || not (is_allowed str.[start]) then
+    err ~reason:"nonempty_word: zero allowd chars to read" str start
   else
     let rec go i chars =
       assert (i <= len);
