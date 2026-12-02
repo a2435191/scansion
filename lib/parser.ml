@@ -1,5 +1,6 @@
 type index = int
 type 'a t = string -> index -> (int * 'a) option
+type 'a parser = 'a t
 
 let pure (a : 'a) : 'a t = fun _ _ -> Some (0, a)
 let err : 'a t = fun _ _ -> None
