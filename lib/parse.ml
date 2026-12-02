@@ -3,64 +3,64 @@ open Parser
 open Parser.Notation
 
 let parse_stress : stress Parser.t =
-  next 1 >>= function
-  | "0" -> pure Zero
-  | "1" -> pure One
-  | "2" -> pure Two
-  | _ -> err
+  bind_with_fn (next 1) (function
+    | "0" -> Some Zero
+    | "1" -> Some One
+    | "2" -> Some Two
+    | _ -> None)
 
 let parse_vowel : vowel Parser.t =
-  next 2 >>= function
-  | "AA" -> pure AA
-  | "AE" -> pure AE
-  | "AH" -> pure AH
-  | "AO" -> pure AO
-  | "AW" -> pure AW
-  | "AY" -> pure AY
-  | "EH" -> pure EH
-  | "ER" -> pure ER
-  | "EY" -> pure EY
-  | "IH" -> pure IH
-  | "IY" -> pure IY
-  | "OW" -> pure OW
-  | "OY" -> pure OY
-  | "UH" -> pure UH
-  | "UW" -> pure UW
-  | _ -> err
+  bind_with_fn (next 2) (function
+    | "AA" -> Some AA
+    | "AE" -> Some AE
+    | "AH" -> Some AH
+    | "AO" -> Some AO
+    | "AW" -> Some AW
+    | "AY" -> Some AY
+    | "EH" -> Some EH
+    | "ER" -> Some ER
+    | "EY" -> Some EY
+    | "IH" -> Some IH
+    | "IY" -> Some IY
+    | "OW" -> Some OW
+    | "OY" -> Some OY
+    | "UH" -> Some UH
+    | "UW" -> Some UW
+    | _ -> None)
 
 let parse_nonvowel : nonvowel Parser.t =
   let of_one = function
-    | "B" -> pure B
-    | "D" -> pure D
-    | "F" -> pure F
-    | "G" -> pure G
-    | "K" -> pure K
-    | "L" -> pure L
-    | "M" -> pure M
-    | "N" -> pure N
-    | "P" -> pure P
-    | "R" -> pure R
-    | "S" -> pure S
-    | "T" -> pure T
-    | "V" -> pure V
-    | "W" -> pure W
-    | "Y" -> pure Y
-    | "Z" -> pure Z
-    | _ -> err
+    | "B" -> Some B
+    | "D" -> Some D
+    | "F" -> Some F
+    | "G" -> Some G
+    | "K" -> Some K
+    | "L" -> Some L
+    | "M" -> Some M
+    | "N" -> Some N
+    | "P" -> Some P
+    | "R" -> Some R
+    | "S" -> Some S
+    | "T" -> Some T
+    | "V" -> Some V
+    | "W" -> Some W
+    | "Y" -> Some Y
+    | "Z" -> Some Z
+    | _ -> None
   in
   let of_two = function
-    | "CH" -> pure CH
-    | "DH" -> pure DH
-    | "HH" -> pure HH
-    | "JH" -> pure JH
-    | "NG" -> pure NG
-    | "SH" -> pure SH
-    | "TH" -> pure TH
-    | "ZH" -> pure ZH
-    | _ -> err
+    | "CH" -> Some CH
+    | "DH" -> Some DH
+    | "HH" -> Some HH
+    | "JH" -> Some JH
+    | "NG" -> Some NG
+    | "SH" -> Some SH
+    | "TH" -> Some TH
+    | "ZH" -> Some ZH
+    | _ -> None
   in
   (* look at 2-ahead FIRST otherwise e.g. TH will parse as T and then fail later *)
-  next 2 >>= of_two ||| (next 1 >>= of_one)
+  bind_with_fn (next 2) of_two ||| bind_with_fn (next 1) of_one
 
 let parse_phone_info : phone_info Parser.t =
   mk_nonvowel <$> parse_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
