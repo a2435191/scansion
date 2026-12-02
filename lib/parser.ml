@@ -42,14 +42,16 @@ let bind (ma : 'a t) (f : 'a -> 'b t) : 'b t =
       | Error e -> Error e
       | Ok (delta2, b) -> Ok (delta1 + delta2, b))
 
-let bind_with_fn (p : 'a t) (f : 'a -> 'b option) : 'b t =
+let bind_with_fn (p : 'a t) ?(name = "<unknown function>") (f : 'a -> 'b option)
+    : 'b t =
  fun str start ->
   match p str start with
   | Error e -> Error e
   | Ok (delta, a) -> (
       match f a with
       | Some b -> Ok (delta, b)
-      | None -> err "bind_with_fn threw" str (start + delta))
+      | None -> (err "bind_with_fn threw (calling %s)" name) str (start + delta)
+      )
 
 let either (p : 'a t) (q : 'a t) : 'a t =
  fun str start ->
@@ -126,4 +128,8 @@ let nonempty_word is_allowed : string t =
     Ok (len, String.of_seq List.(to_seq (rev chars)))
 
 let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
-let num : int t = bind_with_fn (nonempty_word is_num_char) int_of_string_opt
+
+let num : int t =
+  bind_with_fn
+    (nonempty_word is_num_char)
+    int_of_string_opt ~name:"int_of_string_opt"

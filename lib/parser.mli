@@ -8,7 +8,7 @@ val map : ('a -> 'b) -> 'a t -> 'b t
 val eval : 'a t -> ?start:index -> string -> ('a, err) result
 val seq : ('a -> 'b) t -> 'a t -> 'b t
 val bind : 'a t -> ('a -> 'b t) -> 'b t
-val bind_with_fn : 'a t -> ('a -> 'b option) -> 'b t
+val bind_with_fn : 'a t -> ?name:string -> ('a -> 'b option) -> 'b t
 val either : 'a t -> 'a t -> 'a t
 
 module Notation : sig

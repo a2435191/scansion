@@ -3,30 +3,31 @@ open Parser
 open Parser.Notation
 
 let parse_stress : stress Parser.t =
-  bind_with_fn (next 1) (function
-    | "0" -> Some Zero
-    | "1" -> Some One
-    | "2" -> Some Two
-    | _ -> None)
+  bind_with_fn (next 1)
+    (function
+      | "0" -> Some Zero | "1" -> Some One | "2" -> Some Two | _ -> None)
+    ~name:"<inside parse_stress>"
 
 let parse_vowel : vowel Parser.t =
-  bind_with_fn (next 2) (function
-    | "AA" -> Some AA
-    | "AE" -> Some AE
-    | "AH" -> Some AH
-    | "AO" -> Some AO
-    | "AW" -> Some AW
-    | "AY" -> Some AY
-    | "EH" -> Some EH
-    | "ER" -> Some ER
-    | "EY" -> Some EY
-    | "IH" -> Some IH
-    | "IY" -> Some IY
-    | "OW" -> Some OW
-    | "OY" -> Some OY
-    | "UH" -> Some UH
-    | "UW" -> Some UW
-    | _ -> None)
+  bind_with_fn (next 2)
+    (function
+      | "AA" -> Some AA
+      | "AE" -> Some AE
+      | "AH" -> Some AH
+      | "AO" -> Some AO
+      | "AW" -> Some AW
+      | "AY" -> Some AY
+      | "EH" -> Some EH
+      | "ER" -> Some ER
+      | "EY" -> Some EY
+      | "IH" -> Some IH
+      | "IY" -> Some IY
+      | "OW" -> Some OW
+      | "OY" -> Some OY
+      | "UH" -> Some UH
+      | "UW" -> Some UW
+      | _ -> None)
+    ~name:"<inside parse_vowel>"
 
 let parse_nonvowel : nonvowel Parser.t =
   let of_one = function
@@ -60,7 +61,8 @@ let parse_nonvowel : nonvowel Parser.t =
     | _ -> None
   in
   (* look at 2-ahead FIRST otherwise e.g. TH will parse as T and then fail later *)
-  bind_with_fn (next 2) of_two ||| bind_with_fn (next 1) of_one
+  bind_with_fn (next 2) of_two ~name:"of_two"
+  ||| bind_with_fn (next 1) of_one ~name:"of_one"
 
 let parse_phone_info : phone_info Parser.t =
   mk_nonvowel <$> parse_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
