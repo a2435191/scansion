@@ -32,5 +32,9 @@ val end_ : unit t
 val next : index -> string t
 val many_rev : 'a t -> 'a list t
 val many : 'a t -> 'a list t
+
+val many1 : 'a t -> 'a list t
+(** Never returns an empty list *)
+
 val nonempty_word : (char -> bool) -> string t
 val num : int t

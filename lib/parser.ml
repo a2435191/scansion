@@ -78,6 +78,7 @@ let many_rev (p : 'a t) : 'a list t =
   Some (go 0 [])
 
 let many p = List.rev <$> many_rev p
+let many1 p = many p >>= fun l -> if List.is_empty l then err else pure l
 
 let nonempty_word is_allowed : string t =
  fun str start ->
