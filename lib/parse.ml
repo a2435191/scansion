@@ -67,8 +67,7 @@ let parse_phone_info : phone_info Parser.t =
 
 (** Errors on an empty list *)
 let parse_phone_infos : phone_info list Parser.t =
-  many (space >>= fun () -> parse_phone_info) >>= fun l ->
-  if List.is_empty l then err else pure l
+  many1 (space >>= fun () -> parse_phone_info)
 
 let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
