@@ -84,10 +84,6 @@ let string_of_nonvowel : nonvowel -> string = function
   | Z -> "Z"
   | ZH -> "ZH"
 
-let string_of_phone_info : phone_info -> string = function
-  | Nonvowel nv -> string_of_nonvowel nv
-  | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
-
 let parse_nonvowel : nonvowel Parser.t =
   let of_one = function
     | "B" -> pure B
@@ -120,6 +116,10 @@ let parse_nonvowel : nonvowel Parser.t =
     | _ -> err
   in
   next 1 >>= of_one ||| (next 2 >>= of_two)
+
+let string_of_phone_info : phone_info -> string = function
+  | Nonvowel nv -> string_of_nonvowel nv
+  | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
 let parse_phone_info : phone_info Parser.t =
   (parse_nonvowel <&> (fun nv -> Nonvowel nv))
