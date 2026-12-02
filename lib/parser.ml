@@ -111,7 +111,7 @@ let nonempty_word is_allowed : string t =
  fun str start ->
   let len = String.length str in
   if start >= len || not (is_allowed str.[start]) then
-    err "nonempty_word: zero allowd chars to read" str start
+    err "nonempty_word: zero allowed chars to read" str start
   else
     let rec go i chars =
       assert (i <= len);
