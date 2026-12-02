@@ -60,6 +60,19 @@ let next n : string t =
     if n + start > String.length str then None
     else Some (n, String.sub str start n)
 
+(** Parse as many repeated [p] as possible. Returns in reversed order. Can
+    return an empty list *)
+let many_rev (p : 'a t) : 'a list t =
+ fun str start ->
+  let rec go consumed_so_far acc =
+    match p str (start + consumed_so_far) with
+    | None -> (consumed_so_far, acc)
+    | Some (delta, result) -> go (consumed_so_far + delta) (result :: acc)
+  in
+  Some (go 0 [])
+
+let many p = List.rev <$> many_rev p
+
 let nonempty_word is_allowed : string t =
  fun str start ->
   let len = String.length str in
