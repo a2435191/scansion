@@ -68,26 +68,11 @@ let parse_phone_info : phone_info Parser.t =
   ((fun vowel stress -> Vowel (vowel, stress)) <$> parse_vowel <*> parse_stress)
   [@@ocamlformat "disable"]
 
+(** Errors on an empty list *)
 let parse_rev_phone_infos : phone_info list Parser.t =
- fun str start ->
-  let len = String.length str in
-  let rec go consumed_so_far acc =
-    let i = start + consumed_so_far in
-    if i > len then None
-    else if i = len then Some (consumed_so_far, acc)
-    else
-      match space str i with
-      | None -> None
-      | Some _ -> (
-          match parse_phone_info str (i + 1) with
-          | None -> Some (consumed_so_far, acc)
-          | Some (delta, p_info) ->
-              go (consumed_so_far + 1 + delta) (p_info :: acc))
-  in
-  assert (start <= len);
-  match go 0 [] with
-  | None | Some (_, []) -> None
-  | Some (delta, phones) -> Some (delta, phones)
+  many_rev (space >>= fun () -> parse_phone_info) >>= fun l ->
+  if List.is_empty l then err else pure l
+
 (* NOTE: [phones] is in reverse order of appearance *)
 
 let is_word_char : char -> bool = function
