@@ -1,0 +1,36 @@
+type index = int
+type 'a t
+type 'a parser = 'a t
+
+val pure : 'a -> 'a t
+val map : ('a -> 'b) -> 'a t -> 'b t
+val seq : ('a -> 'b) t -> 'a t -> 'b t
+val bind : 'a t -> ('a -> 'b t) -> 'b t
+val bind_with_fn : 'a t -> ('a -> 'b option) -> 'b t
+val either : 'a t -> 'a t -> 'a t
+
+module Notation : sig
+  val ( <$> ) : ('a -> 'b) -> 'a t -> 'b t
+  (** [map] *)
+
+  val ( <&> ) : 'a t -> ('a -> 'b) -> 'b t
+  (** [map] but with arguments swapped *)
+
+  val ( <*> ) : ('a -> 'b) t -> 'a t -> 'b t
+  (** [seq] *)
+
+  val ( >>= ) : 'a t -> ('a -> 'b t) -> 'b t
+  (** [bind] *)
+
+  val ( ||| ) : 'a t -> 'a t -> 'a t
+  (** [either] *)
+end
+
+val expect : char -> unit t
+val space : unit t
+val end_ : unit t
+val next : index -> string t
+val many_rev : 'a t -> 'a list t
+val many : 'a t -> 'a list t
+val nonempty_word : (char -> bool) -> string t
+val num : int t
