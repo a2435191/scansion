@@ -40,3 +40,4 @@ val many1 : 'a t -> 'a list t
 
 val nonempty_word : (char -> bool) -> string t
 val num : int t
+val print_err : ?ch:out_channel -> err -> unit

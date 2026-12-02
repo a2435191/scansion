@@ -6,6 +6,13 @@ type 'a parser = 'a t
 let pure (a : 'a) : 'a t = fun _ _ -> Ok (0, a)
 let err ~reason : 'a t = fun str loc -> Error { reason = Some reason; str; loc }
 
+let print_err ?(ch = stdout) { str; loc; reason } =
+  let open Printf in
+  fprintf ch "Parse error: %s\n"
+    (Option.value reason ~default:"<no message provided>");
+  fprintf ch "%s\n" str;
+  fprintf ch "%s^%d\n%!" (String.make loc ' ') loc
+
 (* let err e = _ *)
 let eval p ?(start = 0) str = Result.map snd (p str start)
 
