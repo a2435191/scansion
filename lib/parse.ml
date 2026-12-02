@@ -1,4 +1,6 @@
 open Types
+open Parser
+open Parser.Notation
 
 let int_of_stress : stress -> int = function Zero -> 0 | One -> 1 | Two -> 2
 
@@ -14,14 +16,11 @@ let string_of_stress : stress -> string = function
   | Two -> "2"
 
 let parse_stress : stress Parser.t =
- fun str start ->
-  if start + 1 > String.length str then None
-  else
-    match str.[start] with
-    | '0' -> Some (1, Zero)
-    | '1' -> Some (1, One)
-    | '2' -> Some (1, Two)
-    | _ -> None
+  next 1 >>= function
+  | "0" -> pure Zero
+  | "1" -> pure One
+  | "2" -> pure Two
+  | _ -> err
 
 let string_of_vowel : vowel -> string = function
   | AA -> "AA"
@@ -41,28 +40,23 @@ let string_of_vowel : vowel -> string = function
   | UW -> "UW"
 
 let parse_vowel : vowel Parser.t =
- fun str start ->
-  if start + 2 > String.length str then None
-  else
-    let c0 = str.[start] and c1 = str.[start + 1] in
-    (match (c0, c1) with
-      | 'A', 'A' -> Some AA
-      | 'A', 'E' -> Some AE
-      | 'A', 'H' -> Some AH
-      | 'A', 'O' -> Some AO
-      | 'A', 'W' -> Some AW
-      | 'A', 'Y' -> Some AY
-      | 'E', 'H' -> Some EH
-      | 'E', 'R' -> Some ER
-      | 'E', 'Y' -> Some EY
-      | 'I', 'H' -> Some IH
-      | 'I', 'Y' -> Some IY
-      | 'O', 'W' -> Some OW
-      | 'O', 'Y' -> Some OY
-      | 'U', 'H' -> Some UH
-      | 'U', 'W' -> Some UW
-      | _ -> None)
-    |> Option.map (Pair.make 2)
+  next 2 >>= function
+  | "AA" -> pure AA
+  | "AE" -> pure AE
+  | "AH" -> pure AH
+  | "AO" -> pure AO
+  | "AW" -> pure AW
+  | "AY" -> pure AY
+  | "EH" -> pure EH
+  | "ER" -> pure ER
+  | "EY" -> pure EY
+  | "IH" -> pure IH
+  | "IY" -> pure IY
+  | "OW" -> pure OW
+  | "OY" -> pure OY
+  | "UH" -> pure UH
+  | "UW" -> pure UW
+  | _ -> err
 
 let string_of_nonvowel : nonvowel -> string = function
   | B -> "B"
@@ -94,46 +88,38 @@ let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
 
-open Parser
-open Parser.Notation
-
 let parse_nonvowel : nonvowel Parser.t =
- fun str start ->
-  let len = String.length str in
-  if start + 1 > len then None
-  else if start + 2 > len || str.[start + 1] = ' ' then
-    (match str.[start] with
-      | 'B' -> Some B
-      | 'D' -> Some D
-      | 'F' -> Some F
-      | 'G' -> Some G
-      | 'K' -> Some K
-      | 'L' -> Some L
-      | 'M' -> Some M
-      | 'N' -> Some N
-      | 'P' -> Some P
-      | 'R' -> Some R
-      | 'S' -> Some S
-      | 'T' -> Some T
-      | 'V' -> Some V
-      | 'W' -> Some W
-      | 'Y' -> Some Y
-      | 'Z' -> Some Z
-      | _ -> None)
-    |> Option.map (Pair.make 1)
-  else
-    let c0 = str.[start] and c1 = str.[start + 1] in
-    (match (c0, c1) with
-      | 'C', 'H' -> Some CH
-      | 'D', 'H' -> Some DH
-      | 'H', 'H' -> Some HH
-      | 'J', 'H' -> Some JH
-      | 'N', 'G' -> Some NG
-      | 'S', 'H' -> Some SH
-      | 'T', 'H' -> Some TH
-      | 'Z', 'H' -> Some ZH
-      | _ -> None)
-    |> Option.map (Pair.make 2)
+  let of_one = function
+    | "B" -> pure B
+    | "D" -> pure D
+    | "F" -> pure F
+    | "G" -> pure G
+    | "K" -> pure K
+    | "L" -> pure L
+    | "M" -> pure M
+    | "N" -> pure N
+    | "P" -> pure P
+    | "R" -> pure R
+    | "S" -> pure S
+    | "T" -> pure T
+    | "V" -> pure V
+    | "W" -> pure W
+    | "Y" -> pure Y
+    | "Z" -> pure Z
+    | _ -> err
+  in
+  let of_two = function
+    | "CH" -> pure CH
+    | "DH" -> pure DH
+    | "HH" -> pure HH
+    | "JH" -> pure JH
+    | "NG" -> pure NG
+    | "SH" -> pure SH
+    | "TH" -> pure TH
+    | "ZH" -> pure ZH
+    | _ -> err
+  in
+  next 1 >>= of_one ||| (next 2 >>= of_two)
 
 let parse_phone_info : phone_info Parser.t =
   (parse_nonvowel <&> (fun nv -> Nonvowel nv))
