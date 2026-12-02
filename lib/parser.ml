@@ -60,7 +60,7 @@ let next n : string t =
     if n + start > String.length str then None
     else Some (n, String.sub str start n)
 
-let parse_nonempty_word is_allowed : string t =
+let nonempty_word is_allowed : string t =
  fun str start ->
   let len = String.length str in
   if start >= len || not (is_allowed str.[start]) then None
@@ -79,7 +79,7 @@ let parse_nonempty_word is_allowed : string t =
 
 let is_num_char : char -> bool = function '0' .. '9' -> true | _ -> false
 
-let parse_num : int t =
+let num : int t =
  fun str start ->
   let len = String.length str in
   if start > len then None

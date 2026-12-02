@@ -96,7 +96,7 @@ let is_word_char : char -> bool = function
 
 let parse_paren_num : int Parser.t =
   expect '(' >>= fun () ->
-  parse_num >>= fun n ->
+  num >>= fun n ->
   expect ')' <&> fun () -> n
 
 (** match ` # comment` *)
@@ -104,11 +104,11 @@ let parse_comment : string option Parser.t =
   (space >>= fun () ->
   expect '#' >>= fun () ->
   space >>= fun () ->
-  (parse_nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
+  (nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
   ||| pure None
 
 let parse_line : word_info Parser.t =
-  parse_nonempty_word is_word_char >>= fun word ->
+  nonempty_word is_word_char >>= fun word ->
   (parse_paren_num ||| pure 1) [@ocamlformat "disable"] >>= fun which_variant ->
   parse_rev_phone_infos >>= fun rev_phones ->
   parse_comment >>= fun comment ->
