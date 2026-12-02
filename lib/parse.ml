@@ -115,7 +115,8 @@ let parse_nonvowel : nonvowel Parser.t =
     | "ZH" -> pure ZH
     | _ -> err
   in
-  next 1 >>= of_one ||| (next 2 >>= of_two)
+  (* look at 2-ahead FIRST otherwise e.g. TH will parse as T and then fail later *)
+  next 2 >>= of_two ||| (next 1 >>= of_one)
 
 let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
