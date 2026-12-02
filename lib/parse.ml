@@ -94,23 +94,6 @@ let is_word_char : char -> bool = function
   | 'a' .. 'z' | '\'' | '-' | '.' -> true
   | _ -> false
 
-let parse_nonempty_word is_allowed : string Parser.t =
- fun str start ->
-  let len = String.length str in
-  if start >= len || not (is_allowed str.[start]) then None
-  else
-    let rec go i chars =
-      assert (i <= len);
-      if i = len then chars
-      else
-        let c = str.[i] in
-        if is_allowed c then go (i + 1) (c :: chars) else chars
-    in
-    let chars = go start [] in
-    assert (not List.(is_empty chars));
-    let len = List.length chars in
-    Some (len, String.of_seq List.(to_seq (rev chars)))
-
 let parse_paren_num : int Parser.t =
   expect '(' >>= fun () ->
   parse_num >>= fun n ->
