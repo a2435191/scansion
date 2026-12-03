@@ -88,10 +88,12 @@ let stress_assignments arr : assignment list =
     (* "If the number of syllables is more than ten, a check is made to determine 
         whether the line contains any extra-metrical syllables, or whether two adjacent 
         syllables may be assigned to a single position..." *)
-    let rec go i metric non_metric =
+    let rec go i metric non_metric just_did_elision =
       (* i: which syllable. 
          metric: # metric positions left. 
-         non_metric: # non_metric positions left (at end) *)
+         non_metric: # non_metric positions left (at end)
+         just_did_elision: true iff the parent tried to do elision,
+          so we don't do two in a row *)
       assert (0 <= i);
       assert (i <= n);
       assert (metric >= 0);
@@ -104,22 +106,26 @@ let stress_assignments arr : assignment list =
           (* use extra non-metric syllables if we're out of metric ones *)
           if non_metric > 0 && stress = Unstressed_syll then
             List.(map (cons Unstressed_syll))
-              (go (i + 1) metric (non_metric - 1))
+              (go (i + 1) metric (non_metric - 1) false)
           else []
         else
           (* Here we can elide or not. We try both *)
           let elide_now =
-            if i + 1 < n && Syllable.can_elide arr.(i) arr.(i + 1) then
+            if
+              (not just_did_elision)
+              && i + 1 < n
+              && Syllable.can_elide arr.(i) arr.(i + 1)
+            then
               List.(map (cons Sonorant_sequence))
-                (go (i + 2) (metric - 1) non_metric)
+                (go (i + 2) (metric - 1) non_metric true)
             else []
           in
           let dont_elide_now =
-            List.(map (cons stress)) (go (i + 1) (metric - 1) non_metric)
+            List.(map (cons stress)) (go (i + 1) (metric - 1) non_metric false)
           in
           elide_now @ dont_elide_now
     in
-    go 0 10 2
+    go 0 10 2 false
     |> List.map (fun stresses ->
         { first_w = true; stresses = Array.of_list stresses })
   else if n < 9 then []
