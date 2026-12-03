@@ -33,17 +33,10 @@ let parse_paren_num : int Parser.t =
   let* () = expect_char ')' in
   pure n
 
-(* (** match ` # comment` *)
-let parse_comment : string option Parser.t =
-  (expect " # " >>= fun () ->
-  (nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
-  ||| pure None *)
-
 let parse_line : word_info Parser.t =
   let* word = nonempty_word is_word_char in
   let* which_variant = parse_paren_num ||| pure 1 in
   let* () = space in
   let* phones = parse_phone_infos in
-  (* let* comment = parse_comment in *)
   let* () = end_ in
   pure { word; which_variant; phones; comment = None }
