@@ -1,3 +1,34 @@
 open Types
 
 type t = { vowel : vowel; stress : stress; phones : phone_info array }
+
+let get_vowel_info =
+  let rec go acc l =
+    match (acc, l) with
+    | None, [] -> invalid_arg "No vowel present"
+    | Some info, [] -> info
+    | Some _, Vowel _ :: _ -> invalid_arg "More than one vowel"
+    | None, Vowel info :: tl -> go (Some info) tl
+    | _, Nonvowel _ :: tl -> go acc tl
+  in
+  go None
+
+let of_raw l =
+  let vowel, stress = get_vowel_info l in
+  { vowel; stress; phones = Array.of_list l }
+
+let break_into_syllable_chunks l =
+  let open List in
+  let rec go curr_rev_syll acc = function
+    | [] ->
+        assert (not (is_empty curr_rev_syll));
+        rev curr_rev_syll :: acc
+    | [ Syllable_boundary ] -> invalid_arg "Ended on a syllable boundary!"
+    | Syllable_boundary :: tl -> go [] (rev curr_rev_syll :: acc) tl
+    | Phone p :: tl -> go (p :: curr_rev_syll) acc tl
+  in
+  if List.is_empty l then [] else rev (go [] [] l)
+
+let of_parse_infos l =
+  let chunks = break_into_syllable_chunks l in
+  List.map of_raw chunks
