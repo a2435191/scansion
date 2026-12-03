@@ -56,7 +56,11 @@ let () =
   let filename = "data/cmudict.rep" in
   let ic = open_in filename in
   let store =
-    try load ic
+    try
+      load
+        ~callback:(fun _ line _ ->
+          if not (Option.is_some (check_line line)) then exit 1)
+        ic
     with e ->
       close_in_noerr ic;
       raise e

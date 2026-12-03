@@ -8,12 +8,11 @@ let add word value (store : 'v t) : 'v t = M.add_to_list word value store
 
 exception Parse_failure of Parser.err
 
-let load ch =
+let load ?(callback = fun _ _ _ -> ()) ch =
   let _, store =
     In_channel.fold_lines
       (fun (lines_read, store) line ->
-        if lines_read mod 1000 = 0 then
-          Printf.eprintf "Read %d lines\n%!" lines_read;
+        callback lines_read line store;
         match Parser.eval Parse.parse_line line with
         | Error e -> raise (Parse_failure e)
         | Ok word_info ->
