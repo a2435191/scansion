@@ -9,3 +9,4 @@
 URL="https://web.archive.org/web/20260217004851/https://webdocs.cs.ualberta.ca/~kondrak/cmudict/cmudict.rep"
 
 curl $URL | grep -e "^[A-Z].*" > data/cmudict.rep
+echo "Fix missing stress numbers on INITIALING and MALEFACTOR(2) manually! Both should be zero"
