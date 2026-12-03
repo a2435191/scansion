@@ -33,3 +33,12 @@ let of_parse_infos l =
   let chunks = break_into_syllable_chunks l in
   assert (not (List.is_empty chunks));
   List.map of_raw chunks
+
+let phones_can_elide l r =
+  match (l, r) with
+  | Vowel _, Vowel _ -> true
+  | Nonvowel nv, Vowel _ | Vowel _, Nonvowel nv -> sonorant_nonvowel nv
+  | Nonvowel _, Nonvowel _ -> false
+
+let can_elide { phones = l_phones } { phones = r_phones } =
+  phones_can_elide l_phones.(Array.length l_phones - 1) r_phones.(0)
