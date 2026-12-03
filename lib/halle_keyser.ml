@@ -18,7 +18,7 @@ let n_syllables : line -> int =
 
 (* type single_assignment =
   | Single of Syllable.t
-  | Elided of (Syllable.t * Syllable.t)
+  | Elided of (Syllable.t * Syllable.t) *)
 
 let p str =
   let l = String.split_on_char ' ' str in
@@ -30,26 +30,40 @@ let p str =
   in
   List.map (fun s -> Parser.eval parser s |> Result.get_ok) l |> Syllable.of_raw
 
-let ex_20 =
-  {
-    first_w = true;
-    arr =
-      [|
-        Single (p "Y EH1 T") (* Yet *);
-        Single (p "D IH1 R") (* dear- *);
-        Elided (p "L IY0", p "AY1") (* -ly I *);
-        Single (p "L AH1 V") (* love *);
-        Elided (p "Y UW1", p "AE1 N D") (* you and *);
-        Single (p "W UH1 D") (* would *);
-        Single (p "B IY1") (* be *);
-        Single (p "L AH1") (* lo- *);
-        Single (p "V AH0 D") (* -ved *);
-        Single (p "F EY1 N") (* fain *);
-      |];
-  } *)
+let ex_20_syllables =
+  [|
+    "Y EH1 T" (* Yet *);
+    "D IH1 R" (* dear- *);
+    "L IY0" (* -ly *);
+    "AY1" (* I *);
+    "L AH1 V" (* love *);
+    "Y UW1" (* you *);
+    "AE1 N D" (* and *);
+    "W UH1 D" (* would *);
+    "B IY1" (* be *);
+    "L AH1" (* lo- *);
+    "V AH0 D" (* -ved *);
+    "F EY1 N" (* fain *);
+  |]
+  |> Array.map p
 
 type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
+
+let string_of_stress : stress -> string = function
+  | Stressed_syll -> "/"
+  | Unstressed_syll -> "_"
+  | Sonorant_sequence -> "V"
+
 type assignment = { first_w : bool; stresses : stress array }
+
+let assignment_header = "(W) S  W  S  W  S  W  S  W  S (x)(x)"
+
+let string_of_assignment { first_w; stresses } =
+  String.make (if first_w then 0 else 3) ' '
+  ^ String.concat ""
+      Array.(
+        to_list
+          (map (fun stress -> " " ^ string_of_stress stress ^ " ") stresses))
 
 let one_to_one_stress : Types.stress -> stress = function
   | Zero | Two -> Unstressed_syll
@@ -99,6 +113,12 @@ let stress_assignments arr : assignment list =
         { first_w = true; stresses = Array.of_list stresses })
   else if n < 9 then []
   else assert false
+
+let ex_20_assignments = stress_assignments ex_20_syllables
+
+let print_assignments () =
+  print_endline assignment_header;
+  List.iter (Fun.compose print_endline string_of_assignment) ex_20_assignments
 
 let check_end { first_w; stresses } =
   let x_idx = if first_w then 10 else 9 in
