@@ -1,10 +1,10 @@
 open Scansion
 
 let check_line line =
-  match Parse.parse line with
-  | None -> Printf.eprintf "Failed to parse input `%s`\n%!" line
-  | Some word_info ->
-      let to_string = Parse.string_of_word_info word_info in
+  match Parser.eval Parse.parse_line line with
+  | Error e -> Parser.print_err e
+  | Ok word_info ->
+      let to_string = Print.string_of_word_info word_info in
       if to_string = line then print_endline line
       else
         Printf.eprintf
