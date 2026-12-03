@@ -37,7 +37,7 @@ let ex_20_syllables =
     "Y EH0 T" (* Yet *);
     "D IH1 R" (* dear- *);
     "L IY0" (* -ly *);
-    "AY1" (* I *);
+    "AY0" (* I *);
     "L AH1 V" (* love *);
     "Y UW0" (* you *);
     "AE0 N D" (* and *);
