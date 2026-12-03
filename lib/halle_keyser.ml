@@ -35,11 +35,11 @@ let p str =
 let ex_20_syllables =
   [|
     "Y EH0 T" (* Yet *);
-    "D IH2 R" (* dear- *);
+    "D IH1 R" (* dear- *);
     "L IY0" (* -ly *);
     "AY1" (* I *);
     "L AH1 V" (* love *);
-    "Y UW1" (* you *);
+    "Y UW0" (* you *);
     "AE0 N D" (* and *);
     "W UH0 D" (* would *);
     "B IY0" (* be *);
