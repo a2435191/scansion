@@ -40,5 +40,6 @@ let phones_can_elide l r =
   | Nonvowel nv, Vowel _ | Vowel _, Nonvowel nv -> sonorant_nonvowel nv
   | Nonvowel _, Nonvowel _ -> false
 
-let can_elide { phones = l_phones } { phones = r_phones } =
-  phones_can_elide l_phones.(Array.length l_phones - 1) r_phones.(0)
+let can_elide ?(only_unstressed = true) l r =
+  if only_unstressed && (l.stress = One || r.stress = One) then false
+  else phones_can_elide l.phones.(Array.length l.phones - 1) r.phones.(0)
