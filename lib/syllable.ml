@@ -31,4 +31,5 @@ let break_into_syllable_chunks l =
 
 let of_parse_infos l =
   let chunks = break_into_syllable_chunks l in
+  assert (not (List.is_empty chunks));
   List.map of_raw chunks
