@@ -61,3 +61,22 @@ let () =
 (* Printf.printf "%d\n%!" !total *)
 (* let mean = float_of_int !total /. float_of_int (List.length !all) in
   Printf.printf "%f\n%!" mean *)
+(* let () =
+  while true do
+    match In_channel.input_line stdin with
+    | None -> exit 0
+    | Some line -> check_line line
+  done *)
+
+let () =
+  let open Loader in
+  let filename = "data/cmudict.dict" in
+  let ic = open_in filename in
+  let store =
+    try load ic
+    with e ->
+      close_in_noerr ic;
+      raise e
+  in
+  Printf.printf "%d words, %d definitions\n%!" (n_words store)
+    (n_definitions store)
