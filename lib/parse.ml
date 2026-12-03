@@ -82,9 +82,7 @@ let parse_paren_num : int Parser.t =
 
 (** match ` # comment` *)
 let parse_comment : string option Parser.t =
-  (space >>= fun () ->
-  expect_char '#' >>= fun () ->
-  space >>= fun () ->
+  (expect " # " >>= fun () ->
   (nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
   ||| pure None
 
