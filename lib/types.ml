@@ -69,7 +69,10 @@ let sonorant : nonvowel -> bool = function
       true
   | _ -> false
 
-type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
+type phone_info =
+  | Vowel of (vowel * stress)
+  | Nonvowel of nonvowel
+  | Syllable_boundary
 
 let mk_vowel v s = Vowel (v, s)
 let mk_nonvowel nv = Nonvowel nv
