@@ -55,7 +55,7 @@ type nonvowel =
     - https://github.com/cmusphinx/cmudict/blob/master/cmudict.phones,
     - http://web.archive.org/web/20250914143610/https://www.phon.ucl.ac.uk/home/sampa/english.htm
 *)
-let sonorant_consonant : nonvowel -> bool = function
+let sonorant_nonvowel : nonvowel -> bool = function
   (* nasals *)
   | M (* as in _mock_ *)
   | N (* _knock_ *)
