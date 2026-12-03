@@ -48,14 +48,14 @@ type nonvowel =
   | Z
   | ZH
 
-(** The sonorants are the nasals, liquids, and semivowels.
+(** The sonorant consonants are the nasals, liquids, and semivowels.
 
     See
     - https://en.wikipedia.org/wiki/Sonorant,
     - https://github.com/cmusphinx/cmudict/blob/master/cmudict.phones,
     - http://web.archive.org/web/20250914143610/https://www.phon.ucl.ac.uk/home/sampa/english.htm
 *)
-let sonorant : nonvowel -> bool = function
+let sonorant_consonant : nonvowel -> bool = function
   (* nasals *)
   | M (* as in _mock_ *)
   | N (* _knock_ *)
