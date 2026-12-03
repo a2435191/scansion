@@ -34,15 +34,15 @@ let p str =
 
 let ex_20_syllables =
   [|
-    "Y EH1 T" (* Yet *);
-    "D IH1 R" (* dear- *);
+    "Y EH0 T" (* Yet *);
+    "D IH2 R" (* dear- *);
     "L IY0" (* -ly *);
     "AY1" (* I *);
     "L AH1 V" (* love *);
     "Y UW1" (* you *);
-    "AE1 N D" (* and *);
-    "W UH1 D" (* would *);
-    "B IY1" (* be *);
+    "AE0 N D" (* and *);
+    "W UH0 D" (* would *);
+    "B IY0" (* be *);
     "L AH1" (* lo- *);
     "V AH0 D" (* -ved *);
     "F EY1 N" (* fain *);
@@ -127,10 +127,6 @@ let stress_assignments arr : assignment list =
 
 let ex_20_assignments = stress_assignments ex_20_syllables
 
-let print_assignments () =
-  print_endline assignment_header;
-  List.iter (Fun.compose print_endline string_of_assignment) ex_20_assignments
-
 let check_end { first_w; stresses } =
   let x_idx = if first_w then 10 else 9 in
   if x_idx < Array.length stresses && stresses.(x_idx) <> Unstressed_syll then
@@ -204,9 +200,14 @@ let print_violations ~name rule assn =
     (violations |> List.map string_of_int |> String.concat " ")
 
 let test () =
-  print_violations ~name:"Alt. 1" alt1_ok ex_20;
-  print_violations ~name:"Alt. 2" alt2_ok ex_20;
-  print_violations ~name:"Alt. 3" alt3_ok ex_20
+  ex_20_assignments
+  |> List.iter (fun assn ->
+      print_endline assignment_header;
+      print_endline (string_of_assignment assn);
+      print_violations ~name:"Alt. 1" alt1_ok assn;
+      print_violations ~name:"Alt. 2" alt2_ok assn;
+      print_violations ~name:"Alt. 3" alt3_ok assn;
+      print_newline ())
 
 (* let eval_assignment assn =  *)
 

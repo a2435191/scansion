@@ -75,4 +75,4 @@ open Types
       print_endline String.(concat " ; " (List.map (concat " ") constituents)))
     poems *)
 
-let () = Halle_keyser.print_assignments ()
+let () = Halle_keyser.test ()
