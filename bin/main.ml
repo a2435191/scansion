@@ -72,3 +72,5 @@ let () =
     (fun constituents ->
       print_endline String.(concat " ; " (List.map (concat " ") constituents)))
     poems
+
+let () = ignore (Sys.opaque_identity Halle_keyser.ex_20)

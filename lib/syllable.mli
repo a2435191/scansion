@@ -12,3 +12,5 @@ val phones_can_elide : phone_info -> phone_info -> bool
 val can_elide : t -> t -> bool
 (** [can_elide l r] is ike [phones_can_elide] but for syllables; the last sound
     of [l] and the first sound of [r] are passed to [phones_can_elide] *)
+
+val of_raw : phone_info list -> t
