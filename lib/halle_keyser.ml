@@ -96,27 +96,28 @@ let stress_assignments arr : assignment list =
       assert (i <= n);
       assert (metric >= 0);
       assert (non_metric >= 0);
-      if metric = 0 then
-        if i = n then [ [] ]
-        else if
-          non_metric > 0 && one_to_one_stress arr.(i).stress = Unstressed_syll
-        then
-          List.(map (cons Unstressed_syll)) (go (i + 1) metric (non_metric - 1))
-        else []
+
+      if i = n then if metric = 0 then [ [] ] else []
       else
-        let elide_now =
-          if i + 1 < n && Syllable.can_elide arr.(i) arr.(i + 1) then
-            List.(map (cons Sonorant_sequence))
-              (go (i + 2) (metric - 1) non_metric)
+        let stress = one_to_one_stress arr.(i).stress in
+        if metric = 0 then
+          (* use extra non-metric syllables if we're out of metric ones *)
+          if non_metric > 0 && stress = Unstressed_syll then
+            List.(map (cons Unstressed_syll))
+              (go (i + 1) metric (non_metric - 1))
           else []
-        in
-        let dont_elide_now =
-          if i < n then
-            List.(map (cons (one_to_one_stress arr.(i).stress)))
-              (go (i + 1) (metric - 1) non_metric)
-          else []
-        in
-        elide_now @ dont_elide_now
+        else
+          (* Here we can elide or not. We try both *)
+          let elide_now =
+            if i + 1 < n && Syllable.can_elide arr.(i) arr.(i + 1) then
+              List.(map (cons Sonorant_sequence))
+                (go (i + 2) (metric - 1) non_metric)
+            else []
+          in
+          let dont_elide_now =
+            List.(map (cons stress)) (go (i + 1) (metric - 1) non_metric)
+          in
+          elide_now @ dont_elide_now
     in
     go 0 10 2
     |> List.map (fun stresses ->
