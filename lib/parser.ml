@@ -10,7 +10,7 @@ let err (fmt : ('b, unit, string, 'a t) format4) =
     (fun reason str loc -> Error { reason = Some reason; str; loc })
     fmt
 
-let print_err ?(ch = stdout) { str; loc; reason } =
+let print_err ?(ch = stderr) { str; loc; reason } =
   let open Printf in
   fprintf ch "Parse error: %s\n"
     (Option.value reason ~default:"<no message provided>");
