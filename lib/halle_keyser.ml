@@ -8,14 +8,40 @@ type constituent = syllables array
 
 type line = constituent array
 
+let n_syllables_constituent : constituent -> int =
+  Array.(fold_left (fun acc sylls -> acc + length sylls.arr)) 0
+
 let n_syllables : line -> int =
-  Array.(
-    fold_left (fun acc constituent ->
-        fold_left ( + ) acc (map (fun s -> length s.arr) constituent)))
-    0
+  Array.(fold_left (fun acc c -> acc + n_syllables_constituent c)) 0
 
 type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
 type assignment = { first_w : bool; stresses : stress array }
+
+let one_to_one_stress : Syllable.t -> stress = function
+  | { stress = Zero | Two } -> Unstressed_syll
+  | { stress = One } (* primary stress *) -> Stressed_syll
+
+let one_to_one_stresses : Syllable.t array -> stress array =
+  Array.map one_to_one_stress
+
+(** All possible assignments of stress *)
+let stress_assignments arr : assignment list =
+  let n = Array.length arr in
+  if n = 10 then
+    (* "If the number is ten, a one-to-one occupancy of positions by syllables is assumed" *)
+    [ { first_w = true; stresses = one_to_one_stresses arr } ]
+  else if n = 9 then
+    (* "If the number is one less than ten, a check is made to determine if a one-to-one
+        syllable-to-position assignment can be made by assuming a headless line" *)
+    [ { first_w = false; stresses = one_to_one_stresses arr } ]
+  else if n > 10 then
+    (* "If the number of syllables is more than ten, a check is made to determine 
+        whether the line contains any extra-metrical syllables, or whether two adjacent 
+        syllables may be assigned to a single position..." *)
+    (* TODO *)
+    invalid_arg "not implemented"
+  else if n < 9 then []
+  else assert false
 
 let check_end { first_w; stresses } =
   let x_idx = if first_w then 10 else 9 in
