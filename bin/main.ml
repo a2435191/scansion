@@ -70,7 +70,7 @@ let () =
 
 let () =
   let open Loader in
-  let filename = "data/cmudict.dict" in
+  let filename = "data/cmudict.rep" in
   let ic = open_in filename in
   let store =
     try load ic
