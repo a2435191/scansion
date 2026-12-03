@@ -2,14 +2,14 @@ open Types
 
 (* Parse English poetry into words *)
 
-let split_list fn =
+let split_list fn l =
   let rec go curr_run_rev acc = function
     | [] -> List.rev curr_run_rev :: acc
     | hd :: tl ->
         if fn hd then go [] (List.rev curr_run_rev :: acc) tl
         else go (hd :: curr_run_rev) acc tl
   in
-  go [] []
+  List.rev (go [] [] l)
 
 let string_of_list = Fun.compose String.of_seq List.to_seq
 let list_of_string = Fun.compose List.of_seq String.to_seq
