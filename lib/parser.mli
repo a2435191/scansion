@@ -32,6 +32,7 @@ module Notation : sig
 end
 
 val expect_char : char -> unit t
+val expect : string -> unit t
 val space : unit t
 val end_ : unit t
 val next : index -> string t

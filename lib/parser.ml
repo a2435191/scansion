@@ -80,6 +80,24 @@ let expect_char c : unit t =
 
 let space = expect_char ' '
 
+let expect expected : unit t =
+ fun str start ->
+  let str_len = String.length str in
+  let exp_len = String.length expected in
+  if start + exp_len > str_len then
+    (err "Expected to read %d chars but too few remaining" exp_len) str start
+  else
+    let rec go consumed_so_far =
+      if consumed_so_far = exp_len then true
+      else
+        let c_exp = expected.[consumed_so_far] in
+        let c_str = str.[start + consumed_so_far] in
+        if c_exp = c_str then go (consumed_so_far + 1) else false
+    in
+    let ok = go 0 in
+    if ok then Ok (exp_len, ())
+    else (err "Expected to read %s" expected) str start
+
 let end_ : unit t =
  fun str start ->
   let len = String.length str in
