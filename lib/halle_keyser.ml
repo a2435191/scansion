@@ -123,7 +123,7 @@ let print_violations ~name rule assn =
   Printf.printf "%s: [ %s ]\n%!" name
     (violations |> List.map string_of_int |> String.concat " ")
 
-let () =
+let test () =
   print_violations ~name:"Alt. 1" alt1_ok ex_20;
   print_violations ~name:"Alt. 2" alt2_ok ex_20;
   print_violations ~name:"Alt. 3" alt3_ok ex_20
