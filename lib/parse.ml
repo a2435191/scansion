@@ -39,4 +39,4 @@ let parse_line : word_info Parser.t =
   let* () = space in
   let* phones = parse_phone_infos in
   let* () = end_ in
-  pure { word; which_variant; phones; comment = None }
+  pure { word; which_variant; phones }

@@ -53,14 +53,10 @@ let string_of_phone_info : phone_info -> string = function
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
   | Syllable_boundary -> "-"
 
-let string_of_word_info { word; which_variant; phones; comment } =
+let string_of_word_info { word; which_variant; phones } =
   let num_string =
     if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
   in
-  let comment_string =
-    match comment with None -> [] | Some c -> [ "# " ^ c ]
-  in
 
   String.concat " "
-    (((word ^ num_string) :: "" :: List.map string_of_phone_info phones)
-    @ comment_string)
+    ((word ^ num_string) :: "" :: List.map string_of_phone_info phones)

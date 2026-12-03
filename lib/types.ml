@@ -81,5 +81,4 @@ type word_info = {
   word : string;
   which_variant : int;
   phones : phone_info list;
-  comment : string option;
 }
