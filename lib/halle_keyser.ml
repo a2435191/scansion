@@ -16,11 +16,9 @@ let n_syllables : line -> int =
 
 (* For now we ignore the possiblity of extra-metrical syllables *)
 
-type single_assignment =
+(* type single_assignment =
   | Single of Syllable.t
   | Elided of (Syllable.t * Syllable.t)
-
-type assignment = { first_w : bool; arr : single_assignment array }
 
 let p str =
   let l = String.split_on_char ' ' str in
@@ -48,6 +46,55 @@ let ex_20 =
         Single (p "V AH0 D") (* -ved *);
         Single (p "F EY1 N") (* fain *);
       |];
+  } *)
+
+type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
+type assignment = { first_w : bool; stresses : stress array }
+
+let check_end { first_w; stresses } =
+  let x_idx = if first_w then 10 else 9 in
+  if x_idx < Array.length stresses && stresses.(x_idx) <> Unstressed_syll then
+    invalid_arg "Syllables at end need to be unstressed";
+  if
+    x_idx + 1 < Array.length stresses && stresses.(x_idx + 1) <> Unstressed_syll
+  then invalid_arg "Syllables at end need to be unstressed"
+
+let alt1_violations { first_w; stresses } =
+  List.init (if first_w then 10 else 9) Fun.id
+  |> List.filter (fun i ->
+      let stress = stresses.(i) in
+      if first_w then
+        (* even indices are W, odd indices are S *)
+        (i mod 2 = 0 && stress = Stressed_syll)
+        || (i mod 2 = 1 && stress <> Stressed_syll)
+      else
+        (* even indices are S, odd indices are W *)
+        (i mod 2 = 1 && stress = Stressed_syll)
+        || (i mod 2 = 0 && stress <> Stressed_syll))
+
+let ex_20 =
+  {
+    first_w = true;
+    stresses =
+      [|
+        Unstressed_syll;
+        Stressed_syll;
+        Sonorant_sequence;
+        Stressed_syll;
+        Sonorant_sequence;
+        Unstressed_syll;
+        Unstressed_syll;
+        Stressed_syll;
+        Unstressed_syll;
+        Stressed_syll;
+      |];
   }
+
+let go () =
+  let violations = alt1_violations ex_20 in
+  let items_str = violations |> List.map string_of_int |> String.concat " " in
+  Printf.printf "[ %s ]\n%!" items_str
+
+(* let eval_assignment assn =  *)
 
 let metrical (l : line) : bool = assert false
