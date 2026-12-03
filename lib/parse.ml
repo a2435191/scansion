@@ -17,15 +17,15 @@ let parse_nonvowel : nonvowel Parser.t =
         ~name:"nonvowel_of_string_opt <1>"
 
 let parse_phone_info : phone_info Parser.t =
-  mk_nonvowel <$> parse_nonvowel ||| (mk_vowel <$> parse_vowel <*> parse_stress)
+  ((expect_char '-') <&> fun () -> Syllable_boundary) [@ocamlformat "disable"]
+  ||| (mk_nonvowel <$> parse_nonvowel)
+  ||| (mk_vowel <$> parse_vowel <*> parse_stress)
 
 (** Errors on an empty list *)
 let parse_phone_infos : phone_info list Parser.t =
   many1 (space >>= fun () -> parse_phone_info)
 
-let is_word_char : char -> bool = function
-  | 'a' .. 'z' | '\'' | '-' | '.' -> true
-  | _ -> false
+let is_word_char : char -> bool = function 'A' .. 'Z' -> true | _ -> false
 
 let parse_paren_num : int Parser.t =
   let* () = expect_char '(' in
@@ -33,16 +33,17 @@ let parse_paren_num : int Parser.t =
   let* () = expect_char ')' in
   pure n
 
-(** match ` # comment` *)
+(* (** match ` # comment` *)
 let parse_comment : string option Parser.t =
   (expect " # " >>= fun () ->
   (nonempty_word (fun _ -> true) ||| pure "") <&> Option.some) [@ocamlformat "disable"]
-  ||| pure None
+  ||| pure None *)
 
 let parse_line : word_info Parser.t =
   let* word = nonempty_word is_word_char in
   let* which_variant = parse_paren_num ||| pure 1 in
+  let* () = space in
   let* phones = parse_phone_infos in
-  let* comment = parse_comment in
+  (* let* comment = parse_comment in *)
   let* () = end_ in
-  pure { word; which_variant; phones; comment }
+  pure { word; which_variant; phones; comment = None }

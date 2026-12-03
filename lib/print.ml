@@ -51,6 +51,7 @@ let string_of_nonvowel : nonvowel -> string = function
 let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
+  | Syllable_boundary -> "-"
 
 let string_of_word_info { word; which_variant; phones; comment } =
   let num_string =
@@ -61,5 +62,5 @@ let string_of_word_info { word; which_variant; phones; comment } =
   in
 
   String.concat " "
-    (((word ^ num_string) :: List.map string_of_phone_info phones)
+    (((word ^ num_string) :: "" :: List.map string_of_phone_info phones)
     @ comment_string)
