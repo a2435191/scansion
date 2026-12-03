@@ -52,12 +52,11 @@ let () =
   done *)
 
 let () =
-  let open Loader in
   let filename = "data/cmudict.rep" in
   let ic = open_in filename in
   let store =
     try
-      load
+      Loader.load
         ~callback:(fun _ line _ ->
           if not (Option.is_some (check_line line)) then exit 1)
         ic
@@ -65,5 +64,5 @@ let () =
       close_in_noerr ic;
       raise e
   in
-  Printf.printf "%d words, %d definitions\n%!" (n_words store)
-    (n_definitions store)
+  Printf.printf "%d words, %d definitions\n%!" (Loader.n_words store)
+    (Loader.n_definitions store)
