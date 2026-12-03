@@ -26,7 +26,7 @@ let parse_phone_infos : phone_info list Parser.t =
   many1 (space >>= fun () -> parse_phone_info)
 
 let is_word_char : char -> bool = function
-  | 'A' .. 'Z' | '\'' -> true
+  | 'A' .. 'Z' | '\'' | '.' | '_' | '-' | '0' .. '9' -> true
   | _ -> false
 
 let parse_paren_num : int Parser.t =
