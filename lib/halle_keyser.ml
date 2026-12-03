@@ -72,6 +72,14 @@ let alt1_violations { first_w; stresses } =
         (i mod 2 = 1 && stress = Stressed_syll)
         || (i mod 2 = 0 && stress <> Stressed_syll))
 
+let alt2_violations { first_w; stresses } =
+  List.init (if first_w then 10 else 9) Fun.id
+  |> List.filter (fun i ->
+      let stress = stresses.(i) in
+      (* stressed syllable not in S position *)
+      if first_w then i mod 2 = 0 && stress = Stressed_syll
+      else i mod 2 = 1 && stress = Stressed_syll)
+
 let ex_20 =
   {
     first_w = true;
