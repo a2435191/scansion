@@ -49,12 +49,20 @@ let ex_20_syllables =
   |]
   |> Array.map p
 
-type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
+type basic_stress = Stressed | Unstressed
+
+type stress =
+  | Syllable of basic_stress
+  | Sonorant_sequence of (basic_stress * basic_stress)
+
+let string_of_basic_stress : basic_stress -> string = function
+  | Stressed -> "/"
+  | Unstressed -> "_"
 
 let string_of_stress : stress -> string = function
-  | Stressed_syll -> "/"
-  | Unstressed_syll -> "_"
-  | Sonorant_sequence -> "V"
+  | Syllable b -> " " ^ string_of_basic_stress b ^ " "
+  | Sonorant_sequence (l, r) ->
+      string_of_basic_stress l ^ "V" ^ string_of_basic_stress r
 
 type assignment = { first_w : bool; stresses : stress array }
 
@@ -62,17 +70,14 @@ let assignment_header = "(W) S  W  S  W  S  W  S  W  S (x)(x)"
 
 let string_of_assignment { first_w; stresses } =
   String.make (if first_w then 0 else 3) ' '
-  ^ String.concat ""
-      Array.(
-        to_list
-          (map (fun stress -> " " ^ string_of_stress stress ^ " ") stresses))
+  ^ String.concat "" Array.(to_list (map string_of_stress stresses))
 
-let one_to_one_stress : Types.stress -> stress = function
-  | Zero | Two -> Unstressed_syll
-  | One (* primary stress *) -> Stressed_syll
+let one_to_one_stress : Types.stress -> basic_stress = function
+  | Zero | Two -> Unstressed
+  | One (* primary stress *) -> Stressed
 
 let one_to_one_stresses : Syllable.t array -> stress array =
-  Array.map (fun (s : Syllable.t) -> one_to_one_stress s.stress)
+  Array.map (fun (s : Syllable.t) -> Syllable (one_to_one_stress s.stress))
 
 (** All possible assignments of stress *)
 let stress_assignments arr : assignment list =
@@ -101,11 +106,11 @@ let stress_assignments arr : assignment list =
 
       if i = n then if metric = 0 then [ [] ] else []
       else
-        let stress = one_to_one_stress arr.(i).stress in
+        let basic_stress = one_to_one_stress arr.(i).stress in
         if metric = 0 then
           (* use extra non-metric syllables if we're out of metric ones *)
-          if non_metric > 0 && stress = Unstressed_syll then
-            List.(map (cons Unstressed_syll))
+          if non_metric > 0 && basic_stress = Unstressed then
+            List.(map (cons (Syllable Unstressed)))
               (go (i + 1) metric (non_metric - 1) false)
           else []
         else
@@ -116,12 +121,18 @@ let stress_assignments arr : assignment list =
               && i + 1 < n
               && Syllable.can_elide arr.(i) arr.(i + 1)
             then
-              List.(map (cons Sonorant_sequence))
+              let sequence_stress =
+                Sonorant_sequence
+                  ( one_to_one_stress arr.(i).stress,
+                    one_to_one_stress arr.(i + 1).stress )
+              in
+              List.(map (cons sequence_stress))
                 (go (i + 2) (metric - 1) non_metric true)
             else []
           in
           let dont_elide_now =
-            List.(map (cons stress)) (go (i + 1) (metric - 1) non_metric false)
+            List.(map (cons (Syllable basic_stress)))
+              (go (i + 1) (metric - 1) non_metric false)
           in
           elide_now @ dont_elide_now
     in
@@ -135,10 +146,11 @@ let ex_20_assignments = stress_assignments ex_20_syllables
 
 let check_end { first_w; stresses } =
   let x_idx = if first_w then 10 else 9 in
-  if x_idx < Array.length stresses && stresses.(x_idx) <> Unstressed_syll then
-    invalid_arg "Syllables at end need to be unstressed";
+  if x_idx < Array.length stresses && stresses.(x_idx) <> Syllable Unstressed
+  then invalid_arg "Syllables at end need to be unstressed";
   if
-    x_idx + 1 < Array.length stresses && stresses.(x_idx + 1) <> Unstressed_syll
+    x_idx + 1 < Array.length stresses
+    && stresses.(x_idx + 1) <> Syllable Unstressed
   then invalid_arg "Syllables at end need to be unstressed"
 
 (** [n_metrical_syllables first_w] is the number of metrical syllables (i.e. not
@@ -150,14 +162,14 @@ let is_S first_w i = (first_w && i mod 2 = 1) || ((not first_w) && i mod 2 = 0)
 
 (** Stressed iff S position *)
 let alt1_ok { first_w; stresses } i =
-  if stresses.(i) = Stressed_syll then (* S position *)
+  if stresses.(i) = Syllable Stressed then (* S position *)
     is_S first_w i
   else (* W position *)
     not (is_S first_w i)
 
 (** Stressed only if S position *)
 let alt2_ok { first_w; stresses } i =
-  if stresses.(i) = Stressed_syll then (* S position *)
+  if stresses.(i) = Syllable Stressed then (* S position *)
     is_S first_w i
   else true
 
@@ -166,11 +178,28 @@ let alt2_ok { first_w; stresses } i =
     stress maximum" *)
 let is_stress_maximum { first_w; stresses } i =
   (* TODO add in support for syntactic constituents. For now we just assume the whole line is one *)
-  i > 0
-  && i + 1 < n_metrical_syllables first_w
-  && stresses.(i - 1) = Unstressed_syll
-  && stresses.(i) = Stressed_syll
-  && stresses.(i + 1) = Unstressed_syll
+  let l_neighbor_unstressed () =
+    if i = 0 then false
+    else
+      match stresses.(i - 1) with
+      | Syllable s | Sonorant_sequence (_, s) -> s = Unstressed
+  in
+
+  let r_neighbor_unstressed () =
+    if i + 1 = Array.length stresses then false
+    else
+      match stresses.(i + 1) with
+      | Syllable s | Sonorant_sequence (s, _) -> s = Unstressed
+  in
+
+  match stresses.(i) with
+  | Syllable Unstressed -> false
+  | Syllable Stressed -> l_neighbor_unstressed () && r_neighbor_unstressed ()
+  | Sonorant_sequence (Stressed, Stressed)
+  | Sonorant_sequence (Unstressed, Unstressed) ->
+      false
+  | Sonorant_sequence (Stressed, Unstressed) -> l_neighbor_unstressed ()
+  | Sonorant_sequence (Unstressed, Stressed) -> r_neighbor_unstressed ()
 
 (** Stress maximum only if S position *)
 let alt3_ok assn i =
@@ -187,16 +216,16 @@ let ex_20 =
     first_w = true;
     stresses =
       [|
-        Unstressed_syll;
-        Stressed_syll;
-        Sonorant_sequence;
-        Stressed_syll;
-        Sonorant_sequence;
-        Unstressed_syll;
-        Unstressed_syll;
-        Stressed_syll;
-        Unstressed_syll;
-        Stressed_syll;
+        Syllable Unstressed;
+        Syllable Stressed;
+        Sonorant_sequence (Unstressed, Unstressed);
+        Syllable Stressed;
+        Sonorant_sequence (Unstressed, Unstressed);
+        Syllable Unstressed;
+        Syllable Unstressed;
+        Syllable Stressed;
+        Syllable Unstressed;
+        Syllable Stressed;
       |];
   }
 
