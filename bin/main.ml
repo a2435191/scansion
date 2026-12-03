@@ -65,4 +65,10 @@ let () =
       raise e
   in
   Printf.printf "%d words, %d definitions\n%!" (Loader.n_words store)
-    (Loader.n_definitions store)
+    (Loader.n_definitions store);
+
+  let poems = Poem.from_file "data/examples/halle-keyser-31.txt" in
+  List.iter
+    (fun constituents ->
+      print_endline String.(concat " ; " (List.map (concat " ") constituents)))
+    poems
