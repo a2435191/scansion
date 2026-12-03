@@ -82,5 +82,3 @@ type word_parse_info = {
   word : word;
   syllables_flat : syllable_parse_info list;
 }
-
-type syllables = { vowel : vowel; stress : stress; phones : phone_info array }
