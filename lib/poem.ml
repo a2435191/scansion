@@ -39,3 +39,12 @@ let from_file name =
   with e ->
     close_in_noerr ic;
     raise e
+
+let map_constituent (type a) (store : a Loader.t) constituent =
+  let exception Unknown_word of (string * a Loader.t) in
+  List.map
+    (fun word ->
+      match Loader.M.find_opt word store with
+      | None -> raise (Unknown_word (word, store))
+      | Some a -> a)
+    constituent
