@@ -1,5 +1,7 @@
 open Scansion
 
+let () = Printexc.record_backtrace true
+
 let check_line line =
   match Parser.eval Parse.parse_line line with
   | Error e ->
@@ -16,7 +18,7 @@ let check_line line =
 
 open Types
 
-let () =
+(* let () =
   let all = ref [] in
   let break = ref false in
   while not !break do
@@ -40,7 +42,7 @@ let () =
         (Print.string_of_word wi.word)
         (concat_map " - " (concat_map " " Print.string_of_phone_info) syllables); *)
       ignore (Sys.opaque_identity ()))
-    !all
+    !all *)
 (* Printf.printf "%d\n%!" !total *)
 (* let mean = float_of_int !total /. float_of_int (List.length !all) in
   Printf.printf "%f\n%!" mean *)
@@ -51,7 +53,7 @@ let () =
     | Some line -> check_line line
   done *)
 
-let () =
+(* let () =
   let filename = "data/cmudict.rep" in
   let ic = open_in filename in
   let store =
@@ -65,12 +67,12 @@ let () =
       raise e
   in
   Printf.printf "%d words, %d definitions\n%!" (Loader.n_words store)
-    (Loader.n_definitions store);
+    (Loader.n_definitions store) *)
 
-  let poems = Poem.from_file "data/examples/halle-keyser-31.txt" in
+(* let poems = Poem.from_file "data/examples/halle-keyser-31.txt" in
   List.iter
     (fun constituents ->
       print_endline String.(concat " ; " (List.map (concat " ") constituents)))
-    poems
+    poems *)
 
-let () = ignore (Sys.opaque_identity Halle_keyser.ex_20)
+let () = Halle_keyser.print_assignments ()

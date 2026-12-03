@@ -1,5 +1,7 @@
 open Types
 
+let () = Printexc.record_backtrace true
+
 type syllables = { arr : Syllable.t array; word : word }
 (** with context *)
 
