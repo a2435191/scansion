@@ -69,16 +69,18 @@ let sonorant : nonvowel -> bool = function
       true
   | _ -> false
 
-type phone_info =
-  | Vowel of (vowel * stress)
-  | Nonvowel of nonvowel
-  | Syllable_boundary
+type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
+type syllable_parse_info = Phone of phone_info | Syllable_boundary
 
 let mk_vowel v s = Vowel (v, s)
 let mk_nonvowel nv = Nonvowel nv
+let mk_phone p = Phone p
 
-type word_info = {
-  word : string;
-  which_variant : int;
-  phones : phone_info list;
+type word = { text : string; which_variant : int }
+
+type word_parse_info = {
+  word : word;
+  syllables_flat : syllable_parse_info list;
 }
+
+type syllables = { vowel : vowel; stress : stress; phones : phone_info array }

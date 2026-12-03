@@ -51,12 +51,15 @@ let string_of_nonvowel : nonvowel -> string = function
 let string_of_phone_info : phone_info -> string = function
   | Nonvowel nv -> string_of_nonvowel nv
   | Vowel (v, stress) -> string_of_vowel v ^ string_of_stress stress
+
+let string_of_syllable_parse_info : syllable_parse_info -> string = function
+  | Phone p -> string_of_phone_info p
   | Syllable_boundary -> "-"
 
-let string_of_word_info { word; which_variant; phones } =
-  let num_string =
-    if which_variant = 1 then "" else "(" ^ string_of_int which_variant ^ ")"
-  in
+let string_of_word { text; which_variant } =
+  if which_variant = 1 then text
+  else text ^ "(" ^ string_of_int which_variant ^ ")"
 
-  String.concat " "
-    ((word ^ num_string) :: "" :: List.map string_of_phone_info phones)
+let string_of_word_parse_info { word; syllables_flat } =
+  string_of_word word ^ "  "
+  ^ String.concat " " (List.map string_of_syllable_parse_info syllables_flat)
