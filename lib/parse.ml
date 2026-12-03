@@ -28,9 +28,10 @@ let is_word_char : char -> bool = function
   | _ -> false
 
 let parse_paren_num : int Parser.t =
-  expect_char '(' >>= fun () ->
-  num >>= fun n ->
-  expect_char ')' <&> fun () -> n
+  let* () = expect_char '(' in
+  let* n = num in
+  let* () = expect_char ')' in
+  pure n
 
 (** match ` # comment` *)
 let parse_comment : string option Parser.t =
