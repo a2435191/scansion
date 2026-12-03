@@ -80,6 +80,22 @@ let alt2_violations { first_w; stresses } =
       if first_w then i mod 2 = 0 && stress = Stressed_syll
       else i mod 2 = 1 && stress = Stressed_syll)
 
+let alt3_violations { first_w; stresses } =
+  (* TODO add in support for syntactic constituents. For now we just assume the whole line is one *)
+  let len = if first_w then 10 else 9 in
+  List.init len Fun.id
+  |> List.filter (fun i ->
+      let is_stress_maximum =
+        i > 0
+        && i + 1 < len
+        && stresses.(i - 1) = Unstressed_syll
+        && stresses.(i) = Stressed_syll
+        && stresses.(i + 1) = Unstressed_syll
+      in
+      (* stress maximum not in S position *)
+      if first_w then is_stress_maximum && i mod 2 = 0
+      else is_stress_maximum && i mod 2 = 1)
+
 let ex_20 =
   {
     first_w = true;
