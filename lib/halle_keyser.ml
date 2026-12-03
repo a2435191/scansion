@@ -62,7 +62,7 @@ let string_of_basic_stress : basic_stress -> string = function
 let string_of_stress : stress -> string = function
   | Syllable b -> " " ^ string_of_basic_stress b ^ " "
   | Sonorant_sequence (l, r) ->
-      string_of_basic_stress l ^ "V" ^ string_of_basic_stress r
+      string_of_basic_stress l ^ "&" ^ string_of_basic_stress r
 
 type assignment = { first_w : bool; stresses : stress array }
 
