@@ -2,26 +2,6 @@ open Types
 
 let () = Printexc.record_backtrace true
 
-type syllables = { arr : Syllable.t array; word : word }
-(** with context *)
-
-type constituent = syllables array
-(** One syntactic constituent *)
-
-type line = constituent array
-
-let n_syllables_constituent : constituent -> int =
-  Array.(fold_left (fun acc sylls -> acc + length sylls.arr)) 0
-
-let n_syllables : line -> int =
-  Array.(fold_left (fun acc c -> acc + n_syllables_constituent c)) 0
-
-(* For now we ignore the possiblity of extra-metrical syllables *)
-
-(* type single_assignment =
-  | Single of Syllable.t
-  | Elided of (Syllable.t * Syllable.t) *)
-
 type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
 
 let string_of_stress : stress -> string = function
@@ -157,5 +137,3 @@ let print_violations ~name rule assn =
   let violations = violations rule assn in
   Printf.printf "%s: [ %s ]\n%!" name
     (violations |> List.map string_of_int |> String.concat " ")
-
-let metrical (l : line) : bool = assert false
