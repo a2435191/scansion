@@ -17,7 +17,7 @@ let string_of_vowel : vowel -> string = function
   | UH -> "UH"
   | UW -> "UW"
 
-let string_of_stress : stress -> string = function
+let string_of_stress : parsed_stress -> string = function
   | Zero -> "0"
   | One -> "1"
   | Two -> "2"

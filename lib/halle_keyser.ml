@@ -67,9 +67,9 @@ let string_of_assignment { first_w; stresses } =
         to_list
           (map (fun stress -> " " ^ string_of_stress stress ^ " ") stresses))
 
-let one_to_one_stress : Types.stress -> stress = function
-  | Zero | Two -> Unstressed_syll
-  | One (* primary stress *) -> Stressed_syll
+let one_to_one_stress : Syllable.stress -> stress = function
+  | Unstressed -> Unstressed_syll
+  | Stressed -> Stressed_syll
 
 let one_to_one_stresses : Syllable.t array -> stress array =
   Array.map (fun (s : Syllable.t) -> one_to_one_stress s.stress)

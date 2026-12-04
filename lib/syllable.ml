@@ -1,6 +1,11 @@
 open Types
 
+type stress = Stressed | Unstressed
 type t = { vowel : vowel; stress : stress; phones : phone_info array }
+
+let stress_of_parsed_stress = function
+  | One (* primary stress *) -> Stressed
+  | Zero | Two -> Unstressed
 
 let get_vowel_info =
   let rec go acc l =
@@ -14,8 +19,8 @@ let get_vowel_info =
   go None
 
 let of_raw l =
-  let vowel, stress = get_vowel_info l in
-  { vowel; stress; phones = Array.of_list l }
+  let vowel, s = get_vowel_info l in
+  { vowel; stress = stress_of_parsed_stress s; phones = Array.of_list l }
 
 let break_into_syllable_chunks l =
   let open List in
@@ -41,5 +46,6 @@ let phones_can_elide l r =
   | Nonvowel _, Nonvowel _ -> false
 
 let can_elide ?(only_unstressed = true) l r =
-  if only_unstressed && (l.stress = One || r.stress = One) then false
+  if only_unstressed && not (l.stress = Unstressed && r.stress = Unstressed)
+  then false
   else phones_can_elide l.phones.(Array.length l.phones - 1) r.phones.(0)

@@ -18,7 +18,7 @@ type vowel =
   | UW
 
 (** Vowel stress *)
-type stress = Zero | One | Two
+type parsed_stress = Zero | One | Two
 
 (** All the phones not marked as "vowel" in cmudict.phones, including
     semivowels. They don't take a stress *)
@@ -69,7 +69,7 @@ let sonorant_nonvowel : nonvowel -> bool = function
       true
   | _ -> false
 
-type phone_info = Vowel of (vowel * stress) | Nonvowel of nonvowel
+type phone_info = Vowel of (vowel * parsed_stress) | Nonvowel of nonvowel
 type syllable_parse_info = Phone of phone_info | Syllable_boundary
 
 let mk_vowel v s = Vowel (v, s)

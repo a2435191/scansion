@@ -3,7 +3,7 @@ open Parse0
 open Parser
 open Parser.Notation
 
-let parse_stress : stress Parser.t =
+let parse_stress : parsed_stress Parser.t =
   bind_with_fn (next 1) stress_of_string_opt ~name:"stress_of_string_opt"
 
 let parse_vowel : vowel Parser.t =

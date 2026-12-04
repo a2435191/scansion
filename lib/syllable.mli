@@ -1,6 +1,10 @@
 open Types
 
+type stress = Stressed | Unstressed
 type t = { vowel : vowel; stress : stress; phones : phone_info array }
+
+val stress_of_parsed_stress : parsed_stress -> stress
+(** Only primary stress is considered stressed *)
 
 val of_parse_infos : syllable_parse_info list -> t list
 
