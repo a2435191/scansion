@@ -75,4 +75,63 @@ open Types
       print_endline String.(concat " ; " (List.map (concat " ") constituents)))
     poems *)
 
-let () = Halle_keyser.test ()
+open Halle_keyser
+
+let p str =
+  let l = String.split_on_char ' ' str in
+  let parser =
+    let open Parser.Notation in
+    let* info = Parse.parse_phone_info in
+    let* () = Parser.end_ in
+    Parser.pure info
+  in
+  List.map (fun s -> Parser.eval parser s |> Result.get_ok) l |> Syllable.of_raw
+
+let ex_20_syllables =
+  [|
+    "Y EH0 T" (* Yet *);
+    "D IH1 R" (* dear- *);
+    "L IY0" (* -ly *);
+    "AY0" (* I *);
+    "L AH1 V" (* love *);
+    "Y UW0" (* you *);
+    "AE0 N D" (* and *);
+    "W UH0 D" (* would *);
+    "B IY0" (* be *);
+    "L AH1" (* lo- *);
+    "V AH0 D" (* -ved *);
+    "F EY1 N" (* fain *);
+  |]
+  |> Array.map p
+
+let ex_20_assignments = stress_assignments ex_20_syllables
+
+let test () =
+  ex_20_assignments
+  |> List.iter (fun assn ->
+      print_endline assignment_header;
+      print_endline (string_of_assignment assn);
+      print_violations ~name:"Alt. 1" alt1_ok assn;
+      print_violations ~name:"Alt. 2" alt2_ok assn;
+      print_violations ~name:"Alt. 3" alt3_ok assn;
+      print_newline ())
+
+let () = test ()
+
+let ex_20 =
+  {
+    first_w = true;
+    stresses =
+      [|
+        Unstressed_syll;
+        Stressed_syll;
+        Sonorant_sequence;
+        Stressed_syll;
+        Sonorant_sequence;
+        Unstressed_syll;
+        Unstressed_syll;
+        Stressed_syll;
+        Unstressed_syll;
+        Stressed_syll;
+      |];
+  }
