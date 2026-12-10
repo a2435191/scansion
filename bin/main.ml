@@ -148,7 +148,21 @@ let base_dictionary =
     close_in_noerr ic;
     raise e
 
-let additional_words : (string * string) list = [ ("BOOKES", "") ]
+let additional_words : (string * string) list =
+  [
+    ("BOOKES", "B UW1 K - EH0 S");
+    ("BLAK", "B L AE1 K");
+    ("MILLERE", "M IH1 - L ER0");
+    ("NONES", "N OW1 N Z");
+    (* compare with "TH R IY0 - P ER1 - S AH0 N - IH0 D" *)
+    ("THREE-PERSON'D", "TH R IY0 - P ER1 - S AH0 N D");
+    (* not sure how accurate these are *)
+    ("WYLUGH", "W IH1 - L OW2");
+    ("ASSH", "AE1 SH");
+    ("CHASTEYN", "CH AE1 S - T EY0 N");
+    ("LAURER", "L AO1 - R AH0 L");
+    ("BYSSHE", "B IH1 SH");
+  ]
 
 let additional_words_dictionary : word_parse_info Loader.t =
   List.fold_left
@@ -157,7 +171,10 @@ let additional_words_dictionary : word_parse_info Loader.t =
     (List.map
        (Pair.map_snd (fun s ->
             let syllables_flat =
-              match Parser.eval Parse.parse_syllables_flat s with
+              match
+                Parser.eval Parse.parse_syllables_flat (" " ^ s)
+                (* add space HACK *)
+              with
               | Ok sylls -> sylls
               | Error _ -> failwith ("Failed to parse `" ^ s ^ "`")
             in
