@@ -289,6 +289,7 @@ let process_lines filename lines =
 
 type inp = Stdin | File of string
 
+(* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
 let () =
   let inputs =
     match List.drop 1 (Array.to_list Sys.argv) with
