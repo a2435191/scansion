@@ -22,7 +22,16 @@ let punctuation = function
   | _ -> false
 
 (* Remove non-ASCII sequences *)
-let punctuation_replacements = [ ("—", " "); ("“", "\""); ("”", "\"") ]
+let punctuation_replacements =
+  [
+    ("—", " ");
+    (* double quotes *)
+    ("“", "\"");
+    ("”", "\"");
+    (* single quotes can't be replaced by "'" because that's a part of many words *)
+    ("’", " ");
+    ("‘", " ");
+  ]
 
 let split line =
   let open List in
