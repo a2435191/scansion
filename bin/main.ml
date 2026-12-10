@@ -162,6 +162,10 @@ let additional_words : (string * string) list =
     ("CHASTEYN", "CH AE1 S - T EY0 N");
     ("LAURER", "L AO1 - R AH0 L");
     ("BYSSHE", "B IH1 SH");
+    ("LOVED", "L AH1 - V AH0 D");
+    (* Unstressed simple words *)
+    ("I", "AY0");
+    ("YOU", "Y UW0");
   ]
 
 let additional_words_dictionary : word_parse_info Loader.t =
