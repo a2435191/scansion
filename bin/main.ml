@@ -116,7 +116,7 @@ let test () =
       print_violations ~name:"Alt. 3" alt3_ok assn;
       print_newline ())
 
-let () = test ()
+(* let () = test () *)
 
 let ex_20 =
   {
@@ -135,3 +135,91 @@ let ex_20 =
         Stressed_syll;
       |];
   }
+
+let dictionary =
+  let filename = "data/cmudict.rep" in
+  let ic = open_in filename in
+  try
+    Loader.load
+      ~callback:(fun _ line _ ->
+        if not (Option.is_some (check_line line)) then exit 1)
+      ic
+  with e ->
+    close_in_noerr ic;
+    raise e
+
+let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
+
+let product_many (ls : 'a list list) : 'a list list =
+  List.fold_right (fun l acc -> map_product List.cons l acc) ls [ [] ]
+
+let print_list f = function
+  | [] -> "[]"
+  | l -> "[ " ^ String.concat "; " (List.map f l) ^ " ]"
+
+let print_array f arr =
+  if Array.length arr = 0 then "[||]"
+  else "[| " ^ String.concat "; " Array.(to_list (map f arr)) ^ " |]"
+
+let print_string s = "\"" ^ String.escaped s ^ "\""
+
+let process_line line =
+  let words =
+    List.map String.uppercase_ascii (List.flatten (Poem.split line))
+  in
+  print_endline (print_list print_string words);
+
+  (* syllables for each word syllabization in the poem for each word *)
+  let syllables =
+    List.map
+      (fun word ->
+        let parse_infos =
+          try Loader.M.find word dictionary
+          with Not_found ->
+            Printf.eprintf "Word not found: %s\n%!" word;
+            raise Not_found
+        in
+        List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
+      words
+  in
+  print_endline
+    (print_list
+       (print_list
+          (print_list (fun (s : Syllable.t) ->
+               print_array Print.string_of_phone_info s.phones)))
+       syllables);
+  print_newline ();
+  print_newline ();
+
+  let syllables_product =
+    product_many syllables |> List.(map (Fun.compose Array.of_list concat))
+  in
+  List.iter
+    (fun sylls ->
+      String.concat " | "
+        Array.(
+          to_list
+            (map
+               (fun (syll : Syllable.t) ->
+                 String.concat "-"
+                   (to_list (map Print.string_of_phone_info syll.phones)))
+               sylls))
+      |> print_endline)
+    syllables_product;
+
+  let assignments =
+    List.map Halle_keyser.stress_assignments syllables_product
+  in
+  let oks = List.map (fun assns -> assns <> []) assignments in
+  let ok = Option.is_some (List.find_opt Fun.id oks) in
+
+  ok
+
+let () =
+  let filename = "data/examples/halle-keyser-31.txt" in
+  let lines = In_channel.input_lines (open_in filename) in
+  List.iteri
+    (fun i line ->
+      let ok = process_line line in
+      Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
+    lines
