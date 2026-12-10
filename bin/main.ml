@@ -148,12 +148,24 @@ let base_dictionary =
     close_in_noerr ic;
     raise e
 
-let additional_words : (string * word_parse_info) list = []
+let additional_words : (string * string) list = [ ("BOOKES", "") ]
 
 let additional_words_dictionary : word_parse_info Loader.t =
   List.fold_left
     (fun acc (k, v) -> Loader.M.add_to_list k v acc)
-    Loader.M.empty additional_words
+    Loader.M.empty
+    (List.map
+       (Pair.map_snd (fun s ->
+            let syllables_flat =
+              match Parser.eval Parse.parse_syllables_flat s with
+              | Ok sylls -> sylls
+              | Error _ -> failwith ("Failed to parse `" ^ s ^ "`")
+            in
+            {
+              syllables_flat;
+              word = { text = s; which_variant = -1 (* HACK *) };
+            }))
+       additional_words)
 
 let dictionary : word_parse_info Loader.t =
   Loader.M.(
