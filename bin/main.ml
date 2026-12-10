@@ -163,6 +163,8 @@ let print_array f arr =
 
 let print_string s = "\"" ^ String.escaped s ^ "\""
 
+exception Word_not_found of string
+
 let process_line line =
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
@@ -175,9 +177,7 @@ let process_line line =
       (fun word ->
         let parse_infos =
           try Loader.M.find word dictionary
-          with Not_found ->
-            Printf.eprintf "Word not found: %s\n%!" word;
-            raise Not_found
+          with Not_found -> raise (Word_not_found word)
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
