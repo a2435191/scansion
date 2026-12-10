@@ -18,7 +18,9 @@ let split_string fn s =
   List.map string_of_list (split_list fn (list_of_string s))
 
 let punctuation = function
-  | '.' | ',' | ';' | ':' | '?' | '!' | '"' -> true
+  | '.' | ',' | ';' | ':' | '?' | '!' | '"'
+  | '-' (* break up compound words HACK *) ->
+      true
   | _ -> false
 
 (* Remove non-ASCII sequences *)
