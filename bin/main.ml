@@ -168,7 +168,11 @@ let additional_words : (string * string) list =
     ("YOU", "Y UW0");
   ]
 
-let additional_words_dictionary : word_parse_info Loader.t =
+(* Some simple words should not be classed as having stress at all *)
+let override_words : (string * string) list = [ ("BY", "B AY0") ]
+
+let dictionary_of_str_list (l : (string * string) list) :
+    word_parse_info Loader.t =
   List.fold_left
     (fun acc (k, v) -> Loader.M.add_to_list k v acc)
     Loader.M.empty
@@ -186,13 +190,19 @@ let additional_words_dictionary : word_parse_info Loader.t =
               syllables_flat;
               word = { text = s; which_variant = -1 (* HACK *) };
             }))
-       additional_words)
+       l)
+
+let additional_words_dictionary = dictionary_of_str_list additional_words
+let override_dictionary = dictionary_of_str_list override_words
 
 let dictionary : word_parse_info Loader.t =
   Loader.M.(
-    union
-      (fun _ base new_ -> Some (base @ new_))
-      base_dictionary additional_words_dictionary)
+    let merged =
+      union
+        (fun _ base new_ -> Some (base @ new_))
+        base_dictionary additional_words_dictionary
+    in
+    union (fun _ _ override -> Some override) merged override_dictionary)
 
 let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
 
