@@ -87,7 +87,7 @@ let p str =
   in
   List.map (fun s -> Parser.eval parser s |> Result.get_ok) l |> Syllable.of_raw
 
-let ex_20_syllables =
+(* let ex_20_syllables =
   [|
     "Y EH0 T" (* Yet *);
     "D IH1 R" (* dear- *);
@@ -102,11 +102,11 @@ let ex_20_syllables =
     "V AH0 D" (* -ved *);
     "F EY1 N" (* fain *);
   |]
-  |> Array.map p
+  |> Array.map p *)
 
-let ex_20_assignments = stress_assignments ex_20_syllables
+(* let ex_20_assignments = stress_assignments ex_20_syllables *)
 
-let test () =
+(* let test () =
   ex_20_assignments
   |> List.iter (fun assn ->
       print_endline assignment_header;
@@ -114,7 +114,7 @@ let test () =
       print_violations ~name:"Alt. 1" alt1_ok assn;
       print_violations ~name:"Alt. 2" alt2_ok assn;
       print_violations ~name:"Alt. 3" alt3_ok assn;
-      print_newline ())
+      print_newline ()) *)
 
 (* let () = test () *)
 
