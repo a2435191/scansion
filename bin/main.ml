@@ -148,13 +148,18 @@ let base_dictionary =
     close_in_noerr ic;
     raise e
 
-let additional_words = []
+let additional_words : (string * word_parse_info) list = []
+
+let additional_words_dictionary : word_parse_info Loader.t =
+  List.fold_left
+    (fun acc (k, v) -> Loader.M.add_to_list k v acc)
+    Loader.M.empty additional_words
 
 let dictionary : word_parse_info Loader.t =
   Loader.M.(
     union
       (fun _ base new_ -> Some (base @ new_))
-      base_dictionary (of_list additional_words))
+      base_dictionary additional_words_dictionary)
 
 let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
 
