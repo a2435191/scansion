@@ -6,7 +6,7 @@ type stress = Stressed_syll | Unstressed_syll | Sonorant_sequence
 
 let string_of_stress : stress -> string = function
   | Stressed_syll -> "/"
-  | Unstressed_syll -> "_"
+  | Unstressed_syll -> "u"
   | Sonorant_sequence -> "V"
 
 type assignment = { first_w : bool; stresses : stress array }
