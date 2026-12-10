@@ -233,6 +233,8 @@ let print_syllable (syll : Syllable.t) =
 let print_syllables sylls =
   String.concat " | " Array.(to_list (map print_syllable sylls))
 
+let not_found_rev = ref []
+
 let process_line line =
   Printf.eprintf "process_line %s\n%!" (print_string line);
   let words =
@@ -246,7 +248,11 @@ let process_line line =
       (fun word ->
         let parse_infos =
           try Loader.M.find word dictionary
-          with Not_found -> raise (Word_not_found word)
+          with Not_found ->
+            not_found_rev := word :: !not_found_rev;
+            Printf.printf "Word not found: `%s`\n%!" word;
+            []
+          (* raise (Word_not_found word) *)
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
