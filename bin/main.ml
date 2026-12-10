@@ -253,7 +253,10 @@ let process_line line =
         ret)
       syllables_product
   in
-  let oks = List.map (fun assns -> assns <> []) assignments in
+  let ok_assignments =
+    List.(map (filter Halle_keyser.(run_rule alt3_ok))) assignments
+  in
+  let oks = List.map (fun assns -> assns <> []) ok_assignments in
   let ok = Option.is_some (List.find_opt Fun.id oks) in
 
   ok
