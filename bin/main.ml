@@ -177,7 +177,7 @@ let process_line line =
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
   in
-  print_endline (print_list print_string words);
+  Printf.eprintf "%s\n%!" (print_list print_string words);
 
   (* syllables for each word syllabization in the poem for each word *)
   let syllables =
@@ -190,14 +190,12 @@ let process_line line =
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
   in
-  print_endline
+  Printf.eprintf "%s\n\n\n%!"
     (print_list
        (print_list
           (print_list (fun (s : Syllable.t) ->
                print_array Print.string_of_phone_info s.phones)))
        syllables);
-  print_newline ();
-  print_newline ();
 
   let syllables_product =
     product_many syllables |> List.(map (Fun.compose Array.of_list concat))
@@ -212,7 +210,7 @@ let process_line line =
                  String.concat "-"
                    (to_list (map Print.string_of_phone_info syll.phones)))
                sylls))
-      |> print_endline)
+      |> Printf.eprintf "%s\n%!")
     syllables_product;
 
   let assignments =
