@@ -136,7 +136,7 @@ let ex_20 =
       |];
   }
 
-let dictionary =
+let base_dictionary =
   let filename = "data/cmudict.rep" in
   let ic = open_in filename in
   try
@@ -147,6 +147,14 @@ let dictionary =
   with e ->
     close_in_noerr ic;
     raise e
+
+let additional_words = []
+
+let dictionary : word_parse_info Loader.t =
+  Loader.M.(
+    union
+      (fun _ base new_ -> Some (base @ new_))
+      base_dictionary (of_list additional_words))
 
 let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
 
