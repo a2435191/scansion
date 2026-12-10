@@ -207,6 +207,12 @@ let print_string s = "\"" ^ String.escaped s ^ "\""
 
 exception Word_not_found of string
 
+let print_syllable (syll : Syllable.t) =
+  String.concat "-" Array.(to_list (map Print.string_of_phone_info syll.phones))
+
+let print_syllables sylls =
+  String.concat " | " Array.(to_list (map print_syllable sylls))
+
 let process_line line =
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
@@ -234,21 +240,18 @@ let process_line line =
   let syllables_product =
     product_many syllables |> List.(map (Fun.compose Array.of_list concat))
   in
-  List.iter
-    (fun sylls ->
-      String.concat " | "
-        Array.(
-          to_list
-            (map
-               (fun (syll : Syllable.t) ->
-                 String.concat "-"
-                   (to_list (map Print.string_of_phone_info syll.phones)))
-               sylls))
-      |> Printf.eprintf "%s\n%!")
-    syllables_product;
+  (* List.iter
+    (fun sylls -> Printf.eprintf "%s\n%!" (print_syllables sylls))
+    syllables_product; *)
 
   let assignments =
-    List.map Halle_keyser.stress_assignments syllables_product
+    List.map
+      (fun sylls ->
+        let ret = Halle_keyser.stress_assignments sylls in
+        Printf.eprintf "%s  ->  %s\n%!" (print_syllables sylls)
+          (print_list string_of_assignment ret);
+        ret)
+      syllables_product
   in
   let oks = List.map (fun assns -> assns <> []) assignments in
   let ok = Option.is_some (List.find_opt Fun.id oks) in
