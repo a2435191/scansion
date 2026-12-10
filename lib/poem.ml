@@ -17,7 +17,7 @@ let list_of_string = Fun.compose List.of_seq String.to_seq
 let split_string fn s =
   List.map string_of_list (split_list fn (list_of_string s))
 
-let punctuation = function '.' | ',' | ';' -> true | _ -> false
+let punctuation = function '.' | ',' | ';' | ':' | '?' -> true | _ -> false
 
 let split line =
   let open List in
