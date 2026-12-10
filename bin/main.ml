@@ -166,6 +166,12 @@ let additional_words : (string * string) list =
     (* Unstressed simple words *)
     ("I", "AY0");
     ("YOU", "Y UW0");
+    (* Shakespeare *)
+    ("DIMM'D", "D IH1 M D");
+    ("UNTRIMM'D", "AH0 N - T R IH1 M D");
+    ("OW'ST", "OW1 S T");
+    ("WANDER'ST", "W AA1 N - D ER0 S T");
+    ("GROW'ST", "G R OW1 S T");
   ]
 
 (* Some simple words should not be classed as having stress at all *)
