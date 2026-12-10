@@ -129,6 +129,9 @@ let alt3_ok assn i =
     is_S assn.first_w i
   else true
 
+let run_rule rule assn =
+  List.for_all (rule assn) (List.init (Array.length assn.stresses) Fun.id)
+
 let violations rule assn =
   List.init (n_metrical_syllables assn.first_w) Fun.id
   |> List.filter (Fun.negate (rule assn))
