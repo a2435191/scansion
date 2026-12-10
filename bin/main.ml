@@ -276,11 +276,40 @@ let process_line line =
 
   ok
 
+let process_lines filename lines =
+  if List.is_empty lines then
+    Printf.eprintf "Warning: read no lines from `%s`\n%!" filename
+  else (
+    Printf.printf "`%s`:\n%!" filename;
+    List.iteri
+      (fun i line ->
+        let ok = process_line line in
+        Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
+      lines)
+
+type inp = Stdin | File of string
+
 let () =
-  let filename = "data/examples/halle-keyser-31.txt" in
-  let lines = In_channel.input_lines (open_in filename) in
+  let inputs =
+    match List.drop 1 (Array.to_list Sys.argv) with
+    | [] ->
+        Printf.eprintf "Reading from stdin\n%!";
+        [ Stdin ]
+    | args -> List.map (fun s -> File s) args
+  in
+  let n_inputs = List.length inputs in
   List.iteri
-    (fun i line ->
-      let ok = process_line line in
-      Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
-    lines
+    (fun i inp ->
+      let name, ch =
+        match inp with
+        | Stdin -> ("<stdin>", stdin)
+        | File path -> (path, open_in path)
+      in
+      Fun.protect
+        (fun () ->
+          let lines = In_channel.input_lines ch in
+          process_lines name lines)
+        ~finally:(fun () -> close_in_noerr ch);
+
+      if i + 1 < n_inputs then print_newline ())
+    inputs
