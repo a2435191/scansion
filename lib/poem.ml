@@ -17,11 +17,21 @@ let list_of_string = Fun.compose List.of_seq String.to_seq
 let split_string fn s =
   List.map string_of_list (split_list fn (list_of_string s))
 
-let punctuation = function '.' | ',' | ';' | ':' | '?' -> true | _ -> false
+let punctuation = function
+  | '.' | ',' | ';' | ':' | '?' | '!' -> true
+  | _ -> false
+
+(* Remove non-ASCII sequences *)
+let punctuation_replacements = [ ("—", " ") ]
 
 let split line =
   let open List in
   (* Approximate syntactic constituents by splitting on punctuation *)
+  let line =
+    List.fold_left
+      (fun acc (sub, by) -> String.replace_all ~sub ~by acc)
+      line punctuation_replacements
+  in
   let constituent_blocks = split_string punctuation line in
   let constituents = map (String.split_on_char ' ') constituent_blocks in
 
