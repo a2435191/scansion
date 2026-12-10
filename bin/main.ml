@@ -228,6 +228,7 @@ let print_syllables sylls =
   String.concat " | " Array.(to_list (map print_syllable sylls))
 
 let process_line line =
+  Printf.eprintf "process_line %s\n%!" (print_string line);
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
   in
