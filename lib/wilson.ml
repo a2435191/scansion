@@ -74,3 +74,8 @@ let parse_syllable : syllable Parser.t =
   let* phones = many1 parse_phone in
   let* stressed = is_ok (expect_char '`') in
   pure { phones; stressed }
+
+let parse_syllables =
+  let* hd = parse_syllable in
+  let* tl = many (expect_char '-' >>= fun () -> parse_syllable) in
+  pure (hd :: tl)
