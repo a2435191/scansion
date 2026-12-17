@@ -30,4 +30,4 @@ type phone =
   | YOU  (** you as in you *)
   | ZH  (** zh as in vision *)
 
-type syllable = { letters : phone list; stressed : bool }
+type syllable = { phones : phone list; stressed : bool }
