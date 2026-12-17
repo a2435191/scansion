@@ -97,28 +97,14 @@ let phone_of_str_opt = function
 
 type syllable = { phones : phone list; stressed : bool }
 
-let convert_syllable { phones; stressed } : Syllable.t =
-  let open Types in
-  let vowel_so_far = ref None in
-  let phones =
+let convert_syllable { phones; stressed } : Types.phone_info list =
+  List.concat_map
+    (fun phone ->
+      convert_phone phone
+      |> List.map (function
+        | Either.Left nv -> Types.Nonvowel nv
+        | Either.Right v -> Types.Vowel (v, if stressed then One else Zero)))
     phones
-    |> List.concat_map (fun phone ->
-        convert_phone phone
-        |> List.map (function
-          | Either.Left nv -> Nonvowel nv
-          | Either.Right v ->
-              if Option.is_some !vowel_so_far then
-                failwith "convert_syllable: two vowels in the same syllable";
-              vowel_so_far := Some v;
-              Vowel (v, if stressed then One else Zero)))
-    |> Array.of_list
-  in
-  let vowel =
-    match !vowel_so_far with
-    | None -> failwith "convert_syllable: no vowel found"
-    | Some v -> v
-  in
-  { vowel; stress = (if stressed then Stressed else Unstressed); phones }
 
 open Parser.Notation
 open Parser
