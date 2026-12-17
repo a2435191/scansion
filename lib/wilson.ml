@@ -30,6 +30,38 @@ type phone =
   | YOU  (** you as in you *)
   | ZH  (** zh as in vision *)
 
+(** Convert a phone to a CMU phone *)
+let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
+  let open Types in
+  function
+  | A -> [ Right AE ]
+  | AH -> [ Right AA ]
+  | AI -> [ Right AY ]
+  | AW -> [ Right AA ]
+  | AY -> [ Right EY ]
+  | DEW -> [ Left D; Right UW ]
+  | E -> [ Right EH ]
+  | EE -> [ Right IY ]
+  | EHR -> [ Right EH; Left R ]
+  | ER -> [ Right ER ]
+  | EU -> [ Right UH ] (* different from "lurk" in the CMU dict *)
+  | G -> [ Left G ]
+  | I -> [ Right IH ]
+  | J -> [ Right OW ]
+  | K -> [ Left K ]
+  | O -> [ Right AA ]
+  | OH -> [ Right OW ]
+  | OO -> [ Right UW ]
+  | OR -> [ Right AO ]
+  | OW -> [ Right AW ]
+  | OY -> [ Right OY ]
+  | S -> [ Left S ]
+  | TS -> [ Left T; Left S ]
+  | U -> [ Right AH ]
+  | UR -> [ Right ER ]
+  | YOU -> [ Right UW ]
+  | ZH -> [ Left ZH ]
+
 let phone_of_str_opt = function
   | "ah" -> Some AH
   | "ai" -> Some AI
