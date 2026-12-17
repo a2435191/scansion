@@ -174,47 +174,6 @@ let additional_words : (string * string) list =
     ("OW'ST", "OW1 S T");
     ("WANDER'ST", "W AA1 N - D ER0 S T");
     ("GROW'ST", "G R OW1 S T");
-    (* Odyssey ch. 1 *)
-    (* added manually with help from v0.7 CMU PronounceDict (http://www.speech.cs.cmu.edu/cgi-bin/cmudict) *)
-    ("ACHAEAN", missing);
-    ("AEGISTHUS", "IY0 - JH IH1 S - TH AH1 S");
-    ("ANCHIALUS", missing);
-    ("ANTINOUS", missing);
-    ("ARGOS", "AA1 R - G OW0 S");
-    ("ATHENA'S", "AE0 - TH IY1 - N AH0 S");
-    ("BANQUETERS", "B AE1 NG - K W AH0 T - ER2 S");
-    ("CYCLOPES", "S AY1 - K L OW2 P S");
-    ("DEATHLESS", "D EH1 TH - L AH0 S");
-    ("DISTAFF", missing);
-    ("DULICHIUM", missing);
-    ("EPHYRA", missing);
-    ("EURYCLEIA", missing);
-    ("EURYMACHUS", missing);
-    ("FOOTSTOOL", "F UH1 T - S T UW2 L");
-    ("FRIENDLESS", "F R EH1 N D - L AH2 S");
-    ("GAUZY", missing);
-    ("GODLIKE", "G AA1 D - L AY2 K");
-    ("ILUS", missing);
-    ("LAERTES", "L EY0 - EY1 R - T IY0 S");
-    ("LORDLY", "L AO1 R D - L IY0");
-    ("MENELAUS", missing);
-    ("MENTES", missing);
-    ("MOODILY", "M UW1 D - IH0 - L IY2");
-    ("ODYSSEUS'", missing);
-    ("OGYGIA", missing);
-    ("PHEMIUS", missing);
-    ("PHORCYS", missing);
-    ("POLYPHEMUS", missing);
-    ("SAUNTERED", "S AO1 N - T ER0 D");
-    ("TAPHIAN", missing);
-    ("TAPHIANS", missing);
-    ("TELEMACHUS", "T EH0 - L EH1 - M IH0 - K AH0 S");
-    ("TELEMACHUS'", "T EH0 - L EH1 - M IH0 - K AH2 S - IH0 S");
-    ("TEMESE", missing);
-    ("THOöSA", missing);
-    ("UNSTOPPABLY", "AH0 N - S T AA1 P - AH0 B - L IY0");
-    ("ZACYNTHUS", missing);
-    ("ZEUS'", "Z UW1 S - IH0 S");
   ]
 
 (* Some simple words should not be classed as having stress at all *)
