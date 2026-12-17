@@ -58,6 +58,18 @@ let either (p : 'a t) (q : 'a t) : 'a t =
   let p_result = p str start in
   if Result.is_ok p_result then p_result else q str start
 
+let opt (p : 'a t) : 'a option t =
+ fun str start ->
+  match p str start with
+  | Ok (delta, res) -> Ok (delta, Some res)
+  | Error _ -> Ok (0, None)
+
+let is_ok (p : 'a t) : bool t =
+ fun str start ->
+  match p str start with
+  | Ok (delta, res) -> Ok (delta, true)
+  | Error _ -> Ok (0, false)
+
 module Notation = struct
   let ( <$> ) = map
   let ( <&> ) ma f = map f ma
