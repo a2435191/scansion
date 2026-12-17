@@ -29,3 +29,5 @@ type phone =
   | UR  (** ur as in sir *)
   | YOU  (** you as in you *)
   | ZH  (** zh as in vision *)
+
+type syllable = { letters : phone list; stressed : bool }
