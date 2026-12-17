@@ -62,6 +62,12 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | YOU -> [ Right UW ]
   | ZH -> [ Left ZH ]
 
+let has_vowel : phone -> bool = function
+  | A | AH | AI | AW | AY | DEW | E | EE | EHR | ER | EU | I | O | OH | OO | OR
+  | OW | OY | U | UR | YOU ->
+      true
+  | G | J | K | S | TS | ZH -> false
+
 let phone_of_str_opt = function
   | "ah" -> Some AH
   | "ai" -> Some AI
