@@ -62,11 +62,8 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | YOU -> [ Right UW ]
   | ZH -> [ Left ZH ]
 
-let has_vowel : phone -> bool = function
-  | A | AH | AI | AW | AY | DEW | E | EE | EHR | ER | EU | I | O | OH | OO | OR
-  | OW | OY | U | UR | YOU ->
-      true
-  | G | J | K | S | TS | ZH -> false
+let vowel_of_phone p : Types.vowel option =
+  List.find_map Either.find_right (convert_phone p)
 
 let phone_of_str_opt = function
   | "ah" -> Some AH
@@ -99,6 +96,29 @@ let phone_of_str_opt = function
   | _ -> None
 
 type syllable = { phones : phone list; stressed : bool }
+
+let convert_syllable { phones; stressed } : Syllable.t =
+  let open Types in
+  let vowel_so_far = ref None in
+  let phones =
+    phones
+    |> List.concat_map (fun phone ->
+        convert_phone phone
+        |> List.map (function
+          | Either.Left nv -> Nonvowel nv
+          | Either.Right v ->
+              if Option.is_some !vowel_so_far then
+                failwith "convert_syllable: two vowels in the same syllable";
+              vowel_so_far := Some v;
+              Vowel (v, if stressed then One else Zero)))
+    |> Array.of_list
+  in
+  let vowel =
+    match !vowel_so_far with
+    | None -> failwith "convert_syllable: no vowel found"
+    | Some v -> v
+  in
+  { vowel; stress = (if stressed then Stressed else Unstressed); phones }
 
 open Parser.Notation
 open Parser
