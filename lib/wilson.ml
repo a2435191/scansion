@@ -31,33 +31,33 @@ type phone =
   | ZH  (** zh as in vision *)
 
 let phone_of_str_opt = function
-  | "AH" -> Some AH
-  | "AI" -> Some AI
-  | "AW" -> Some AW
-  | "AY" -> Some AY
-  | "A" -> Some A (* parse prefixes last *)
-  | "DEW" -> Some DEW
-  | "EE" -> Some EE
-  | "EHR" -> Some EHR
-  | "ER" -> Some ER
-  | "EU" -> Some EU
-  | "E" -> Some E
-  | "G" -> Some G
-  | "I" -> Some I
-  | "J" -> Some J
-  | "K" -> Some K
-  | "OH" -> Some OH
-  | "OO" -> Some OO
-  | "OR" -> Some OR
-  | "OW" -> Some OW
-  | "OY" -> Some OY
-  | "O" -> Some O
-  | "S" -> Some S
-  | "TS" -> Some TS
-  | "UR" -> Some UR
-  | "U" -> Some U
-  | "YOU" -> Some YOU
-  | "ZH" -> Some ZH
+  | "ah" -> Some AH
+  | "ai" -> Some AI
+  | "aw" -> Some AW
+  | "ay" -> Some AY
+  | "a" -> Some A (* parse prefixes last *)
+  | "dew" -> Some DEW
+  | "ee" -> Some EE
+  | "ehr" -> Some EHR
+  | "er" -> Some ER
+  | "eu" -> Some EU
+  | "e" -> Some E
+  | "g" -> Some G
+  | "i" -> Some I
+  | "j" -> Some J
+  | "k" -> Some K
+  | "oh" -> Some OH
+  | "oo" -> Some OO
+  | "or" -> Some OR
+  | "ow" -> Some OW
+  | "oy" -> Some OY
+  | "o" -> Some O
+  | "s" -> Some S
+  | "ts" -> Some TS
+  | "ur" -> Some UR
+  | "u" -> Some U
+  | "you" -> Some YOU
+  | "zh" -> Some ZH
   | _ -> None
 
 type syllable = { phones : phone list; stressed : bool }
