@@ -137,3 +137,12 @@ let parse_syllables =
   let* hd = parse_syllable in
   let* tl = many (expect_char '-' >>= fun () -> parse_syllable) in
   pure (hd :: tl)
+
+let parse_line =
+  let* word =
+    nonempty_word (function 'a' .. 'z' | 'A' .. 'Z' -> true | _ -> false)
+  in
+  let* () = expect " : (" in
+  let* sylls = parse_syllables in
+  let* () = expect_char ')' in
+  pure (word, sylls)
