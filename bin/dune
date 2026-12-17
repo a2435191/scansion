@@ -2,3 +2,8 @@
  (public_name scansion)
  (name main)
  (libraries scansion))
+
+(executable
+ (public_name wilson)
+ (name wilson)
+ (libraries scansion))
