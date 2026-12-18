@@ -43,15 +43,20 @@ let parse_args () =
   and direct_doc = "Add a word and its pronunciation information."
   and override_doc = " Overrides definitions specified with `-wf` and `-w`." in
 
-  Arg.parse
+  let usage_msg = "" in
+  let specs =
     [
       ("-wf", add_file files_rev, file_doc);
       ("-w", add_direct words_rev, direct_doc);
       ("-of", add_file override_files_rev, file_doc ^ override_doc);
       ("-o", add_direct override_words_rev, direct_doc ^ override_doc);
     ]
-    (fun s -> raise (Arg.Bad s))
-    "";
+  in
+  Arg.parse specs (fun s -> raise (Arg.Bad s)) usage_msg;
+
+  if List.(is_empty !files_rev && is_empty !words_rev) then (
+    Printf.printf "%s" (Arg.usage_string specs usage_msg);
+    exit 0);
 
   {
     files = List.rev !files_rev;
