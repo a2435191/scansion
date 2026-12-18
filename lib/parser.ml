@@ -69,7 +69,9 @@ end
 
 open Notation
 
-let maybe_skip str start = Ok ((if start = String.length str then 0 else 1), ())
+let any_char str start =
+  if start = String.length str then err "Expected a char, but at end" str start
+  else Ok (1, str.[start])
 
 let expect_char c : unit t =
  fun str start ->

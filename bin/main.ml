@@ -75,6 +75,7 @@ let parse_args () =
     Printf.printf "%s" (Arg.usage_string specs usage_msg);
     exit 0);
 
+  Printf.eprintf "Done with parsing args\n%!";
   {
     files = List.rev !files_rev;
     words = List.rev !words_rev;

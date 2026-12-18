@@ -40,7 +40,7 @@ let parse_paren_num : int Parser.t =
 
 let parse_only_comment : unit Parser.t =
   let* () = expect_char '#' in
-  let* _ = many maybe_skip in
+  let* _ = many any_char in
   end_
 
 let parse_line : word_parse_info option Parser.t =
