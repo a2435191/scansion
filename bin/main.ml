@@ -80,7 +80,14 @@ let parse_args () =
          (default true)" );
     ]
   in
-  Arg.parse specs (fun s -> raise (Arg.Bad s)) usage_msg;
+  let handle_anon s =
+    let msg =
+      Printf.sprintf
+        "Expected all arguments to have flags before them but got `%s`" s
+    in
+    raise (Arg.Bad msg)
+  in
+  Arg.parse specs handle_anon usage_msg;
 
   if List.(is_empty !files_rev && is_empty !words_rev) then (
     Printf.printf "%s" (Arg.usage_string specs usage_msg);
