@@ -19,6 +19,32 @@ let check_line line =
 open Types
 open Halle_keyser
 
+type extra_dictionaries = {
+  files : string list;
+  words : (string * string) list;
+}
+
+let parse_args args =
+  let files_rev = ref [] and words_rev = ref [] in
+
+  Arg.parse
+    [
+      ( "-wf",
+        Arg.String (fun s -> files_rev := s :: !files_rev),
+        "Add words and their pronunciation information from a dictionary file."
+      );
+      ( "-w",
+        Arg.Rest_all
+          (function
+          | [ word; info ] -> words_rev := (word, info) :: !words_rev
+          | _ -> raise (Arg.Bad "`-w` needs exactly two arguments")),
+        "Add a word and its pronunciation information." );
+    ]
+    (fun s -> raise (Arg.Bad s))
+    args;
+
+  { files = List.rev !files_rev; words = List.rev !words_rev }
+
 let base_dictionary =
   let filename = "data/cmudict.rep" in
   let ic = open_in filename in
