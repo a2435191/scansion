@@ -9,4 +9,4 @@ type of foot used is the iamb, which in
 English consists of an unstressed syllable 
 followed by a stressed syllable (as in 
 above). "Pentameter" indicates that 
-each line has five metrical feet THE END.
+each line has five metrical feet.
