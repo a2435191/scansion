@@ -91,7 +91,7 @@ let dict_of_list (l : (string * string) list) : word_parse_info Loader.t =
             }))
        l)
 
-let dictionary_of_files_and_defs sources : word_parse_info Loader.t =
+let load_dicts sources : word_parse_info Loader.t =
   let load_union files direct_defs =
     let from_files = List.map dict_of_file files
     and from_direct = dict_of_list direct_defs in
@@ -196,7 +196,7 @@ let process_lines dictionary lines =
 (* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
 let () =
   let sources = parse_args () in
-  let dictionary = dictionary_of_files_and_defs sources in
+  let dictionary = load_dicts sources in
 
   Fun.protect
     (fun () ->
