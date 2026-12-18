@@ -6,15 +6,15 @@ let check_line line =
   match Parser.eval Parse.parse_line line with
   | Error e ->
       Parser.print_err e;
-      None
-  | Ok word_info ->
+      failwith "Error in check_line"
+  | Ok None -> ()
+  | Ok (Some word_info) ->
       let to_string = Print.string_of_word_parse_info word_info in
-      if to_string = line then Some word_info
-      else (
-        Printf.eprintf
-          "`%s` -> parsed -> to string is not itself; got `%s` instead\n%!" line
-          to_string;
-        None)
+      if to_string <> line then
+        failwith
+          (Printf.sprintf
+             "`%s` -> parsed -> to string is not itself; got `%s` instead\n%!"
+             line to_string)
 
 open Types
 open Halle_keyser
@@ -62,11 +62,7 @@ let parse_args () =
 
 let dict_of_file filename =
   let ic = open_in filename in
-  try
-    Loader.load
-      ~callback:(fun _ line _ ->
-        if not (Option.is_some (check_line line)) then exit 1)
-      ic
+  try Loader.load ~callback:(fun _ line _ -> check_line line) ic
   with e ->
     close_in_noerr ic;
     raise e
