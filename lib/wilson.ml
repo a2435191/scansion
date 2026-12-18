@@ -93,7 +93,7 @@ let phone_of_str_opt = function
   | "ai" -> Some AI
   | "aw" -> Some AW
   | "ay" -> Some AY
-  | "a" -> Some A (* parse prefixes last *)
+  | "a" -> Some A
   | "d" -> Some D
   | "dew" -> Some DEW
   | "ee" -> Some EE
