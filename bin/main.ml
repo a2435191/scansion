@@ -218,17 +218,19 @@ let additional_words : (string * string) list =
     ("UNSTOPPABLY", "AH0 N - S T AA1 P - AH0 B - L IY0");
     ("ZACYNTHUS", "Z AH0 - K IH1 N - TH AH0 S");
     ("ZEUS'", "Z UW1 S - IH0 S");
+    (* Simple words that can be unstressed *)
+    ("HAVE", "HH AE0 V");
+    ("US", "AH0 S");
+    ("ME", "M IY0");
+    ("FOR", "F AO0 R");
+    ("TO", "T UW0");
+    ("AS", "AE0 Z");
+    ("INSPIRED", "IH0 N - S P AY1 R D");
   ]
 
 (* Some simple words should not be classed as having stress at all *)
 let override_words : (string * string) list =
-  [
-    ("BY", "B AY0");
-    ("BUT", "B AH0 T");
-    ("HAVE", "HH AE0 V");
-    ("THEIR", "DH EH0 R");
-    ("US", "AH0 S");
-  ]
+  [ ("BY", "B AY0"); ("BUT", "B AH0 T"); ("THEIR", "DH EH0 R") ]
 
 let dictionary_of_str_list (l : (string * string) list) :
     word_parse_info Loader.t =
@@ -304,8 +306,8 @@ let process_line line =
           with Not_found ->
             not_found_rev := word :: !not_found_rev;
             Printf.printf "Word not found: `%s`\n%!" word;
-            []
-          (* raise (Word_not_found word) *)
+
+            raise (Word_not_found word)
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
