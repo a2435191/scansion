@@ -22,28 +22,43 @@ open Halle_keyser
 type extra_dictionaries = {
   files : string list;
   words : (string * string) list;
+  override_files : string list;
+  override_words : (string * string) list;
 }
 
 let parse_args args =
   let files_rev = ref [] and words_rev = ref [] in
+  let override_files_rev = ref [] and override_words_rev = ref [] in
+
+  let add_file ref = Arg.String (fun s -> ref := s :: !ref) in
+  let add_direct ref =
+    Arg.Rest_all
+      (function
+      | [ word; info ] -> ref := (word, info) :: !ref
+      | _ -> raise (Arg.Bad "Expected exactly two arguments"))
+  in
+
+  let file_doc =
+    "Add words and their pronunciation information from a dictionary file."
+  and direct_doc = "Add a word and its pronunciation information."
+  and override_doc = " Overrides definitions specified with `-wf` and `-w`." in
 
   Arg.parse
     [
-      ( "-wf",
-        Arg.String (fun s -> files_rev := s :: !files_rev),
-        "Add words and their pronunciation information from a dictionary file."
-      );
-      ( "-w",
-        Arg.Rest_all
-          (function
-          | [ word; info ] -> words_rev := (word, info) :: !words_rev
-          | _ -> raise (Arg.Bad "`-w` needs exactly two arguments")),
-        "Add a word and its pronunciation information." );
+      ("-wf", add_file files_rev, file_doc);
+      ("-w", add_direct words_rev, direct_doc);
+      ("-of", add_file override_files_rev, file_doc ^ override_doc);
+      ("-o", add_direct override_words_rev, direct_doc ^ override_doc);
     ]
     (fun s -> raise (Arg.Bad s))
     args;
 
-  { files = List.rev !files_rev; words = List.rev !words_rev }
+  {
+    files = List.rev !files_rev;
+    words = List.rev !words_rev;
+    override_files = List.rev !override_files_rev;
+    override_words = List.rev !override_words_rev;
+  }
 
 let dict_of_file filename =
   let ic = open_in filename in
