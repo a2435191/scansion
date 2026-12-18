@@ -1,3 +1,5 @@
 #!/bin/zsh
 
-cat $1 | dune exec bin/main.exe -- -print-metric false -print-non-metric false -crash-on-missing false ${@:2}
+cat $1 \
+| dune exec bin/main.exe -- -print-metric false -print-non-metric false -crash-on-missing false ${@:2}\
+| sort | uniq -c | sort -nr
