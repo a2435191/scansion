@@ -19,7 +19,7 @@ let check_line line =
 open Types
 open Halle_keyser
 
-type extra_dictionaries = {
+type config = {
   files : string list;
   words : (string * string) list;
   override_files : string list;
