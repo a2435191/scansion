@@ -139,10 +139,6 @@ let load_dicts sources : word_parse_info Loader.t =
   let load_union files direct_defs =
     let from_files = List.map dict_of_file files
     and from_direct = dict_of_list direct_defs in
-    Loader.M.iter
-      (fun word defs ->
-        Printf.eprintf "%s: %s\n%!" word (List.hd defs).word.text)
-      from_direct;
     List.fold_left
       (Loader.M.union (fun _ old new_ -> Some (old @ new_)))
       Loader.M.empty
