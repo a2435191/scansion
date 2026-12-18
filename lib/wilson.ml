@@ -1,7 +1,7 @@
 (* Parse Wilson's pronunciation key and convert it to CMUDict format *)
 
-(** Emily Wilson's pronunciation key. t, n, l, r, and TODO are missing in the
-    book definition *)
+(** Emily Wilson's pronunciation key. t, n, l, r, p, th, and TODO are missing in
+    the book definition *)
 type phone =
   | A  (** a as in cat *)
   | AH  (** ah as in father *)
