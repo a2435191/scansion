@@ -38,10 +38,17 @@ let parse_paren_num : int Parser.t =
   let* () = expect_char ')' in
   pure n
 
-let parse_line : word_parse_info Parser.t =
+let parse_only_comment : unit Parser.t =
+  let* () = expect_char '#' in
+  let* _ = many maybe_skip in
+  end_
+
+let parse_line : word_parse_info option Parser.t =
+  Fun.const None <$> parse_only_comment
+  |||
   let* text = nonempty_word is_word_char in
   let* which_variant = parse_paren_num ||| pure 1 in
   let* () = space in
   let* syllables_flat = parse_syllables_flat in
   let* () = end_ in
-  pure { word = { text; which_variant }; syllables_flat }
+  pure (Some { word = { text; which_variant }; syllables_flat })

@@ -15,7 +15,8 @@ let load ?(callback = fun _ _ _ -> ()) ch =
         callback lines_read line store;
         match Parser.eval Parse.parse_line line with
         | Error e -> raise (Parse_failure e)
-        | Ok word_info ->
+        | Ok None -> (lines_read + 1, store)
+        | Ok (Some word_info) ->
             (lines_read + 1, add word_info.word.text word_info store))
       (0, M.empty) ch
   in
