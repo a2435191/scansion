@@ -71,8 +71,7 @@ let dict_of_file filename =
     close_in_noerr ic;
     raise e
 
-let dictionary_of_str_list (l : (string * string) list) :
-    word_parse_info Loader.t =
+let dict_of_list (l : (string * string) list) : word_parse_info Loader.t =
   List.fold_left
     (fun acc (k, v) -> Loader.M.add_to_list k v acc)
     Loader.M.empty
@@ -95,7 +94,7 @@ let dictionary_of_str_list (l : (string * string) list) :
 let dictionary_of_files_and_defs sources : word_parse_info Loader.t =
   let load_union files direct_defs =
     let from_files = List.map dict_of_file files
-    and from_direct = dictionary_of_str_list direct_defs in
+    and from_direct = dict_of_list direct_defs in
     List.fold_left
       (Loader.M.union (fun _ old new_ -> Some (old @ new_)))
       Loader.M.empty
