@@ -116,6 +116,7 @@ let dict_of_list (l : (string * string) list) : word_parse_info Loader.t =
   let words_and_parsed_syllables =
     List.map
       (fun (text, s) ->
+        let text = String.uppercase_ascii text in
         let syllables_flat =
           match
             Parser.eval Parse.parse_syllables_flat (" " ^ s)
