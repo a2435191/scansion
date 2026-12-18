@@ -24,11 +24,17 @@ type config = {
   words : (string * string) list;
   override_files : string list;
   override_words : (string * string) list;
+  print_metric_lines : bool;
+  print_non_metric_lines : bool;
+  print_assignments_info : bool;
 }
 
 let parse_args () =
   let files_rev = ref [] and words_rev = ref [] in
   let override_files_rev = ref [] and override_words_rev = ref [] in
+  let print_metric_lines = ref true
+  and print_non_metric_lines = ref true
+  and print_assignments_info = ref false in
 
   let add_file ref = Arg.String (fun s -> ref := s :: !ref) in
   let add_direct ref =
@@ -43,6 +49,8 @@ let parse_args () =
   and direct_doc = "Add a word and its pronunciation information."
   and override_doc = " Overrides definitions specified with `-wf` and `-w`." in
 
+  let set_flag ref = Arg.Bool (fun b -> ref := b) in
+
   let usage_msg = "" in
   let specs =
     [
@@ -50,6 +58,15 @@ let parse_args () =
       ("-w", add_direct words_rev, direct_doc);
       ("-of", add_file override_files_rev, file_doc ^ override_doc);
       ("-o", add_direct override_words_rev, direct_doc ^ override_doc);
+      ( "-print-metric",
+        set_flag print_metric_lines,
+        "Print metric lines to stdout" );
+      ( "-print-non-metric",
+        set_flag print_non_metric_lines,
+        "Print non-metric lines to stdout" );
+      ( "-print-assignments-info",
+        set_flag print_assignments_info,
+        "Print assignment info to stderr" );
     ]
   in
   Arg.parse specs (fun s -> raise (Arg.Bad s)) usage_msg;
@@ -63,6 +80,9 @@ let parse_args () =
     words = List.rev !words_rev;
     override_files = List.rev !override_files_rev;
     override_words = List.rev !override_words_rev;
+    print_metric_lines = !print_metric_lines;
+    print_non_metric_lines = !print_non_metric_lines;
+    print_assignments_info = !print_assignments_info;
   }
 
 let dict_of_file filename =
@@ -117,12 +137,12 @@ exception Word_not_found of string
 
 let not_found_rev = ref []
 
-let process_line dictionary line =
-  Printf.eprintf "process_line %s\n%!" (Print.string line);
+let process_line config dictionary line =
+  if config.print_assignments_info then
+    Printf.eprintf "process_line %s\n%!" (Print.string line);
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
   in
-  Printf.eprintf "%s\n%!" (Print.list Print.string words);
 
   (* syllables for each word syllabization in the poem for each word *)
   let syllables =
@@ -133,18 +153,17 @@ let process_line dictionary line =
           with Not_found ->
             not_found_rev := word :: !not_found_rev;
             Printf.printf "Word not found: `%s`\n%!" word;
-
             raise (Word_not_found word)
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
   in
-  Printf.eprintf "%s\n\n\n%!"
+  (* Printf.eprintf "%s\n\n\n%!"
     (Print.list
        (Print.list
           (Print.list (fun (s : Syllable.t) ->
                Print.array Print.string_of_phone_info s.phones)))
-       syllables);
+       syllables); *)
 
   let syllables_product =
     product_many syllables |> List.(map (Fun.compose Array.of_list concat))
@@ -157,8 +176,9 @@ let process_line dictionary line =
     List.map
       (fun sylls ->
         let ret = Halle_keyser.stress_assignments sylls in
-        Printf.eprintf "%s  ->  %s\n%!" (Print.syllables sylls)
-          (Print.list string_of_assignment ret);
+        if config.print_assignments_info then
+          Printf.eprintf "%s  ->  %s\n%!" (Print.syllables sylls)
+            (Print.list string_of_assignment ret);
         ret)
       syllables_product
   in
@@ -169,21 +189,24 @@ let process_line dictionary line =
   let ok = List.exists Fun.id oks in
   ok
 
-let process_lines dictionary lines =
+let process_lines config dictionary lines =
   List.iteri
     (fun i line ->
-      let ok = process_line dictionary line in
-      if not ok then
+      let ok = process_line config dictionary line in
+      if
+        (ok && config.print_metric_lines)
+        || ((not ok) && config.print_non_metric_lines)
+      then
         Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
     lines
 
 (* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
 let () =
-  let sources = parse_args () in
-  let dictionary = load_dicts sources in
+  let config = parse_args () in
+  let dictionary = load_dicts config in
 
   Fun.protect
     (fun () ->
       let lines = In_channel.input_lines stdin in
-      process_lines dictionary lines)
+      process_lines config dictionary lines)
     ~finally:(fun () -> close_in_noerr stdin)
