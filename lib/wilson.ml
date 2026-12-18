@@ -1,7 +1,7 @@
 (* Parse Wilson's pronunciation key and convert it to CMUDict format *)
 
-(** Emily Wilson's pronunciation key. t, n, l, r, p, th, and TODO are missing in
-    the book definition *)
+(** Emily Wilson's pronunciation key. t, n, l, r, p, th, z, and TODO are missing
+    in the book definition *)
 type phone =
   | A  (** a as in cat *)
   | AH  (** ah as in father *)
@@ -35,6 +35,7 @@ type phone =
   | U  (** u as in us *)
   | UR  (** ur as in sir *)
   | YOU  (** you as in you *)
+  | Z  (** z *)
   | ZH  (** zh as in vision *)
 
 (** Convert a phone to a CMU phone *)
@@ -73,6 +74,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | U -> [ Right AH ]
   | UR -> [ Right ER ]
   | YOU -> [ Right UW ]
+  | Z -> [ Left Z ]
   | ZH -> [ Left ZH ]
 
 let vowel_of_phone p : Types.vowel option =
@@ -112,6 +114,7 @@ let phone_of_str_opt = function
   | "u" -> Some U
   | "you" -> Some YOU
   | "zh" -> Some ZH
+  | "z" -> Some Z
   | _ -> None
 
 type syllable = { phones : phone list; stressed : bool }
