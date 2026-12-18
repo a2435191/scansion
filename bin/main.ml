@@ -191,7 +191,8 @@ let additional_words : (string * string) list =
     ("EURYCLEIA", "Y ER2 - IH0 - K L EY1 - UH0");
     ("EURYMACHUS", "Y ER2 - IH1 M - UH0 - K AH0 S");
     ("FOOTSTOOL", "F UH1 T - S T UW2 L");
-    ("FRIENDLESS", "F R EH1 N D - L AH2 S");
+    ("FRIENDLESS", "F R EH1 N D - L AH1 S");
+    ("HOUSE=SLAVES", "HH AW1 S - S L EY0 V Z");
     ("GAUZY", "G AA1 - Z IY0");
     ("GODLIKE", "G AA1 D - L AY2 K");
     ("ILUS", "AY1 - L AH0 S");
@@ -219,7 +220,14 @@ let additional_words : (string * string) list =
   ]
 
 (* Some simple words should not be classed as having stress at all *)
-let override_words : (string * string) list = [ ("BY", "B AY0") ]
+let override_words : (string * string) list =
+  [
+    ("BY", "B AY0");
+    ("BUT", "B AH0 T");
+    ("HAVE", "HH AE0 V");
+    ("THEIR", "DH EH0 R");
+    ("US", "AH0 S");
+  ]
 
 let dictionary_of_str_list (l : (string * string) list) :
     word_parse_info Loader.t =
