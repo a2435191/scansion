@@ -39,13 +39,15 @@ let parse_args () =
   and print_assignments_info = ref false
   and crash_on_missing = ref true in
 
-  let add_file ref = Arg.String (fun s -> ref := s :: !ref) in
+  let cons l x = l := x :: !l in
+
+  let add_file list_ref = Arg.String (cons list_ref) in
   let add_direct list_ref =
     let tmp = ref None in
     Arg.Tuple
       [
         String (fun arg1 -> tmp := Some arg1);
-        String (fun arg2 -> list_ref := (Option.get !tmp, arg2) :: !list_ref);
+        String (fun arg2 -> cons list_ref (Option.get !tmp, arg2));
       ]
   in
 
