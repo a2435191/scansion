@@ -71,10 +71,6 @@ let dict_of_file filename =
     close_in_noerr ic;
     raise e
 
-(* Some simple words should not be classed as having stress at all *)
-let override_words : (string * string) list =
-  [ ("BY", "B AY0"); ("BUT", "B AH0 T"); ("THEIR", "DH EH0 R") ]
-
 let dictionary_of_str_list (l : (string * string) list) :
     word_parse_info Loader.t =
   List.fold_left
