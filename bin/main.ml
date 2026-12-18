@@ -26,7 +26,7 @@ type extra_dictionaries = {
   override_words : (string * string) list;
 }
 
-let parse_args args =
+let parse_args () =
   let files_rev = ref [] and words_rev = ref [] in
   let override_files_rev = ref [] and override_words_rev = ref [] in
 
@@ -51,7 +51,7 @@ let parse_args args =
       ("-o", add_direct override_words_rev, direct_doc ^ override_doc);
     ]
     (fun s -> raise (Arg.Bad s))
-    args;
+    "";
 
   {
     files = List.rev !files_rev;
@@ -190,18 +190,6 @@ let dictionary_of_files_and_defs sources : word_parse_info Loader.t =
   in
   Loader.M.union (fun _ _ override -> Some override) initial_dict override_dict
 
-let additional_words_dictionary = dictionary_of_str_list additional_words
-let override_dictionary = dictionary_of_str_list override_words
-
-let dictionary : word_parse_info Loader.t =
-  Loader.M.(
-    let merged =
-      union
-        (fun _ base new_ -> Some (base @ new_))
-        base_dictionary additional_words_dictionary
-    in
-    union (fun _ _ override -> Some override) merged override_dictionary)
-
 let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
 
 let product_many (ls : 'a list list) : 'a list list =
@@ -227,7 +215,7 @@ let print_syllables sylls =
 
 let not_found_rev = ref []
 
-let process_line line =
+let process_line dictionary line =
   Printf.eprintf "process_line %s\n%!" (print_string line);
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
@@ -280,44 +268,21 @@ let process_line line =
 
   ok
 
-let process_lines filename lines =
-  if List.is_empty lines then
-    Printf.eprintf "Warning: read no lines from `%s`\n%!" filename
-  else (
-    Printf.printf "`%s`:\n%!" filename;
-    List.iteri
-      (fun i line ->
-        let ok = process_line line in
-        if not ok then
-          Printf.printf "%3d: %s - %s\n%!" (i + 1)
-            (if ok then "Y" else "N")
-            line)
-      lines)
-
-type inp = Stdin | File of string
+let process_lines dictionary lines =
+  List.iteri
+    (fun i line ->
+      let ok = process_line dictionary line in
+      if not ok then
+        Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
+    lines
 
 (* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
 let () =
-  let inputs =
-    match List.drop 1 (Array.to_list Sys.argv) with
-    | [] ->
-        Printf.eprintf "Reading from stdin\n%!";
-        [ Stdin ]
-    | args -> List.map (fun s -> File s) args
-  in
-  let n_inputs = List.length inputs in
-  List.iteri
-    (fun i inp ->
-      let name, ch =
-        match inp with
-        | Stdin -> ("<stdin>", stdin)
-        | File path -> (path, open_in path)
-      in
-      Fun.protect
-        (fun () ->
-          let lines = In_channel.input_lines ch in
-          process_lines name lines)
-        ~finally:(fun () -> close_in_noerr ch);
+  let sources = parse_args () in
+  let dictionary = dictionary_of_files_and_defs sources in
 
-      if i + 1 < n_inputs then print_newline ())
-    inputs
+  Fun.protect
+    (fun () ->
+      let lines = In_channel.input_lines stdin in
+      process_lines dictionary lines)
+    ~finally:(fun () -> close_in_noerr stdin)
