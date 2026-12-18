@@ -190,6 +190,7 @@ let process_line config dictionary line =
   ok
 
 let process_lines config dictionary lines =
+  let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
       let ok = process_line config dictionary line in
@@ -197,7 +198,9 @@ let process_lines config dictionary lines =
         (ok && config.print_metric_lines)
         || ((not ok) && config.print_non_metric_lines)
       then
-        Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
+        Printf.printf "%*d: %s - %s\n%!" index_width_chars (i + 1)
+          (if ok then "Y" else "N")
+          line)
     lines
 
 (* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
