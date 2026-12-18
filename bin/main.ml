@@ -113,29 +113,35 @@ let dict_of_file filename =
     raise e
 
 let dict_of_list (l : (string * string) list) : word_parse_info Loader.t =
+  let words_and_parsed_syllables =
+    List.map
+      (fun (text, s) ->
+        let syllables_flat =
+          match
+            Parser.eval Parse.parse_syllables_flat (" " ^ s)
+            (* add space HACK *)
+          with
+          | Ok sylls -> sylls
+          | Error _ -> failwith ("Failed to parse `" ^ s ^ "`")
+        in
+        let parsed =
+          { syllables_flat; word = { text; which_variant = -1 (* HACK *) } }
+        in
+        (text, parsed))
+      l
+  in
   List.fold_left
     (fun acc (k, v) -> Loader.M.add_to_list k v acc)
-    Loader.M.empty
-    (List.map
-       (Pair.map_snd (fun s ->
-            let syllables_flat =
-              match
-                Parser.eval Parse.parse_syllables_flat (" " ^ s)
-                (* add space HACK *)
-              with
-              | Ok sylls -> sylls
-              | Error _ -> failwith ("Failed to parse `" ^ s ^ "`")
-            in
-            {
-              syllables_flat;
-              word = { text = s; which_variant = -1 (* HACK *) };
-            }))
-       l)
+    Loader.M.empty words_and_parsed_syllables
 
 let load_dicts sources : word_parse_info Loader.t =
   let load_union files direct_defs =
     let from_files = List.map dict_of_file files
     and from_direct = dict_of_list direct_defs in
+    Loader.M.iter
+      (fun word defs ->
+        Printf.eprintf "%s: %s\n%!" word (List.hd defs).word.text)
+      from_direct;
     List.fold_left
       (Loader.M.union (fun _ old new_ -> Some (old @ new_)))
       Loader.M.empty
