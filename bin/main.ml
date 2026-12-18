@@ -174,6 +174,22 @@ let dictionary_of_str_list (l : (string * string) list) :
             }))
        l)
 
+let dictionary_of_files_and_defs sources : word_parse_info Loader.t =
+  let load_union files direct_defs =
+    let from_files = List.map dict_of_file files
+    and from_direct = dictionary_of_str_list direct_defs in
+    List.fold_left
+      (Loader.M.union (fun _ old new_ -> Some (old @ new_)))
+      Loader.M.empty
+      (from_direct :: from_files)
+  in
+
+  let initial_dict = load_union sources.files sources.words in
+  let override_dict =
+    load_union sources.override_files sources.override_words
+  in
+  Loader.M.union (fun _ _ override -> Some override) initial_dict override_dict
+
 let additional_words_dictionary = dictionary_of_str_list additional_words
 let override_dictionary = dictionary_of_str_list override_words
 
