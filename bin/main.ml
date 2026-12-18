@@ -45,8 +45,7 @@ let parse_args args =
 
   { files = List.rev !files_rev; words = List.rev !words_rev }
 
-let base_dictionary =
-  let filename = "data/cmudict.rep" in
+let dict_of_file filename =
   let ic = open_in filename in
   try
     Loader.load
