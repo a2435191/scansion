@@ -28,6 +28,7 @@ type config = {
   print_metric_lines : bool;
   print_non_metric_lines : bool;
   print_assignments_info : bool;
+  crash_on_missing : bool;
 }
 
 let parse_args () =
@@ -35,7 +36,8 @@ let parse_args () =
   let override_files_rev = ref [] and override_words_rev = ref [] in
   let print_metric_lines = ref true
   and print_non_metric_lines = ref true
-  and print_assignments_info = ref false in
+  and print_assignments_info = ref false
+  and crash_on_missing = ref true in
 
   let add_file ref = Arg.String (fun s -> ref := s :: !ref) in
   let add_direct ref =
@@ -68,6 +70,10 @@ let parse_args () =
       ( "-print-assignments-info",
         set_flag print_assignments_info,
         "Print assignment info to stderr (default false)" );
+      ( "-crash-on-missing",
+        set_flag crash_on_missing,
+        "Crash on encountering a word not in the loaded dictionary files \
+         (default true)" );
     ]
   in
   Arg.parse specs (fun s -> raise (Arg.Bad s)) usage_msg;
@@ -85,6 +91,7 @@ let parse_args () =
     print_metric_lines = !print_metric_lines;
     print_non_metric_lines = !print_non_metric_lines;
     print_assignments_info = !print_assignments_info;
+    crash_on_missing = !crash_on_missing;
   }
 
 let dict_of_file filename =
@@ -154,8 +161,9 @@ let process_line config dictionary line =
           try Loader.M.find word dictionary
           with Not_found ->
             not_found_rev := word :: !not_found_rev;
-            Printf.printf "Word not found: `%s`\n%!" word;
-            raise (Word_not_found word)
+            if config.crash_on_missing then raise (Word_not_found word)
+            else Printf.eprintf "%s\n%!" word;
+            []
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
