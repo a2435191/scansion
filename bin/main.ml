@@ -108,27 +108,12 @@ let map_product f l1 l2 = List.(concat_map (fun a -> map (f a) l2)) l1
 let product_many (ls : 'a list list) : 'a list list =
   List.fold_right (fun l acc -> map_product List.cons l acc) ls [ [] ]
 
-let print_list f = function
-  | [] -> "[]"
-  | l -> "[ " ^ String.concat "; " (List.map f l) ^ " ]"
-
-let print_array f arr =
-  if Array.length arr = 0 then "[||]"
-  else "[| " ^ String.concat "; " Array.(to_list (map f arr)) ^ " |]"
-
-let print_string s = "\"" ^ String.escaped s ^ "\""
-
 exception Word_not_found of string
-
-let print_syllable (syll : Syllable.t) =
-  String.concat "-" Array.(to_list (map Print.string_of_phone_info syll.phones))
-
-let print_syllables sylls =
-  String.concat " | " Array.(to_list (map print_syllable sylls))
 
 let not_found_rev = ref []
 
 let process_line dictionary line =
+  let open Print in
   Printf.eprintf "process_line %s\n%!" (print_string line);
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
