@@ -126,9 +126,9 @@ open Parser.Notation
 open Parser
 
 let parse_phone =
-  bind_with_fn (next 1) phone_of_str_opt ~name:"parse_phone <1>"
+  bind_with_fn (next 3) phone_of_str_opt ~name:"parse_phone <1>"
   ||| bind_with_fn (next 2) phone_of_str_opt ~name:"parse_phone <2>"
-  ||| bind_with_fn (next 3) phone_of_str_opt ~name:"parse_phone <3>"
+  ||| bind_with_fn (next 1) phone_of_str_opt ~name:"parse_phone <3>"
 
 let parse_syllable =
   let* phones = many1 parse_phone in
