@@ -50,5 +50,8 @@ let parse_line : word_parse_info option Parser.t =
   let* which_variant = parse_paren_num ||| pure 1 in
   let* () = space in
   let* syllables_flat = parse_syllables_flat in
+
+  let* () = ignore <$> many space in
+  let* () = parse_only_comment ||| pure () in
   let* () = end_ in
   pure (Some { word = { text; which_variant }; syllables_flat })

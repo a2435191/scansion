@@ -10,7 +10,8 @@ let check_line line =
   | Ok None -> ()
   | Ok (Some word_info) ->
       let to_string = Print.string_of_word_parse_info word_info in
-      if to_string <> line then
+      (* HACK to ignore comments at the end *)
+      if not String.(starts_with ~prefix:to_string line) then
         failwith
           (Printf.sprintf
              "`%s` -> parsed -> to string is not itself; got `%s` instead\n%!"
@@ -75,7 +76,7 @@ let parse_args () =
     Printf.printf "%s" (Arg.usage_string specs usage_msg);
     exit 0);
 
-  Printf.eprintf "Done with parsing args\n%!";
+  (* Printf.eprintf "Done with parsing args\n%!"; *)
   {
     files = List.rev !files_rev;
     words = List.rev !words_rev;
@@ -209,6 +210,7 @@ let () =
   let config = parse_args () in
   let dictionary = load_dicts config in
 
+  (* Printf.eprintf "Done with parsing dictionary\n%!"; *)
   Fun.protect
     (fun () ->
       let lines = In_channel.input_lines stdin in
