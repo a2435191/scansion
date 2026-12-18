@@ -1,6 +1,6 @@
 (* Parse Wilson's pronunciation key and convert it to CMUDict format *)
 
-(** Emily Wilson's pronunciation key. t, n, l, r, p, th, z, m, f, y, and TODO
+(** Emily Wilson's pronunciation key. t, n, l, r, p, th, z, m, f, y, d, and TODO
     are missing in the book definition *)
 type phone =
   | A  (** a as in cat *)
@@ -8,6 +8,7 @@ type phone =
   | AI  (** ai as in light *)
   | AW  (** aw as in raw *)
   | AY  (** ay as in day *)
+  | D  (** d as in dog *)
   | DEW  (** dew as in dew *)
   | E  (** e as in pet *)
   | EE  (** ee as in street *)
@@ -50,6 +51,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | AI -> [ Right AY ]
   | AW -> [ Right AA ]
   | AY -> [ Right EY ]
+  | D -> [ Left D ]
   | DEW -> [ Left D; Right UW ]
   | E -> [ Right EH ]
   | EE -> [ Right IY ]
@@ -79,7 +81,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | U -> [ Right AH ]
   | UR -> [ Right ER ]
   | Y -> [ Left Y ]
-  | YOU -> [ Right UW ]
+  | YOU -> [ Left Y; Right UW ]
   | Z -> [ Left Z ]
   | ZH -> [ Left ZH ]
 
@@ -92,6 +94,7 @@ let phone_of_str_opt = function
   | "aw" -> Some AW
   | "ay" -> Some AY
   | "a" -> Some A (* parse prefixes last *)
+  | "d" -> Some D
   | "dew" -> Some DEW
   | "ee" -> Some EE
   | "ehr" -> Some EHR
