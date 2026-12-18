@@ -148,8 +148,6 @@ let base_dictionary =
     close_in_noerr ic;
     raise e
 
-let missing = "F AH1" ^ String.concat "" (List.init 15 (Fun.const " - F AH0"))
-
 let additional_words : (string * string) list =
   [
     ("BOOKES", "B UW1 K - EH0 S");
