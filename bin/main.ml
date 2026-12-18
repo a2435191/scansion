@@ -205,7 +205,7 @@ let additional_words : (string * string) list =
     (* different from Wilson's notes *);
     ("PHEMIUS", "F IY1 - M IY0 - AH0 S");
     ("PHORCYS", "F AO1 R - K IH0 S");
-    ("POLYPHEMUS", "P AH0 - L IH1 - F IH0 - M IH0 S");
+    ("POLYPHEMUS", "P AH1 - L IH0 - F IH1 - M IH0 S");
     ("SAUNTERED", "S AO1 N - T ER0 D");
     ("TAPHIAN", "T EY1 - F IY0 - AH0 N");
     ("TAPHIANS", "T EY1 - F IY0 - AH0 N S");
@@ -340,7 +340,10 @@ let process_lines filename lines =
     List.iteri
       (fun i line ->
         let ok = process_line line in
-        Printf.printf "%3d: %s - %s\n%!" (i + 1) (if ok then "Y" else "N") line)
+        if not ok then
+          Printf.printf "%3d: %s - %s\n%!" (i + 1)
+            (if ok then "Y" else "N")
+            line)
       lines)
 
 type inp = Stdin | File of string
