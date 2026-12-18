@@ -31,6 +31,7 @@ module Notation : sig
   (** [bind] *)
 end
 
+val maybe_skip : unit t
 val expect_char : char -> unit t
 val expect : string -> unit t
 val space : unit t

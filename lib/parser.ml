@@ -69,6 +69,8 @@ end
 
 open Notation
 
+let maybe_skip str start = Ok ((if start = String.length str then 0 else 1), ())
+
 let expect_char c : unit t =
  fun str start ->
   let len = String.length str in
