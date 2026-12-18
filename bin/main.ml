@@ -61,13 +61,13 @@ let parse_args () =
       ("-o", add_direct override_words_rev, direct_doc ^ override_doc);
       ( "-print-metric",
         set_flag print_metric_lines,
-        "Print metric lines to stdout" );
+        "Print metric lines to stdout (default true)" );
       ( "-print-non-metric",
         set_flag print_non_metric_lines,
-        "Print non-metric lines to stdout" );
+        "Print non-metric lines to stdout (default true)" );
       ( "-print-assignments-info",
         set_flag print_assignments_info,
-        "Print assignment info to stderr" );
+        "Print assignment info to stderr (default false)" );
     ]
   in
   Arg.parse specs (fun s -> raise (Arg.Bad s)) usage_msg;
