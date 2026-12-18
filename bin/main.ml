@@ -208,6 +208,7 @@ let additional_words : (string * string) list =
     ("PHORCYS", "F AO1 R - K IH0 S");
     ("POLYPHEMUS", "P AH1 - L IH0 - F IH1 - M IH0 S");
     ("SAUNTERED", "S AO1 N - T ER0 D");
+    ("SAME", "S AY1 - M IY0");
     ("TAPHIAN", "T EY1 - F IY0 - AH0 N");
     ("TAPHIANS", "T EY1 - F IY0 - AH0 N S");
     ("TELEMACHUS", "T EH0 - L EH1 - M IH0 - K AH0 S");
