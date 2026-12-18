@@ -40,11 +40,13 @@ let parse_args () =
   and crash_on_missing = ref true in
 
   let add_file ref = Arg.String (fun s -> ref := s :: !ref) in
-  let add_direct ref =
-    Arg.Rest_all
-      (function
-      | [ word; info ] -> ref := (word, info) :: !ref
-      | _ -> raise (Arg.Bad "Expected exactly two arguments"))
+  let add_direct list_ref =
+    let tmp = ref None in
+    Arg.Tuple
+      [
+        String (fun arg1 -> tmp := Some arg1);
+        String (fun arg2 -> list_ref := (Option.get !tmp, arg2) :: !list_ref);
+      ]
   in
 
   let file_doc =
