@@ -113,12 +113,11 @@ exception Word_not_found of string
 let not_found_rev = ref []
 
 let process_line dictionary line =
-  let open Print in
-  Printf.eprintf "process_line %s\n%!" (print_string line);
+  Printf.eprintf "process_line %s\n%!" (Print.string line);
   let words =
     List.map String.uppercase_ascii (List.flatten (Poem.split line))
   in
-  Printf.eprintf "%s\n%!" (print_list print_string words);
+  Printf.eprintf "%s\n%!" (Print.list Print.string words);
 
   (* syllables for each word syllabization in the poem for each word *)
   let syllables =
@@ -136,25 +135,25 @@ let process_line dictionary line =
       words
   in
   Printf.eprintf "%s\n\n\n%!"
-    (print_list
-       (print_list
-          (print_list (fun (s : Syllable.t) ->
-               print_array Print.string_of_phone_info s.phones)))
+    (Print.list
+       (Print.list
+          (Print.list (fun (s : Syllable.t) ->
+               Print.array Print.string_of_phone_info s.phones)))
        syllables);
 
   let syllables_product =
     product_many syllables |> List.(map (Fun.compose Array.of_list concat))
   in
   (* List.iter
-    (fun sylls -> Printf.eprintf "%s\n%!" (print_syllables sylls))
+    (fun sylls -> Printf.eprintf "%s\n%!" (Print.syllables sylls))
     syllables_product; *)
 
   let assignments =
     List.map
       (fun sylls ->
         let ret = Halle_keyser.stress_assignments sylls in
-        Printf.eprintf "%s  ->  %s\n%!" (print_syllables sylls)
-          (print_list string_of_assignment ret);
+        Printf.eprintf "%s  ->  %s\n%!" (Print.syllables sylls)
+          (Print.list string_of_assignment ret);
         ret)
       syllables_product
   in

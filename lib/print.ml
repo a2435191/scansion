@@ -66,20 +66,19 @@ let string_of_word { text; which_variant } =
 let string_of_word_parse_info { word; syllables_flat } =
   string_of_word word ^ "  " ^ string_of_syllable_parse_infos syllables_flat
 
-let print_syllable (syll : Syllable.t) =
+let syllable (syll : Syllable.t) =
   String.concat "-" Array.(to_list (map string_of_phone_info syll.phones))
 
-let print_syllables sylls =
-  String.concat " | " Array.(to_list (map print_syllable sylls))
+let syllables sylls = String.concat " | " Array.(to_list (map syllable sylls))
 
 (** Generic printing functions *)
 
-let print_array f arr =
+let array f arr =
   if Array.length arr = 0 then "[||]"
   else "[| " ^ String.concat "; " Array.(to_list (map f arr)) ^ " |]"
 
-let print_string s = "\"" ^ String.escaped s ^ "\""
+let string s = "\"" ^ String.escaped s ^ "\""
 
-let print_list f = function
+let list f = function
   | [] -> "[]"
   | l -> "[ " ^ String.concat "; " (List.map f l) ^ " ]"
