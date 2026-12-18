@@ -1,6 +1,6 @@
 (* Parse Wilson's pronunciation key and convert it to CMUDict format *)
 
-(** Emily Wilson's pronunciation key. t, n, and TODO are missing in the book
+(** Emily Wilson's pronunciation key. t, n, l, and TODO are missing in the book
     definition *)
 type phone =
   | A  (** a as in cat *)
@@ -18,6 +18,7 @@ type phone =
   | I  (** i as in sit *)
   | J  (** j as in joke *)
   | K  (** k as in kite *)
+  | L  (** l as in log *)
   | N  (** n as in near *)
   | O  (** o as in pot *)
   | OH  (** oh as in no *)
@@ -52,6 +53,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | I -> [ Right IH ]
   | J -> [ Right OW ]
   | K -> [ Left K ]
+  | L -> [ Left L ]
   | N -> [ Left N ]
   | O -> [ Right AA ]
   | OH -> [ Right OW ]
@@ -86,6 +88,7 @@ let phone_of_str_opt = function
   | "i" -> Some I
   | "j" -> Some J
   | "k" -> Some K
+  | "l" -> Some L
   | "n" -> Some N
   | "oh" -> Some OH
   | "oo" -> Some OO
