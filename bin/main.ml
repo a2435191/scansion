@@ -176,44 +176,45 @@ let additional_words : (string * string) list =
     ("GROW'ST", "G R OW1 S T");
     (* Odyssey ch. 1 *)
     (* added manually with help from v0.7 CMU PronounceDict (http://www.speech.cs.cmu.edu/cgi-bin/cmudict) *)
-    ("ACHAEAN", missing);
+    ("ACHAEAN", "AH0 - K IY1 - AH0 N");
     ("AEGISTHUS", "IY0 - JH IH1 S - TH AH1 S");
-    ("ANCHIALUS", missing);
-    ("ANTINOUS", missing);
+    ("ANCHIALUS", "AH0 N - K IY1 - AH0 L - UH0 S");
+    ("ANTINOUS", "AH0 N - T IH1 N - UW0 - UH2 S");
     ("ARGOS", "AA1 R - G OW0 S");
     ("ATHENA'S", "AE0 - TH IY1 - N AH0 S");
     ("BANQUETERS", "B AE1 NG - K W AH0 T - ER2 S");
     ("CYCLOPES", "S AY1 - K L OW2 P S");
     ("DEATHLESS", "D EH1 TH - L AH0 S");
-    ("DISTAFF", missing);
-    ("DULICHIUM", missing);
-    ("EPHYRA", missing);
-    ("EURYCLEIA", missing);
-    ("EURYMACHUS", missing);
+    ("DISTAFF", "D IH1 - S T AE2 F");
+    ("DULICHIUM", "D UW0 - L IH1 - K IY0 - UH0 M");
+    ("EPHYRA", "AH0 - F AY1 - R UH2");
+    ("EURYCLEIA", "Y ER2 - IH0 - K L EY1 - UH0");
+    ("EURYMACHUS", "Y ER2 - IH1 M - UH0 - K AH0 S");
     ("FOOTSTOOL", "F UH1 T - S T UW2 L");
     ("FRIENDLESS", "F R EH1 N D - L AH2 S");
-    ("GAUZY", missing);
+    ("GAUZY", "G AA1 - Z IY0");
     ("GODLIKE", "G AA1 D - L AY2 K");
-    ("ILUS", missing);
+    ("ILUS", "AY1 - L AH0 S");
     ("LAERTES", "L EY0 - EY1 R - T IY0 S");
     ("LORDLY", "L AO1 R D - L IY0");
-    ("MENELAUS", missing);
-    ("MENTES", missing);
+    ("MENELAUS", "M EH2 - N AH0 - L EY1 - AH0 S");
+    ("MENTES", "M EH1 N - T IY0 Z");
     ("MOODILY", "M UW1 D - IH0 - L IY2");
-    ("ODYSSEUS'", missing);
-    ("OGYGIA", missing);
-    ("PHEMIUS", missing);
-    ("PHORCYS", missing);
-    ("POLYPHEMUS", missing);
+    ("ODYSSEUS'", "OW0 - D IH1 - S IY0 - AH0 S - IH0 S");
+    ("OGYGIA", "OW0 - JH IH1 - JH IY0 - AH2")
+    (* different from Wilson's notes *);
+    ("PHEMIUS", "F IY1 - M IY0 - AH0 S");
+    ("PHORCYS", "F AO1 R - K IH0 S");
+    ("POLYPHEMUS", "P AH0 - L IH1 - F IH0 - M IH0 S");
     ("SAUNTERED", "S AO1 N - T ER0 D");
-    ("TAPHIAN", missing);
-    ("TAPHIANS", missing);
+    ("TAPHIAN", "T EY1 - F IY0 - AH0 N");
+    ("TAPHIANS", "T EY1 - F IY0 - AH0 N S");
     ("TELEMACHUS", "T EH0 - L EH1 - M IH0 - K AH0 S");
     ("TELEMACHUS'", "T EH0 - L EH1 - M IH0 - K AH2 S - IH0 S");
-    ("TEMESE", missing);
-    ("THOöSA", missing);
+    ("TEMESE", "T EH1 - M AH0 - S IY2");
+    ("THOöSA", "TH OW0 - W OW1 - S AH0");
     ("UNSTOPPABLY", "AH0 N - S T AA1 P - AH0 B - L IY0");
-    ("ZACYNTHUS", missing);
+    ("ZACYNTHUS", "Z AH0 - K IH1 N - TH AH0 S");
     ("ZEUS'", "Z UW1 S - IH0 S");
   ]
 
