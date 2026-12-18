@@ -29,6 +29,7 @@ type phone =
   | R  (** r as in rug *)
   | S  (** s as in mess *)
   | T  (** t as in try *)
+  | TH  (** th as in think *)
   | TS  (** ts as in ants *)
   | U  (** u as in us *)
   | UR  (** ur as in sir *)
@@ -65,6 +66,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | R -> [ Left R ]
   | S -> [ Left S ]
   | T -> [ Left T ]
+  | TH -> [ Left TH ]
   | TS -> [ Left T; Left S ]
   | U -> [ Right AH ]
   | UR -> [ Right ER ]
@@ -100,6 +102,7 @@ let phone_of_str_opt = function
   | "o" -> Some O
   | "r" -> Some R
   | "s" -> Some S
+  | "th" -> Some TH
   | "ts" -> Some TS
   | "t" -> Some T
   | "ur" -> Some UR
@@ -139,7 +142,9 @@ let parse_syllables =
 
 let parse_line =
   let* word =
-    nonempty_word (function 'a' .. 'z' | 'A' .. 'Z' -> true | _ -> false)
+    nonempty_word (function
+      | 'a' .. 'z' | 'A' .. 'Z' | '\'' -> true
+      | _ -> false)
   in
   let* () = expect " : (" in
   let* sylls = parse_syllables in
