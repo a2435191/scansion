@@ -26,6 +26,7 @@ type phone =
   | OR  (** or as in bore *)
   | OW  (** ow as in now *)
   | OY  (** oy as in toy *)
+  | P  (** p as in purse *)
   | R  (** r as in rug *)
   | S  (** s as in mess *)
   | T  (** t as in try *)
@@ -63,6 +64,7 @@ let convert_phone : phone -> (Types.nonvowel, Types.vowel) Either.t list =
   | OR -> [ Right AO ]
   | OW -> [ Right AW ]
   | OY -> [ Right OY ]
+  | P -> [ Left P ]
   | R -> [ Left R ]
   | S -> [ Left S ]
   | T -> [ Left T ]
@@ -100,6 +102,7 @@ let phone_of_str_opt = function
   | "ow" -> Some OW
   | "oy" -> Some OY
   | "o" -> Some O
+  | "p" -> Some P
   | "r" -> Some R
   | "s" -> Some S
   | "th" -> Some TH
