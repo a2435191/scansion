@@ -181,8 +181,7 @@ let process_line dictionary line =
     List.(map (filter Halle_keyser.(run_rule alt3_ok))) assignments
   in
   let oks = List.map (fun assns -> assns <> []) ok_assignments in
-  let ok = Option.is_some (List.find_opt Fun.id oks) in
-
+  let ok = List.exists Fun.id oks in
   ok
 
 let process_lines dictionary lines =
