@@ -160,8 +160,6 @@ exception Word_not_found of string
 
 let not_found_rev = ref []
 
-type complexity = Unmetrical | Fails_rule_2 | Fails_rule_1 | Passes_all_rules
-
 let assignments_of_line config dictionary line =
   if config.print_assignments_info then
     Printf.eprintf "process_line %s\n%!" (Print.string line);
@@ -209,6 +207,8 @@ let assignments_of_line config dictionary line =
       syllables_product
   in
   assignments
+
+type complexity = Unmetrical | Fails_rule_2 | Fails_rule_1 | Passes_all_rules
 
 let analyze assignments =
   let any_passes rule = List.exists (Halle_keyser.run_rule rule) assignments in
