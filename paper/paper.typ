@@ -5,3 +5,14 @@
 
 Our class used the 2017 translation of the _Odyssey_ by Emily Wilson. Like most other English poetry, it is in iambic pentameter. While reading the Wikipedia article about the topic, I found a section on "Theories of iambic pentameter." This took me to the page on _generative metrics_, which are attempts to make rigorous the difference between poetry in iambic pentameter and poetry in a different meter, or free verse, or prose. I implemented the earliest such theory as a computer program. I experimented with running it on samples from Shakespeare, the Halle and Keyser paper, and Wilson's translation. It classifies almost all of Wilson's first chapter as iambic pentameter.
 
+When reading Wilson's book or listening to it being read aloud in class, I would often notice that not every line could be expressed as exactly five _iambs_, in which an unstressed syllable is followed by a stressed one. For example, in Wilson's first chapter (line 11),
+#align(center)[Find the beginning. All the other Greeks]
+does not conform to this metrical pattern unless extra stress is put on the second word, "the," compared to "find." This is rather awkward, and when reading it one is likely to instead invert the iambic pattern in first foot and have a heavy emphasis on "find" and no emphasis on "the." (This is called a _trochee_.) It is helpful to denote with boldface font the syllables on which greater stress should occur:
+#let acc(text) = strong(text)
+#align(center)[#acc[Find] the be#acc[ginn]ing. #acc[All] the #acc[oth]er #acc[Greeks]]
+// Some lines have one or two additional, unstressed syllables at the end:
+// #align(center)[(1.26) #math.thick #acc[There] sat the #acc[god], de#acc[light]ing #acc[in] his #acc[ban]quet.]
+Some lines have one or two additional, unstressed syllables at the end, or have only nine syllables.
+Of course, there are also many lines like the following (21.378) that fit exactly in five iambs:
+#align(center)[At #acc[that], the #acc[suit]ors #acc[all] be#acc[gan] to #acc[laugh]\;]
+When and to what degree does Wilson stray from the verse? Are there simple rules that match our intuitive understanding of what counts as iambic pentameter?
