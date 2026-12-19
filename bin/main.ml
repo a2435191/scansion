@@ -160,6 +160,10 @@ exception Word_not_found of string
 
 let not_found_rev = ref []
 
+type complexity = Unmetrical | Metrical of int  (** Number of violations *)
+
+let is_metrical = function Unmetrical -> false | Metrical _ -> true
+
 let process_line config dictionary line =
   if config.print_assignments_info then
     Printf.eprintf "process_line %s\n%!" (Print.string line);
@@ -197,7 +201,7 @@ let process_line config dictionary line =
     syllables_product; *)
 
   let assignments =
-    List.map
+    List.concat_map
       (fun sylls ->
         let ret = Halle_keyser.stress_assignments sylls in
         if config.print_assignments_info then
@@ -206,18 +210,37 @@ let process_line config dictionary line =
         ret)
       syllables_product
   in
-  let ok_assignments =
-    List.(map (filter Halle_keyser.(run_rule alt3_ok))) assignments
+
+  let complexity rule =
+    let n_violations =
+      List.map
+        (fun assn -> List.length (Halle_keyser.violations rule assn))
+        assignments
+    in
+    match n_violations with
+    | [] -> None
+    | hd :: tl -> Some (List.fold_left min hd tl)
   in
-  let oks = List.map (fun assns -> assns <> []) ok_assignments in
-  let ok = List.exists Fun.id oks in
-  ok
+
+  match complexity Halle_keyser.alt3_ok with
+  | None -> Unmetrical
+  | Some alt3_violations ->
+      if alt3_violations > 0 then Unmetrical
+      else begin
+        assert (alt3_violations = 0);
+        (* Different to how the scoring is done in Halle-Keyser *)
+        let alt2_violations = Option.get (complexity Halle_keyser.alt2_ok)
+        and alt1_violations = Option.get (complexity Halle_keyser.alt1_ok) in
+        assert (alt1_violations >= alt2_violations);
+        Metrical (alt1_violations + alt2_violations)
+      end
 
 let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
-      let ok = process_line config dictionary line in
+      let complexity = process_line config dictionary line in
+      let ok = is_metrical complexity in
       if
         (ok && config.print_metric_lines)
         || ((not ok) && config.print_non_metric_lines)
