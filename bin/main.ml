@@ -242,20 +242,33 @@ let analyze assignments =
          metric_assignments
   in
 
-  (complexity, has_short, has_elision)
+  let many_elisions =
+    metric_assignments <> []
+    && List.exists
+         (fun assn ->
+           List.(
+             length
+               (filter (( = ) Sonorant_sequence) (Array.to_list assn.stresses)))
+           > 1)
+         metric_assignments
+  in
+
+  (complexity, has_short, has_elision, many_elisions)
 
 let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
       let assignments = assignments_of_line config dictionary line in
-      let complexity, has_short, has_elision = analyze assignments in
+      let complexity, has_short, has_elision, many_elisions =
+        analyze assignments
+      in
       let ok = complexity <> Unmetrical in
       if
         (ok && config.print_metric_lines)
         || ((not ok) && config.print_non_metric_lines)
       then
-        Printf.printf "%*d: %s%s%s - %s\n%!" index_width_chars (i + 1)
+        Printf.printf "%*d: %s%s%s%s - %s\n%!" index_width_chars (i + 1)
           (match complexity with
           | Unmetrical -> "UM"
           | Fails_rule_2 -> "X2"
@@ -263,6 +276,7 @@ let process_lines config dictionary lines =
           | Passes_all_rules -> "EZ")
           (if has_short then " (short)" else "")
           (if has_elision then " (el.)" else "")
+          (if many_elisions then " !!!" else "")
           line)
     lines
 
