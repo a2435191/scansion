@@ -160,9 +160,7 @@ exception Word_not_found of string
 
 let not_found_rev = ref []
 
-type complexity = Unmetrical | Metrical of int  (** Number of violations *)
-
-let is_metrical = function Unmetrical -> false | Metrical _ -> true
+type complexity = Unmetrical | Fails_rule_2 | Fails_rule_1 | Passes_all_rules
 
 let process_line config dictionary line =
   if config.print_assignments_info then
@@ -211,42 +209,38 @@ let process_line config dictionary line =
       syllables_product
   in
 
-  let complexity rule =
-    let n_violations =
-      List.map
-        (fun assn -> List.length (Halle_keyser.violations rule assn))
-        assignments
-    in
-    match n_violations with
-    | [] -> None
-    | hd :: tl -> Some (List.fold_left min hd tl)
-  in
+  let any_passes rule = List.exists (Halle_keyser.run_rule rule) assignments in
 
-  match complexity Halle_keyser.alt3_ok with
-  | None -> Unmetrical
-  | Some alt3_violations ->
-      if alt3_violations > 0 then Unmetrical
-      else begin
-        assert (alt3_violations = 0);
-        (* Different to how the scoring is done in Halle-Keyser *)
-        let alt2_violations = Option.get (complexity Halle_keyser.alt2_ok)
-        and alt1_violations = Option.get (complexity Halle_keyser.alt1_ok) in
-        assert (alt1_violations >= alt2_violations);
-        Metrical (alt1_violations + alt2_violations)
-      end
+  let passes_rule1 = any_passes Halle_keyser.alt1_ok
+  and passes_rule2 = any_passes Halle_keyser.alt2_ok
+  and passes_rule3 = any_passes Halle_keyser.alt3_ok in
+
+  (* If the harder rules work the more permissive ones should too *)
+  if passes_rule1 then (
+    assert (passes_rule2 && passes_rule3);
+    Passes_all_rules)
+  else if passes_rule2 then (
+    assert passes_rule3;
+    Fails_rule_1)
+  else if passes_rule3 then Fails_rule_2
+  else Unmetrical
 
 let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
       let complexity = process_line config dictionary line in
-      let ok = is_metrical complexity in
+      let ok = complexity <> Unmetrical in
       if
         (ok && config.print_metric_lines)
         || ((not ok) && config.print_non_metric_lines)
       then
         Printf.printf "%*d: %s - %s\n%!" index_width_chars (i + 1)
-          (if ok then "Y" else "N")
+          (match complexity with
+          | Unmetrical -> "UM"
+          | Fails_rule_2 -> "X2"
+          | Fails_rule_1 -> "X1"
+          | Passes_all_rules -> "EZ")
           line)
     lines
 
