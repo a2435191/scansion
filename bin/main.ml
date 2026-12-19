@@ -176,7 +176,7 @@ let process_line config dictionary line =
           with Not_found ->
             not_found_rev := word :: !not_found_rev;
             if config.crash_on_missing then raise (Word_not_found word)
-            else Printf.printf "%s\n%!" word;
+            else Printf.eprintf "%s\n%!" word;
             []
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
