@@ -18,7 +18,6 @@ let check_line line =
              line to_string)
 
 open Types
-open Halle_keyser
 
 type config = {
   files : string list;
@@ -202,7 +201,7 @@ let assignments_of_line config dictionary line =
         let ret = Halle_keyser.stress_assignments sylls in
         if config.print_assignments_info then
           Printf.eprintf "%s  ->  %s\n%!" (Print.syllables sylls)
-            (Print.list string_of_assignment ret);
+            (Print.list Halle_keyser.string_of_assignment ret);
         ret)
       syllables_product
   in
@@ -211,11 +210,12 @@ let assignments_of_line config dictionary line =
 type complexity = Unmetrical | Fails_rule_2 | Fails_rule_1 | Passes_all_rules
 
 let analyze assignments =
-  let any_passes rule = List.exists (Halle_keyser.run_rule rule) assignments in
+  let open Halle_keyser in
+  let any_passes rule = List.exists (run_rule rule) assignments in
 
-  let passes_rule1 = any_passes Halle_keyser.alt1_ok
-  and passes_rule2 = any_passes Halle_keyser.alt2_ok
-  and passes_rule3 = any_passes Halle_keyser.alt3_ok in
+  let passes_rule1 = any_passes alt1_ok
+  and passes_rule2 = any_passes alt2_ok
+  and passes_rule3 = any_passes alt3_ok in
 
   (* If the harder rules work the more permissive ones should too *)
   if passes_rule1 then (
