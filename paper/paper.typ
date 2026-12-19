@@ -17,18 +17,47 @@ Of course, there are also many lines like the following (21.378) that fit exactl
 #align(center)[At #acc[that], the #acc[suit]ors #acc[all] be#acc[gan] to #acc[laugh]\;]
 When and to what degree does Wilson stray from the verse? Are there simple rules that match our intuitive understanding of what counts as iambic pentameter?
 
-To (partially) answer these questions, I have written a computer program that implements the earliest theory of generative metrics, by Halle and Keyser (1972). In its simplest form, the theory classifies lines by the positions of their _stress maxima_, each of which is a stressed syllable that has an unstressed syllable on either side. It expects any line in iambic pentameter to have stress maxima only where we would naturally expect stressed syllables. Any lines that violate this condition are ruled out and classified as _unmetrical_. This allows all lines that fit exactly into five iambs, while also allowing some variation in the rhythm (e.g. the aforementioned trochaic substitution) that is common in poetry, and that any good theory should not filter out. Halle and Keyser's theory also makes accomodations for lines that omit the initial unstressed syllable or add one or two unstressed syllables at the end.
+To (partially) answer these questions, I have written a computer program that implements the earliest theory of generative metrics, by Halle and Keyser (1972). In its simplest form, the theory classifies lines by the positions of their _stress maxima_, each of which is a stressed syllable that has an unstressed syllable on either side.#footnote[According to the theory as written, the three syllables that create a stress maximum must all be in the same _syntactic constituent_ (to my understanding, a phrase, clause, or other major syntactic grouping). This is hard to precisely analyze by computer because of the ambiguity of English grammar, so I ignore it in my program, except for at line boundaries. I planned to use punctuation to approximate the syntactic constituents but ran out of time to implement that feature. On the examples presented here I will do so, however (by hand).] It expects any line in iambic pentameter to have stress maxima only where we would naturally expect stressed syllables. Any lines that violate this condition are ruled out and classified as _unmetrical_. This allows all lines that fit exactly into five iambs, while also allowing some variation in the rhythm (e.g. the aforementioned trochaic substitution) that is common in poetry, and that any good theory should not filter out. Halle and Keyser's theory also makes accomodations for lines that omit the initial unstressed syllable or add one or two unstressed syllables at the end.
 
 Specifically, the stresses in a line of verse are compared to the sequence of abstract symbols below. While in the simplest case S exactly corresponds to stressed syllables and W and w to weak (unstressed) syllables, they should not be viewed as anything other than abstract _positions_ that are meaningless by themselves (and may not even correspond to individual syllables, as we shall soon see).
 #align(center)[(W) S W S W S W S W S (w) (w)]
 The Halle-Keyser theory says that a line is metrical if and only if there exists an assignment of its syllables, after some optional elision of consecutive vowels and sonorant consonants (next page), to the abstract positions so that the stress maxima of the line occur only in S positions; i.e., there are no stress maxima in W or w positions. The three symbols in parentheses are each optional, and this encodes our understanding that some metrical lines may have $9$, $11$, or $12$ syllables. The lowercase w positions at the end, if present, must correspond exactly to single, unstressed syllables. That is the extent of the theory for answering the question, "is this line metrical?"
 
-#align(center)[
-  (1.64) "#acc[Daugh]ter!" the #acc[Cloud] #acc[God] #acc[said], "You #acc[must] be #acc[jo]king,\
-  (W) S W S W S W S W S (w) #math.cancel[(w)]
-]
+Before illustrating the possibility of elision of sonorant phones, I provide a simple example.
 
-$
-  &&#["]#acc[Daugh]&"ter"#[!"] &"the" &#acc[Cloud] &&#acc[God] &&#acc[said], &&#["You] &&#acc[must] &&"be" &&#acc[jo]&&"king",\
-  &&"(W)" &"S" &"W" &"S" &&"W" &&"S" &&"W" &&"S" &&"W" &&"S" &&"(w)" &cancel("(w)")
-$
+#let n = 12
+// Stress maximum
+#let sm(syll) = box(acc(syll), stroke: black + 0.3pt, outset: (y: 3pt, x: 1pt))
+// Unused optional position
+#let no(x) = math.cancel(x)
+
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.64) #h(1em)], ["#acc[Daugh]-], [ter!"], [the], acc[Cloud], acc[God], [#acc[said],], ["You], sm[must], [be], [#sm[jo]-], [king,], none,
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], no[(w)]
+  )
+]
+Even though there are stressed syllables in W positions and unstressed syllables in S positions, all stress maxima, indicated with #box(stroke: black + 0.3pt, outset: (y: 3pt, x: 1pt))[boxes], are found only in S positions, and the optional positions at the end are either unused or correspond to unstressed syllables. Therefore, the line is considered metrical.
+
+Another example shows that Wilson occasionally skips the initial weak syllable to form a _headless line_.
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(12.291) #h(1em)], none, acc[bring], acc[cruel], acc[blasts], [to], sm[break], [the], [#acc[ship],], [des-], acc[pite], none, none,
+
+    none, no[(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], no[(w)], no[(w)]
+  )
+]
+Alternatively, this could be scanned as having "cruel" take two syllables, so that the head is restored. But I think this sounds worse. In general, there are often multiple ways of assigning stresses to syllables, and it is often a matter of taste which variation sounds best. This is doubly so when we must also consider the elision of syllables.
+
+// Under the assumption that most or all lines should be metrical, this kind of analysis is also helpful to determine how a line should be pronounced out loud or in one's head. For example
