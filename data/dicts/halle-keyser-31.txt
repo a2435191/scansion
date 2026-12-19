@@ -3,6 +3,8 @@ BLAK  B L AE1 K
 MILLERE  M IH1 - L ER0
 NONES  N OW1 N Z
 # compare with "TH R IY0 - P ER1 - S AH0 N - IH0 D"
+THREE  TH R IY0
+PERSON'D  P ER1 - S AH0 N D
 THREE-PERSON'D  TH R IY0 - P ER1 - S AH0 N D
 # not sure how accurate these are
 WYLUGH  W IH1 - L OW2
