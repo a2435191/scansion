@@ -1,3 +1,5 @@
+#set text(font: "Times New Roman")
+
 #align(center)[
   #title("A computer program to recognize poetic meter")
   CLASS 2627 | Will Bradley | 18 December, 2026
