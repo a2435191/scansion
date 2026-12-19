@@ -218,32 +218,51 @@ let analyze assignments =
   and passes_rule3 = any_passes alt3_ok in
 
   (* If the harder rules work the more permissive ones should too *)
-  if passes_rule1 then (
-    assert (passes_rule2 && passes_rule3);
-    Passes_all_rules)
-  else if passes_rule2 then (
-    assert passes_rule3;
-    Fails_rule_1)
-  else if passes_rule3 then Fails_rule_2
-  else Unmetrical
+  let complexity =
+    if passes_rule1 then (
+      assert (passes_rule2 && passes_rule3);
+      Passes_all_rules)
+    else if passes_rule2 then (
+      assert passes_rule3;
+      Fails_rule_1)
+    else if passes_rule3 then Fails_rule_2
+    else Unmetrical
+  in
+
+  let metric_assignments = List.filter (run_rule alt3_ok) assignments in
+
+  let has_short =
+    metric_assignments <> []
+    && List.for_all (fun assn -> not assn.first_w) metric_assignments
+  in
+  let has_elision =
+    metric_assignments <> []
+    && List.for_all
+         (fun assn -> Array.mem Sonorant_sequence assn.stresses)
+         metric_assignments
+  in
+
+  (complexity, has_short, has_elision)
 
 let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
       let assignments = assignments_of_line config dictionary line in
-      let complexity = analyze assignments in
+      let complexity, has_short, has_elision = analyze assignments in
       let ok = complexity <> Unmetrical in
       if
         (ok && config.print_metric_lines)
         || ((not ok) && config.print_non_metric_lines)
       then
-        Printf.printf "%*d: %s - %s\n%!" index_width_chars (i + 1)
+        Printf.printf "%*d: %s%s%s - %s\n%!" index_width_chars (i + 1)
           (match complexity with
           | Unmetrical -> "UM"
           | Fails_rule_2 -> "X2"
           | Fails_rule_1 -> "X1"
           | Passes_all_rules -> "EZ")
+          (if has_short then " (short)" else "")
+          (if has_elision then " (el.)" else "")
           line)
     lines
 
