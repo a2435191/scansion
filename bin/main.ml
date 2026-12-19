@@ -162,7 +162,7 @@ let not_found_rev = ref []
 
 type complexity = Unmetrical | Fails_rule_2 | Fails_rule_1 | Passes_all_rules
 
-let process_line config dictionary line =
+let assignments_of_line config dictionary line =
   if config.print_assignments_info then
     Printf.eprintf "process_line %s\n%!" (Print.string line);
   let words =
@@ -208,7 +208,9 @@ let process_line config dictionary line =
         ret)
       syllables_product
   in
+  assignments
 
+let analyze assignments =
   let any_passes rule = List.exists (Halle_keyser.run_rule rule) assignments in
 
   let passes_rule1 = any_passes Halle_keyser.alt1_ok
@@ -229,7 +231,8 @@ let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
-      let complexity = process_line config dictionary line in
+      let assignments = assignments_of_line config dictionary line in
+      let complexity = analyze assignments in
       let ok = complexity <> Unmetrical in
       if
         (ok && config.print_metric_lines)
