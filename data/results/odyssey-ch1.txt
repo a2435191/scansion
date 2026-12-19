@@ -1,0 +1,444 @@
+  1: X2 - Tell me about a complicated man.
+  2: X2 - Muse, tell me how he wandered and was lost
+  3: X2 - when he had wrecked the holy town of Troy,
+  4: X2 - and where he went, and who he met, the pain
+  5: X2 - he suffered in the storms at sea, and how
+  6: X2 - he worked to save his life and bring his men
+  7: X2 - back home. He failed to keep them safe; poor fools,
+  8: X2 - they ate the Sun God's cattle, and the god
+  9: X2 - kept them from home. Now goddess, child of Zeus,
+ 10: X2 - tell the old story for our modern times.
+ 11: X2 - Find the beginning. All the other Greeks
+ 12: X2 - who had survived the brutal sack of Troy
+ 13: X2 - sailed safely home to their own wives—except
+ 14: X2 - this man alone. Calypso, a great goddess,
+ 15: X2 - had trapped him in her cave; she wanted him
+ 16: X2 - to be her husband. When the year rolled round
+ 17: X2 - in which the gods decreed he should go home
+ 18: X2 - to Ithaca, his troubles still went on.
+ 19: X2 - The man was friendless. All the gods took pity,
+ 20: EZ - except Poseidon's anger never ended 
+ 21: X2 - until Odysseus was back at home.
+ 22: X1 - But now the distant Ethiopians,
+ 23: X2 - who live between the sunset and the dawn,
+ 24: X2 - were worshipping the Sea God with a feast,
+ 25: EZ - a hundred cattle and a hundred rams.
+ 26: X2 - There sat the god, delighting in his banquet.
+ 27: EZ - The other gods were gathered on Olympus,
+ 28: EZ - in Father Zeus' palace. He was thinking
+ 29: X2 - of fine, well-born Aegisthus, who was killed
+ 30: X1 - by Agamemnon's famous son Orestes. 
+ 31: X2 - He told the deathless gods, “This is absurd,
+ 32: X2 - that mortals blame the gods! They say we cause
+ 33: X1 - their suffering, but they themselves increase it
+ 34: X2 - by folly. So Aegisthus overstepped:
+ 35: X2 - he took the legal wife of Agamemnon,
+ 36: X2 - then killed the husband when he came back home,
+ 37: X2 - although he knew that it would doom them all.
+ 38: X2 - We gods had warned Aegisthus; we sent down
+ 39: X2 - perceptive Hermes, who flashed into sight
+ 40: X1 - and told him not to murder Agamemnon 
+ 41: X2 - or court his wife, Orestes would grow up
+ 42: X2 - and come back to his home to take revenge.
+ 43: X2 - Aegisthus would not hear that good advice.
+ 44: X2 - But now his death has paid all debts.” Athena 
+ 45: X2 - looked at him steadily and answered, “Father,
+ 46: X2 - he did deserve to die. Bring death to all
+ 47: X2 - who act like him! But I am agonizing
+ 48: X2 - about Odysseus and his bad luck.
+ 49: X2 - For too long he has suffered, with no friends,
+ 50: X2 - sea all around him, sea on every side, 
+ 51: X2 - out on an island where a goddess lives,
+ 52: X2 - daughter of fearful Atlas, who holds up
+ 53: EZ - the pillars of the sea, and knows its depths—
+ 54: X2 - those pillars keep the heaven and earth apart.
+ 55: EZ - His daughter holds that poor unhappy man,
+ 56: EZ - and tries beguiling him with gentle words
+ 57: X2 - to cease all thoughts of Ithaca; but he
+ 58: X2 - longs to see even just the smoke that rises
+ 59: X2 - from his own homeland, and he wants to die.
+ 60: X2 - You do not even care, Olympian!
+ 61: X2 - Remember how he sacrificed to you
+ 62: X2 - on the broad plain of Troy beside his ships?
+ 63: X2 - So why do you dismiss Odysseus?”
+ 64: X2 - “Daughter!” the Cloud God said, “You must be joking,
+ 65: X2 - since how could I forget Odysseus?
+ 66: X2 - He is more sensible than other humans,
+ 67: X2 - and makes more sacrifices to the gods.
+ 68: X1 - But Lord Poseidon rages, unrelenting,
+ 69: X1 - because Odysseus destroyed the eye
+ 70: X2 - of godlike Polyphemus, his own son,
+ 71: X2 - the strongest of the Cyclopes—whose mother,
+ 72: X2 - Thoosa, is a sea-nymph, child of Phorcys,
+ 73: X2 - the sea king; and she lay beside Poseidon
+ 74: X2 - inside a hollow cave. So now Poseidon
+ 75: X1 - prevents Odysseus from reaching home
+ 76: X2 - but does not kill him. Come then, we must plan:
+ 77: X2 - how can he get back home? Poseidon must
+ 78: X2 - give up his anger, since he cannot fight
+ 79: EZ - alone against the will of all the gods.”
+ 80: X2 - Athena's eyes lit up and she replied,
+ 81: X2 - “Great Father, if the blessed gods at last
+ 82: X2 - will let Odysseus return back home,
+ 83: X2 - then hurry, we must send our messenger,
+ 84: X2 - Hermes the giant-slayer. He must swoop
+ 85: X2 - down to Ogygia right away and tell
+ 86: X1 - the beautiful Calypso we have formed
+ 87: X1 - a firm decision that Odysseus
+ 88: X2 - has waited long enough. He must go home.
+ 89: X1 - And I will go to Ithaca to rouse
+ 90: EZ - the courage of his son, and make him call 
+ 91: X2 - a meeting, and speak out against the suitors
+ 92: X2 - who kill his flocks of sheep and longhorn cattle
+ 93: X2 - unstoppably. Then I will send him off
+ 94: X2 - to Pylos and to Sparta, to seek news
+ 95: EZ - about his father's journey home, and gain
+ 96: X1 - a noble reputation for himself.”
+ 97: X2 - With that, she tied her sandals on her feet,
+ 98: X2 - the marvelous golden sandals that she wears
+ 99: EZ - to travel sea and land, as fast as wind.
+100: X2 - She took the heavy bronze-tipped spear she uses 
+101: X1 - to tame the ranks of warriors with whom
+102: X2 - she is enraged. Then from the mountain down
+103: X2 - she sped to Ithaca, and stopped outside
+104: X2 - Odysseus' court, bronze spear in hand.
+105: X2 - She looked like Mentes now, the Taphian leader,
+106: X2 - a guest-friend. There she found the lordly suitors
+107: X2 - sitting on hides—they killed the cows themselves—
+108: UM - and playing checkers. Quick, attentive house-slaves
+109: EZ - were waiting on them. Some were mixing wine
+110: EZ - with water in the bowls, and others brought 
+111: EZ - the tables out and wiped them off with sponges,
+112: X2 - and others carved up heaping plates of meat.
+113: X1 - Telemachus was sitting with them, feeling
+114: X2 - dejected. In his mind he saw his father
+115: X2 - coming from somewhere, scattering the suitors,
+116: EZ - and gaining back his honor, and control
+117: X1 - of all his property. With this in mind,
+118: X2 - he was the first to see Athena there.
+119: X2 - He disapproved of leaving strangers stranded,
+120: X2 - so he went straight to meet her at the gate, 
+121: EZ - and shook her hand, and took her spear of bronze,
+122: X2 - and let his words fly out to her. “Good evening,
+123: X2 - stranger, and welcome. Be our guest, come share
+124: X2 - our dinner, and then tell us what you need.”
+125: X2 - He led her in, and Pallas followed him.
+126: X2 - Inside the high-roofed hall, he set her spear
+127: EZ - beside a pillar in a polished stand,
+128: X2 - in which Odysseus kept stores of weapons.
+129: X2 - And then he led her to a chair and spread
+130: EZ - a smooth embroidered cloth across the seat,
+131: X2 - and pulled a footstool up to it. He sat
+132: EZ - beside her on a chair of inlaid wood,
+133: EZ - a distance from the suitors, so their shouting
+134: X2 - would not upset the stranger during dinner;
+135: X2 - also to ask about his absent father.
+136: X2 - A girl brought washing water in a jug
+137: EZ - of gold, and poured it on their hands and into
+138: X1 - a silver bowl, and set a table by them.
+139: X2 - A deferential slave brought bread and laid
+140: EZ - a wide array of food, a generous spread.
+141: EZ - The carver set beside them plates of meat
+142: EZ - of every kind, and gave them golden cups.
+143: X2 - The cup boy kept on topping up the wine.
+144: X2 - The suitors sauntered in and sat on chairs,
+145: EZ - observing proper order, and the slaves
+146: X2 - poured water on their hands. The house girls brought
+147: X2 - baskets of bread and heaped it up beside them,
+148: X2 - and house boys filled their wine-bowls up with drink.
+149: X2 - They reached to take the good things set before them.
+150: X2 - Once they were satisfied with food and drink, 
+151: EZ - the suitors turned their minds to other things—
+152: X2 - singing and dancing, glories of the feast.
+153: X2 - A slave brought out a well-tuned lyre and gave it
+154: X1 - to Phemius, the man the suitors forced
+155: X2 - to sing for them. He struck the chords to start
+156: X2 - his lovely song. Telemachus leaned in
+157: X2 - close to Athena, so they would not hear,
+158: X2 - and said, “Dear guest—excuse my saying this—
+159: X2 - these men are only interested in music—
+160: X2 - a life of ease. They make no contribution. 
+161: EZ - This food belongs to someone else, a man
+162: X2 - whose white bones may be lying in the rain
+163: X2 - or sunk beneath the waves. If they saw him
+164: X2 - return to Ithaca, they would all pray
+165: EZ - for faster feet, instead of wealth and gold
+166: X2 - and fancy clothes. In fact, he must have died.
+167: X2 - We have no hope. He will not come back home.
+168: X2 - If someone says so, we do not believe it.
+169: X2 - But come now, tell me this and tell the truth.
+170: X2 - Who are you? From what city, and what parents? 
+171: X2 - What kind of ship did you here arrive on?
+172: X2 - What sailors brought you here, and by what route?
+173: X2 - You surely did not travel here on foot!
+174: X2 - Here is the thing I really want to know:
+175: EZ - have you been here before? Are you a friend
+176: X2 - who visited my father? Many men
+177: X2 - came to his house. He traveled many places.”
+178: X2 - Athena's clear bright eyes met his. She said,
+179: X2 - “Yes, I will tell you everything. I am
+180: X2 - Mentes, the son of wise Anchialus,
+181: X2 - lord of the Taphians, who love the oar.
+182: X2 - I traveled with my ship and my companions
+183: X2 - over the wine-dark sea to foreign lands,
+184: X2 - with iron that I hope to trade for copper
+185: X2 - in Temese. My ship is in the harbor
+186: X2 - far from the town, beneath the woody hill.
+187: X2 - And you and I are guest-friends through our fathers,
+188: EZ - from long ago—Laertes can confirm it.
+189: X2 - I hear that fine old man no longer comes
+190: X2 - to town, but lives out in the countryside,
+191: X2 - stricken by grief, with only one old slave,
+192: X2 - who gives him food and drink when he trails back
+193: X2 - leg-weary from his orchard, rich in vines.
+194: X2 - I came because they told me that your father
+195: EZ - was here—but now it seems that gods have blocked
+196: X2 - his path back home. But I am sure that he
+197: X2 - is not yet dead. The wide sea keeps him trapped
+198: X2 - upon some island, captured by fierce men
+199: X2 - who will not let him go. Now I will make
+200: X1 - a prophecy the gods have given me,
+201: X2 - and I think it will all come true, although
+202: X2 - I am no prophet. He will not be gone
+203: X2 - much longer from his own dear native land,
+204: X2 - even if chains of iron hold him fast.
+205: X2 - He will devise a means of getting home.
+206: X2 - He is resourceful. Tell me now—are you
+207: X2 - Odysseus' son? You are so tall!
+208: X2 - Your handsome face and eyes resemble his.
+209: X2 - We often met and knew each other well,
+210: X2 - before he went to Troy, where all the best 
+211: X2 - leaders of Argos sailed in hollow ships.
+212: X2 - From that time on, we have not seen each other.”
+213: X2 - Telemachus was careful as he answered.
+214: X2 - “Dear guest, I will be frank with you. My mother
+215: X2 - says that I am his son, but I cannot
+216: X2 - be sure, since no one knows his own begetting.
+217: X2 - I wish I were the son of someone lucky,
+218: X2 - who could grow old at home with all his wealth.
+219: EZ - Instead, the most unlucky man alive
+220: X2 - is said to be my father—since you ask.”
+221: X2 - Athena looked at him with sparkling eyes.
+222: X2 - “Son of Penelope, you and your sons
+223: EZ - will make a name in history, since you are
+224: X2 - so clever. But now tell me this. Who are
+225: X2 - these banqueters? And what is the occasion?
+226: X1 - A drinking party, or a wedding feast?
+227: X2 - They look so arrogant and self-indulgent,
+228: X2 - making themselves at home. A wise observer
+229: X2 - would surely disapprove of how they act.”
+230: X2 - Telemachus said moodily, “My friend,
+231: X2 - since you have raised the subject, there was once
+232: X2 - a time when this house here was doing well,
+233: X2 - our future bright, when he was still at home.
+234: EZ - But now the gods have changed their plans and cursed us,
+235: X2 - and cast my father into utter darkness.
+236: X2 - If he had died it would not be this bad—
+237: X2 - if he had fallen with his friends at Troy,
+238: X2 - or in his loved ones' arms, when he had wound
+239: X2 - the threads of war to end. The Greeks would then
+240: X2 - have built a tomb for him; he would have won
+241: X2 - fame for his son. But now, the winds have seized him,
+242: X2 - and he is nameless and unknown. He left
+243: X2 - nothing but tears for me. I do not weep
+244: X2 - only for him. The gods have given me
+245: X2 - so many other troubles. All the chiefs
+246: UM - of Same, Zacynthus, Dulichium,
+247: X1 - and local lords, from rocky Ithaca,
+248: X2 - are courting Mother, wasting our whole house.
+249: X2 - She does not turn these awful suitors down,
+250: X2 - nor can she end the courting. They keep eating,
+251: X2 - spoiling my house—and soon, they will kill me!”
+252: EZ - Athena said in outrage, “This is monstrous!
+253: X2 - You need Odysseus to come back home
+254: X2 - and lay his hands on all those shameless suitors!
+255: X2 - If only he would come here now and stand
+256: X2 - right at the gates, with two spears in his hands,
+257: X2 - in shield and helmet, as when I first saw him!
+258: X2 - Odysseus was visiting our house,
+259: X2 - drinking and having fun on his way back
+260: UM - from sailing in swift ships to Ephyra
+261: X2 - to visit Ilus. He had gone there looking
+262: EZ - for deadly poison to anoint his arrows.
+263: X2 - Ilus refused, because he feared the gods.
+264: X2 - My father gave Odysseus the poison,
+265: X2 - loving him blindly. May Odysseus
+266: X2 - come meet the suitors with that urge to kill!
+267: X2 - A bitter courtship and short life for them!
+268: X2 - But whether he comes home to take revenge,
+269: EZ - or not, is with the gods. You must consider
+270: X2 - how best to drive these suitors from your house. 
+271: X2 - Come, listen carefully to what I say.
+272: EZ - Tomorrow call the Achaean chiefs to meeting,
+273: EZ - and tell the suitors—let the gods be witness—
+274: X2 - ‘All of you, go away! To your own homes!’
+275: X2 - As for your mother, if she wants to marry,
+276: X2 - let her return to her great father's home.
+277: X2 - They will make her a wedding and prepare
+278: EZ - abundant gifts to show her father's love.
+279: X2 - Now here is some advice from me for you.
+280: X2 - Fit out a ship with twenty oars, the best, 
+281: X2 - and go find out about your long-lost father.
+282: X2 - Someone may tell you news, or you may hear
+283: X2 - a voice from Zeus, best source of information.
+284: X2 - First go to Pylos, question godlike Nestor;
+285: X1 - from there, to Sparta; visit Menelaus.
+286: X2 - He came home last of all the Achaean heroes.
+287: X2 - If you should hear that he is still alive
+288: X2 - and coming home, put up with this abuse
+289: X2 - for one more year. But if you hear that he
+290: X2 - is dead, go home, and build a tomb for him, 
+291: X1 - and hold a lavish funeral to show
+292: X2 - the honor he deserves, and give your mother
+293: X2 - in marriage to a man. When this is done,
+294: EZ - consider deeply how you might be able
+295: X2 - to kill the suitors in your halls—by tricks
+296: X2 - or openly. You must not stick to childhood;
+297: X2 - you are no longer just a little boy.
+298: X2 - You surely heard how everybody praised
+299: X2 - Orestes when he killed the man who killed
+300: X2 - his famous father—devious Aegisthus?
+301: X2 - Dear boy, I see how big and tall you are.
+302: EZ - Be brave, and win yourself a lasting name.
+303: X2 - But I must go now, on my speedy ship;
+304: X2 - my friends are getting tired of waiting for me.
+305: X2 - Remember what I said and heed my words.”
+306: X1 - Telemachus was brooding on her words,
+307: X2 - and said, “Dear guest, you were so kind to give me
+308: X2 - this fatherly advice. I will remember.
+309: X2 - I know that you are eager to be off,
+310: EZ - but please enjoy a bath before you go,
+311: X2 - and take a gift with you. I want to give you
+312: EZ - a precious, pretty treasure as a keepsake
+313: X2 - to mark our special friendship.” But the goddess
+314: X2 - Athena met his gaze and said, “Do not
+315: X2 - hold me back now. I must be on my way.
+316: UM - As for the gift you feel inspired to give me,
+317: X2 - save it for when I come on my way home
+318: EZ - and let me give you presents then as well
+319: X2 - in fair exchange.” With that, the owl-eyed goddess
+320: X2 - flew away like a bird, up through the smoke. 
+321: X2 - She left him feeling braver, more determined,
+322: EZ - and with his father even more in mind.
+323: X2 - Watching her go, he was amazed and saw
+324: X2 - she was a god. Then godlike, he went off
+325: EZ - to meet the suitors. They were sitting calmly,
+326: X2 - listening to the poet, who sang how
+327: EZ - Athena cursed the journey of the Greeks
+328: EZ - as they were sailing home from Troy. Upstairs,
+329: X2 - Penelope had heard the marvelous song.
+330: X2 - She clambered down the steep steps of her house, 
+331: X2 - not by herself—two slave girls came with her.
+332: X2 - She reached the suitors looking like a goddess,
+333: X2 - then stopped and stood beside a sturdy pillar,
+334: X2 - holding a gauzy veil before her face.
+335: X2 - Her slave girls stood, one on each side of her.
+336: X2 - In tears, she told the holy singer, “Stop,
+337: X2 - please Phemius! You know so many songs,
+338: EZ - enchanting tales of things that gods and men
+339: X1 - have done, the deeds that singers publicize.
+340: X2 - Sing something else, and let them drink in peace. 
+341: X2 - Stop this upsetting song that always breaks
+342: X2 - my heart, so I can hardly bear my grief.
+343: X2 - I miss him all the time—that man, my husband,
+344: X2 - whose story is so famous throughout Greece.”
+345: X2 - Sullen Telemachus said, “Mother, no,
+346: X2 - you must not criticize the loyal bard
+347: EZ - for singing as it pleases him to sing.
+348: X2 - Poets are not to blame for how things are;
+349: X2 - Zeus is; he gives to each as is his will.
+350: X2 - Do not blame Phemius because he told 
+351: X2 - about the Greek disasters. You must know
+352: EZ - the newest song is always praised the most.
+353: X2 - So steel your heart and listen to the song.
+354: X1 - Odysseus was not the only one
+355: X2 - who did not come back home again from Troy.
+356: X2 - Many were lost. Go in and do your work.
+357: X2 - Stick to the loom and distaff. Tell your slaves
+358: EZ - to do their chores as well. It is for men
+359: X2 - to talk, especially me. I am the master.”
+360: X2 - That startled her. She went back to her room, 
+361: EZ - and took her son's uneasy words to heart.
+362: X2 - She went upstairs, along with both her slaves,
+363: X2 - and wept there for her dear Odysseus,
+364: X2 - until Athena gave her eyes sweet sleep.
+365: EZ - Throughout the shadowy hall the suitors clamored,
+366: X2 - praying to lie beside her in her bed.
+367: X2 - Telemachus inhaled, then started speaking.
+368: X2 - “You suitors, you are taking this too far.
+369: X2 - Let us enjoy the feast in peace. It is
+370: EZ - a lovely thing to listen to a bard,
+371: EZ - especially one with such a godlike voice.
+372: X2 - At dawn, let us assemble in the square.
+373: X2 - I have to tell you this—it is an order.
+374: X2 - You have to leave my halls. Go dine elsewhere!
+375: X2 - Eat your own food, or share between your houses.
+376: X1 - Or if you think it easier and better
+377: X2 - to ruin one man's wealth, and if you think
+378: X2 - that you can get away with it—go on!
+379: X2 - I call upon the gods; Zeus will grant vengeance.
+380: X2 - You will be punished and destroyed, right here!” 
+381: X2 - He spoke, and they began to bite their lips,
+382: X2 - shocked that Telemachus would dare to speak
+383: X2 - so boldly. But Antinous replied,
+384: X1 - “Telemachus, the gods themselves have taught you
+385: X2 - such pride, to talk so big and brash in public!
+386: X2 - May Zeus the son of Cronus never grant you
+387: X2 - your true inheritance, which is the throne
+388: X1 - of Ithaca.” His mind alert and focused,
+389: X1 - Telemachus replied, “Antinous,
+390: X2 - you will not like this, but I have to say, 
+391: X2 - I hope Zeus does give me the throne. Do you
+392: X1 - deny it is an honorable thing
+393: EZ - to be a king? It brings the household wealth,
+394: EZ - and honor to the man. But there are many
+395: X2 - other great chiefs in sea-girt Ithaca,
+396: X2 - both old and young. I know that. One of them
+397: X2 - may seize the throne, now that Odysseus
+398: X2 - has died. But I shall be at least the lord
+399: X2 - of my own house and of the slaves that he
+400: X2 - seized for my benefit.” Eurymachus
+401: X2 - replied, “Telemachus, the gods must choose
+402: X2 - which of us will be king of Ithaca.
+403: X2 - But still, I hope you keep your own possessions,
+404: X2 - and rule your house. May no man drive you out,
+405: X2 - and seize your wealth, while Ithaca survives.
+406: X2 - Now, friend, I want to ask about the stranger.
+407: X2 - Where was he from, what country? Did he say?
+408: X2 - Where is his place of birth, his native soil?
+409: X2 - Does he bring news your father will come home?
+410: X2 - Or did he come here for some other purpose? 
+411: X2 - How suddenly he darted off, not waiting
+412: X2 - for us to meet him. Yet he looked important.”
+413: X2 - The boy said soberly, “Eurymachus,
+414: X2 - my father is not ever coming home.
+415: X2 - I do not listen now to any gossip,
+416: X2 - or forecasts from the psychics whom my mother
+417: EZ - invites to visit us. The stranger was
+418: X2 - my father's guest-friend Mentes, son of wise
+419: X2 - Anchialus, who rules the Taphians,
+420: X2 - the people of the oar.” Those were his words,
+421: X2 - but in his mind he knew she was a god.
+422: X2 - They danced to music and enjoyed themselves
+423: X2 - till evening, then they went back home to sleep.
+424: X1 - Telemachus' bedroom had been built
+425: EZ - above the courtyard, so it had a view.
+426: X2 - He went upstairs, preoccupied by thought.
+427: X2 - A loyal slave went with him, Eurycleia,
+428: X2 - daughter of Ops; she brought the burning torches.
+429: EZ - Laertes bought her many years before
+430: X2 - when she was very young, for twenty oxen. 
+431: X2 - He gave her status in the household, equal
+432: X2 - to his own wife, but never slept with her,
+433: EZ - avoiding bitter feelings in his marriage.
+434: X2 - She brought the torches now; she was the slave
+435: X2 - who loved him most, since she had cared for him
+436: X2 - when he was tiny. Entering the room,
+437: X2 - he sat down on the bed, took off his tunic,
+438: X2 - and gave it to the vigilant old woman.
+439: X2 - She smoothed it out and folded it, then hung it
+440: X2 - up on a hook beside his wooden bed,
+441: X2 - and left the room. She used the silver latch
+442: X2 - to close the door; the strap pulled tight the bolt.
+443: X2 - He slept the night there, wrapped in woolen blankets,
+444: X2 - planning the journey told him by Athena.
