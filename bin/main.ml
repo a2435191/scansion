@@ -244,7 +244,6 @@ let process_lines config dictionary lines =
           line)
     lines
 
-(* run e.g. `dune exec bin/main.exe data/examples/* > test.out` *)
 let () =
   let config = parse_args () in
   let dictionary = load_dicts config in
