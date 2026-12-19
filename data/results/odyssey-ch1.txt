@@ -9,7 +9,7 @@
   9: X2 - kept them from home. Now goddess, child of Zeus,
  10: X2 - tell the old story for our modern times.
  11: X2 - Find the beginning. All the other Greeks
- 12: X2 - who had survived the brutal sack of Troy
+ 12: EZ - who had survived the brutal sack of Troy
  13: X2 - sailed safely home to their own wives—except
  14: X2 - this man alone. Calypso, a great goddess,
  15: X2 - had trapped him in her cave; she wanted him
@@ -20,7 +20,7 @@
  20: EZ - except Poseidon's anger never ended 
  21: X2 - until Odysseus was back at home.
  22: X1 - But now the distant Ethiopians,
- 23: X2 - who live between the sunset and the dawn,
+ 23: EZ - who live between the sunset and the dawn,
  24: X2 - were worshipping the Sea God with a feast,
  25: EZ - a hundred cattle and a hundred rams.
  26: X2 - There sat the god, delighting in his banquet.
@@ -89,7 +89,7 @@
  89: X1 - And I will go to Ithaca to rouse
  90: EZ - the courage of his son, and make him call 
  91: X2 - a meeting, and speak out against the suitors
- 92: X2 - who kill his flocks of sheep and longhorn cattle
+ 92: EZ - who kill his flocks of sheep and longhorn cattle
  93: X2 - unstoppably. Then I will send him off
  94: X2 - to Pylos and to Sparta, to seek news
  95: EZ - about his father's journey home, and gain
@@ -416,7 +416,7 @@
 416: X2 - or forecasts from the psychics whom my mother
 417: EZ - invites to visit us. The stranger was
 418: X2 - my father's guest-friend Mentes, son of wise
-419: X2 - Anchialus, who rules the Taphians,
+419: X1 - Anchialus, who rules the Taphians,
 420: X2 - the people of the oar.” Those were his words,
 421: X2 - but in his mind he knew she was a god.
 422: X2 - They danced to music and enjoyed themselves
