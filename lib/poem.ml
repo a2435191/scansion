@@ -19,7 +19,8 @@ let split_string fn s =
 
 let punctuation = function
   | '.' | ',' | ';' | ':' | '?' | '!' | '"'
-  | '-' (* break up compound words HACK *) ->
+  | '-' (* break up compound words HACK *)
+  | '(' | ')' ->
       true
   | _ -> false
 
