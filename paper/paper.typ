@@ -79,7 +79,7 @@ In the theory so far, syllables and positions have been functionally equivalent 
     column-gutter: 0.4em,
     row-gutter: 0.6em,
 
-    [(1.272) #h(1em)], [To-], [#sm[morr]-], [ow], sm[call], [the], [A-], [#bad-sm[chae]-], [an], bad-sm[chiefs], [to], [#bad-sm[mee]-], [ting],
+    [(1.272) #h(1em)], [To-], [#sm[morr]-], [ow], sm[call], [the], [A-], [#bad-sm[chae]-], [an], bad-sm[chiefs], [to], [#bad-acc[mee]-], [ting],
 
     none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
   )
