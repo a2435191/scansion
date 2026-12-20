@@ -97,7 +97,7 @@ Since there are at most twelve positions, there is no other possible corresponde
     [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], no[(w)]
   )
 ]
-This is also much closer to how someone would naturally say the line. Therefore, the Halle-Keyser rules allow two syllables consecutive to correspond to the same position if they are separated by vowels. This is also allowed if the consecutive syllables are separated by the _sonorant consonants_: m, n, r, l, w, y as in yacht, and ng as in thing. Thus, a position may correspond to either a single syllable, or a _sonorant sequence_. One more example:
+This is also much closer to how someone would naturally say the line. Therefore, the Halle-Keyser rules allow two consecutive, weak syllables to correspond to the same position if they are separated by vowels. This is also allowed if the syllables are separated by the _sonorant consonants_: m, n, r, l, w, y as in yacht, and ng as in thing. Thus, a position may correspond to either a single syllable, or a _sonorant sequence_. One more example:
 #align(center)[
   #grid(
     columns: n + 1,
