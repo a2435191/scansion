@@ -173,16 +173,16 @@ is unmetrical because the procedure processes hyphenated compound words as if th
 is considered unmetrical because of the stress on a (w) position. No one would say it like this; this is a downside to only allowing sonorant sequences to be formed from unstressed syllables. Otherwise, the line would be scanned as
 #align(center)[
   #grid(
-    columns: n + 1,
+    columns: n,
     align: center,
     column-gutter: 0.4em,
     row-gutter: 0.6em,
 
-    [(1.316) #h(1em)], [As], [for], [the], acc[gift], [you], acc[feel], [in-], sm(
+    [As], [for], [the], acc[gift], [you], acc[feel], [in-], sm(
       elide[spir-][ed],
     ), [to], bad-acc[give], [me],
 
-    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
+    [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
   )
 ]
 It can also be fixed by manually adding a two-syllable variant of _inspired_ to the dictionary. Therefore, there are really only two lines in the first chapter of Wilson's translation that could be considered unmetrical. This raises further questions— what evidence do we have for how these proper nouns were originally pronounced? Have these sounds changed over time, even in English-language classics alone? Did Wilson and other poets and interpreters have any choice in which stress pattern to follow?
