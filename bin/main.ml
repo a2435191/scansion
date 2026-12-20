@@ -174,9 +174,7 @@ let assignments_of_line config dictionary line =
           try Loader.M.find word dictionary
           with Not_found ->
             not_found_rev := word :: !not_found_rev;
-            if config.crash_on_missing then raise (Word_not_found word)
-            else Printf.eprintf "%s\n%!" word;
-            []
+            raise (Word_not_found word)
         in
         List.map (fun x -> Syllable.of_parse_infos x.syllables_flat) parse_infos)
       words
@@ -259,25 +257,33 @@ let process_lines config dictionary lines =
   let index_width_chars = String.length (string_of_int (List.length lines)) in
   List.iteri
     (fun i line ->
-      let assignments = assignments_of_line config dictionary line in
-      let complexity, has_short, has_elision, many_elisions =
-        analyze assignments
+      let assignments =
+        try Ok (assignments_of_line config dictionary line)
+        with Word_not_found s -> Error s
       in
-      let ok = complexity <> Unmetrical in
-      if
-        (ok && config.print_metric_lines)
-        || ((not ok) && config.print_non_metric_lines)
-      then
-        Printf.printf "%*d: %s%s%s%s - %s\n%!" index_width_chars (i + 1)
-          (match complexity with
-          | Unmetrical -> "UM"
-          | Fails_rule_2 -> "X2"
-          | Fails_rule_1 -> "X1"
-          | Passes_all_rules -> "EZ")
-          (if has_short then " (short)" else "")
-          (if has_elision then " (el.)" else "")
-          (if many_elisions then " !!!" else "")
-          line)
+      match assignments with
+      | Error missing ->
+          Printf.printf "%*d: Missing word %s - %s\n%!" index_width_chars
+            (i + 1) missing line
+      | Ok assignments ->
+          let complexity, has_short, has_elision, many_elisions =
+            analyze assignments
+          in
+          let ok = complexity <> Unmetrical in
+          if
+            (ok && config.print_metric_lines)
+            || ((not ok) && config.print_non_metric_lines)
+          then
+            Printf.printf "%*d: %s%s%s%s - %s\n%!" index_width_chars (i + 1)
+              (match complexity with
+              | Unmetrical -> "UM"
+              | Fails_rule_2 -> "X2"
+              | Fails_rule_1 -> "X1"
+              | Passes_all_rules -> "EZ")
+              (if has_short then " (short)" else "")
+              (if has_elision then " (el.)" else "")
+              (if many_elisions then " !!!" else "")
+              line)
     lines
 
 let () =
