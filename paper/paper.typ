@@ -185,7 +185,9 @@ is considered unmetrical because of the stress on a (w) position. No one would s
     none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
   )
 ]
-It can also be fixed by manually adding a two-syllable variant of _inspired_ to the dictionary.
+It can also be fixed by manually adding a two-syllable variant of _inspired_ to the dictionary. Therefore, there are really only two lines in the first chapter of Wilson's translation that could be considered unmetrical. This raises further questions— what evidence do we have for how these proper nouns were originally pronounced? Have these sounds changed over time, even in English-language classics alone? Did Wilson and other poets and interpreters have any choice in which stress pattern to follow?
 
+Lastly, while I only able to complete the syllabizations for the missing words from the first chapter, there are 1,945 lines that are missing words. There are 2,136 (others) that are considered unmetrical and 8,200 that are recognized as iambic pentameter. This estimate that 20% of the lines are unmetrical is extremely conservative, because when creating a readable text file from the PDF of the translation, some lines in the poem ended up being split into two lines in the file, and others ended up concatenated with adjacent lines.
 
+The _Odyssey_ and its translation by Emily Wilson are fascinating from a linguistic and poetic perspective, and use of blank verse by the latter is just one of many areas to explore. I chose this direction because it was well-suited to be a programming project, but also it is easy to explain to people who aren't familiar with the software aspect. This project also made me much more comfortable scanning metric poetry on my own (by hand), and I am much more confident that when I read any poetry, but especially the _Odyssey_, that I will put the stresses in the right place. Finally, through analyzing the few lines that my program flagged, as well as the less-common words that Wilson uses, I gained greater knowledge of her reasons for the translation choices she made.
 
