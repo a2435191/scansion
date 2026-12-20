@@ -38,6 +38,7 @@ Before illustrating the possibility of elision of sonorant phones, I provide a s
 // Unused optional position
 #let no(x) = math.cancel(x)
 #let bad-sm(x) = sm(x, bad: true)
+#let bad-acc(x) = underline(stroke: (dash: "dotted"))[#acc(x)]
 
 #align(center)[
   #grid(
@@ -118,4 +119,73 @@ Thankfully the specific value of of vowels don't matter for the downstream proce
 
 The statistics of the words missing from the general-purpose dictionary are interesting in their own right. Across the entire translation, there are 1,573 missing words, and 669 after removing duplicates. More than 60% of the 669 only show up once, and only 32, fewer than 5%, occur more than ten times. Those words occur in total 945 times in the poem. By far the most frequent is _Telemachus_, which occurs 201 times. Twenty-two of the most frequently used words refer to individual people, three (_Ithacans_, _Achaeans_, and _Phaecians_), refer to peoples, _Phaecia_ and _Dulichium_ refer to places, and one, _Argos_, is either a city, a mythical giant, or the dog of Odysseus. The four remaining words are all regular English words: _libations_ is used 16 times, _deathless_ 28, _godlike_ 37, and _swineherd_ 63. Used to refer to Eumaeus, _swineherd_ is the second-most common missing word, and the man is referred to more by that noun than his own name! The remaining three English words are used in Homeric epithets and stock phrases of the form "give/make/pour libations for a god/the deathless gods/the dead," the epithet _deathless_ almost always coming before "gods," and, _godlike_ being, in Wilson's words,  the "standard approbatory epithet" for "mortal characters, and their accessories."
 
-// Under the assumption that most or all lines should be metrical, this kind of analysis is also helpful to determine how a line should be pronounced out loud or in one's head. For example
+The distribution of the words not commonly found in English  already reveals much about Wilson's translation, but it is still a secondary concern compared to the meter she uses. First, under the assumption that most or all lines should be metrical, the Halle-Keyser theory, and scansion in general, can indicate how a line should be pronounced out loud or in one's head. Second, the few lines that are deemed unmetrical illuminates a lot about my program and Wilson's translation choices. There are only four such lines in the first chapter. First, my program thinks that
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.108) #h(1em)], [and], [#sm[play]-], [ing], [#sm[check]-], [ers.], [Quick,], [at-], [#sm[ten]-], [tive], [#acc[house]-], [#bad-acc[slaves]], none,
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], no[(w)]
+  )
+]
+is unmetrical because the procedure processes hyphenated compound words as if there were no hyphen at all, and this does not take into account the fact that the second word in a compound word has less stress. The only syllabization of _slaves_ in the dictionary file I use has strong stress on the pronounced vowel, so this violates the restriction of (w) positions to unstressed syllables. I can easily fix this by adding another syllabization of the word without stress (although this is inelegant). Second and third are two lines that do not work if the pronunciations of certain place names from Wilson's guide at the end of the book are followed:
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.246) #h(1em)], [of], [#sm[Sa]-], [me,], [Zac-], [#bad-sm[yn]-], [thus,], [Du-], [#sm[li]-], [chi-], [um,], none, none,
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], no[(w)], no[(w)]
+  )
+]
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.260) #h(1em)], [from], [#sm[sai]-], [ling], [in], sm[swift], sm[ships], [to], [Eph-], [#bad-sm[y]-], [ra], none, none,
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], no[(w)], no[(w)]
+  )
+]
+(In the second line, we can't turn the first two syllables of _Ephyra_ into a sonorant sequence because there would be only nine syllables, and a headless line would put a stress maximum right after the first S position.) Both of these lines agree with the metric if we move the primary stress one syllable forward to *Zac*-yn-thus and *Eph*-y-ra, respectively. Lastly,
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.316) #h(1em)], [As], [for], [the], acc[gift], [you], acc[feel], [in-], [#sm[spir]-], [ed], [to], bad-acc[give], [me],
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
+  )
+]
+is considered unmetrical because of the stress on a (w) position. No one would say it like this; this is a downside to only allowing sonorant sequences to be formed from unstressed syllables. Otherwise, the line would be scanned as
+#align(center)[
+  #grid(
+    columns: n + 1,
+    align: center,
+    column-gutter: 0.4em,
+    row-gutter: 0.6em,
+
+    [(1.316) #h(1em)], [As], [for], [the], acc[gift], [you], acc[feel], [in-], sm(
+      elide[spir-][ed],
+    ), [to], bad-acc[give], [me],
+
+    none, [(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], [(w)], [(w)]
+  )
+]
+It can also be fixed by manually adding a two-syllable variant of _inspired_ to the dictionary.
+
+
+
