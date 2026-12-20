@@ -2,7 +2,7 @@
 #show math.equation: set text(font: "Times New Roman")
 
 #align(center)[
-  #title("A computer program to recognize poetic meter")
+  #title("A computer program to recognize iambic pentameter")
   CLASS 2627 | Will Bradley | 19 December, 2026
 ]
 
