@@ -1,4 +1,5 @@
 #set text(font: "Times New Roman")
+#show math.equation: set text(font: "Times New Roman")
 
 #align(center)[
   #title("A computer program to recognize poetic meter")
@@ -23,7 +24,7 @@ To (partially) answer these questions, I have written a computer program that im
 
 Specifically, the stresses in a line of verse are compared to the sequence of abstract symbols below. While in the simplest case S exactly corresponds to stressed syllables and W and w to weak (unstressed) syllables, they should not be viewed as anything other than abstract _positions_ that are meaningless by themselves (and may not even correspond to individual syllables, as we shall soon see).
 #align(center)[(W) S W S W S W S W S (w) (w)]
-The Halle-Keyser theory says that a line is metrical if and only if there exists an assignment of its syllables, after some optional elision of consecutive vowels and sonorant consonants (defined later), to the abstract positions so that the stress maxima of the line occur only in S positions; i.e., there are no stress maxima in W or w positions. The three symbols in parentheses are each optional, and this encodes our understanding that some metrical lines may have $9$, $11$, or $12$ syllables. The lowercase w positions at the end, if present, must correspond exactly to single, unstressed syllables. That is the extent of the theory for answering the question, "is this line metrical?"
+The Halle-Keyser theory says that a line is metrical if and only if there exists an assignment of its syllables, after some optional elision of consecutive vowels and sonorant consonants (defined later), to the abstract positions so that the stress maxima of the line occur only in S positions; i.e., there are no stress maxima in W or w positions. The three symbols in parentheses are each optional, and this encodes our understanding that some metrical lines may have 9, 11, or 12 syllables. The lowercase w positions at the end, if present, must correspond exactly to single, unstressed syllables. That is the extent of the theory for answering the question, "is this line metrical?"
 
 Before illustrating the possibility of elision of sonorant phones, I provide a simple example.
 
