@@ -26,7 +26,7 @@ Specifically, the stresses in a line of verse are compared to the sequence of ab
 #align(center)[(W) S W S W S W S W S (w) (w)]
 The Halle-Keyser theory says that a line is metrical if and only if there exists an assignment of its syllables, after some optional elision of consecutive vowels and sonorant consonants (defined later), to the abstract positions so that the stress maxima of the line occur only in S positions; i.e., there are no stress maxima in W or w positions. The three symbols in parentheses are each optional, and this encodes our understanding that some metrical lines may have 9, 11, or 12 syllables. The lowercase w positions at the end, if present, must correspond exactly to single, unstressed syllables. That is the extent of the theory for answering the question, "is this line metrical?"
 
-Before illustrating the possibility of elision of sonorant phones, I provide a simple example.
+Before illustrating the possibility of elision of sonorant phones, I provide a couple simple examples.
 
 #let n = 12
 // Stress maximum
@@ -68,7 +68,7 @@ Another example shows that Wilson occasionally skips the initial weak syllable t
     none, no[(W)], [S], [W], [S], [W], [S], [W], [S], [W], [S], no[(w)], no[(w)]
   )
 ]
-Alternatively, this could be scanned as having "cruel" take two syllables, so that the head is restored. But I think this sounds worse. In general, there are often multiple ways of assigning stresses to syllables, and it is often a matter of taste which variation sounds best. This is doubly so when we must also consider the elision of syllables.
+Alternatively, this could be scanned as having "cruel" take two syllables, so that the head is restored. But I think this sounds worse. In general, there are often multiple ways of assigning stresses to syllables, and it is often a matter of taste which variation sounds best. This is doubly so when we must also consider the elision of syllables to form _sonorant sequences_.
 
 In the theory so far, syllables and positions have been functionally equivalent (even if S and W don't always correspond to "stressed" and "weak"). However, sometimes we would like to combine, or _elide_, two adjacent syllables into one position, as if we are quickly saying them and they blur together. Most obviously, this can happen when two unstressed#footnote[Halle and Keyser don't require that the vowels be unstressed, but I added this requirement] vowels occur consecutively. Consider saying "the Achaean"; when "the" is stressed, the phrase is four syllables, but when "the" is unstressed, as if saying "th'Achaean", it takes only three. This is a useful tool for poets to fit what are technically more syllables into the rhythm of iambic pentameter. Consider the following line with twelve syllables:
 
